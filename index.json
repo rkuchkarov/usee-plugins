@@ -1140,13 +1140,20 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "latest": {
-      "version": "1.0.1",
-      "minAgent": "1.18.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.0.1/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.0.1/plugin.js",
-      "sha256": "D17DE77A0F55D2BE6E3A32904E9142C6AADE1924488AA2D62EF36291510264F8"
+      "version": "1.0.2",
+      "minAgent": "1.19.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.0.2/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.0.2/plugin.js",
+      "sha256": "3851C859315B7C1D8FD706F7C99F53117332958427374040F275603D36D54C43"
     },
     "versions": [
+      {
+        "version": "1.0.1",
+        "minAgent": "1.18.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.0.1/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.0.1/plugin.js",
+        "sha256": "D17DE77A0F55D2BE6E3A32904E9142C6AADE1924488AA2D62EF36291510264F8"
+      },
       {
         "version": "1.0.0",
         "minAgent": "1.18.0",
