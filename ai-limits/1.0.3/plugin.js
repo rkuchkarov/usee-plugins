@@ -1,0 +1,1518 @@
+// Лимиты ИИ для Usee (SDK 21) — мультипровайдерный мониторинг квот:
+// Claude (гибрид мост + OAuth), Codex, Gemini CLI, Antigravity, OpenRouter,
+// OpenCode, MiniMax и CodexBar.
+
+const BRIDGE_FILE = "usee-limits.json";
+const BRIDGE_FRESH_SEC = 180;
+const MANUAL_COOLDOWN_SEC = 30;
+const CIRCUIT_MAX_429 = 3;
+const CIRCUIT_COOLDOWN_SEC = 300;
+const LONG_WINDOW_SEC = 86400;
+const MICROCENTS_PER_DOLLAR = 1000000;
+
+const PROVIDER_TITLES = {
+  claude: "Claude",
+  codex: "Codex",
+  gemini: "Gemini",
+  antigravity: "Antigravity",
+  openrouter: "OpenRouter",
+  opencode: "OpenCode",
+  minimax: "MiniMax",
+  codexbar: "CodexBar",
+};
+
+const CODEXBAR_WINDOW_LABELS = {
+  claude: { primary: "Сессия", secondary: "Неделя", tertiary: "Sonnet" },
+  codex: { primary: "Сессия", secondary: "Неделя" },
+  antigravity: { primary: "Gemini", secondary: "Claude/GPT" },
+  cursor: { primary: "Всего", secondary: "Cursor", tertiary: "Сторонние" },
+  copilot: { primary: "Premium", secondary: "Chat" },
+  gemini: { primary: "Pro", secondary: "Flash", tertiary: "Flash Lite" },
+  windsurf: { primary: "День", secondary: "Неделя" },
+  ollama: { primary: "Сессия", secondary: "Неделя" },
+  opencode: { primary: "5ч", secondary: "Неделя" },
+  opencodego: { primary: "5ч", secondary: "Неделя", tertiary: "Месяц" },
+  openrouter: { primary: "Кредиты", secondary: "Траты" },
+  deepseek: { primary: "Баланс" },
+  deepinfra: { primary: "Баланс" },
+  mistral: { primary: "Баланс" },
+  moonshot: { primary: "Баланс" },
+  poe: { primary: "Баллы" },
+};
+
+const CODEXBAR_BALANCE_ONLY = {
+  deepinfra: true,
+  deepseek: true,
+  mistral: true,
+  moonshot: true,
+  poe: true,
+};
+
+const utf8Enc = new TextEncoder();
+
+function pad2(n) {
+  return (n < 10 ? "0" : "") + n;
+}
+
+function clampPct(v) {
+  if (!Number.isFinite(v)) return 0;
+  return Math.max(0, Math.min(100, Math.round(v)));
+}
+
+function parseNum(v, fallback) {
+  if (v === null || v === undefined || v === "") return fallback;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function clampUtf8(str, maxBytes) {
+  const s = String(str || "").trim();
+  if (!s) return "";
+  if (utf8Enc.encode(s).length <= maxBytes) return s;
+  let out = "";
+  let used = 0;
+  for (const ch of s) {
+    const b = utf8Enc.encode(ch).length;
+    if (used + b > maxBytes) break;
+    out += ch;
+    used += b;
+  }
+  return out.trim();
+}
+
+function parseTimestampSec(v) {
+  if (v === null || v === undefined || v === "") return 0;
+  if (typeof v === "number") {
+    if (!Number.isFinite(v) || v <= 0) return 0;
+    return v > 1e11 ? v / 1000 : v;
+  }
+  const num = Number(v);
+  if (Number.isFinite(num) && num > 0) return num > 1e11 ? num / 1000 : num;
+  const parsed = Date.parse(String(v));
+  return Number.isFinite(parsed) && parsed > 0 ? parsed / 1000 : 0;
+}
+
+function fmtCountdown(sec) {
+  sec = Math.max(0, Math.round(sec));
+  if (sec < 60) return "<1м";
+  const d = Math.floor(sec / 86400);
+  const h = Math.floor((sec % 86400) / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  if (d >= 1) return h > 0 ? d + "д " + h + "ч" : d + "д";
+  if (h >= 1) return h + ":" + pad2(m);
+  return m + "м";
+}
+
+function fmtUsd(value) {
+  if (!Number.isFinite(value)) return "$0";
+  const sign = value < 0 ? "-" : "";
+  const abs = Math.abs(value);
+  if (abs === 0) return "$0";
+  if (abs >= 1000000) return sign + "$" + (abs / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+  if (abs >= 10000) return sign + "$" + (abs / 1000).toFixed(1).replace(/\.0$/, "") + "k";
+  const fixed = abs < 1 ? abs.toFixed(3) : abs.toFixed(2);
+  return sign + "$" + fixed.replace(/\.?0+$/, "");
+}
+
+function simpleHash(str) {
+  let h = 2166136261;
+  const s = String(str || "");
+  for (let i = 0; i < s.length; i += 1) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+function parseRetryAfterSec(header) {
+  if (!header) return null;
+  const s = String(header).trim();
+  if (!s) return null;
+  const n = Number(s);
+  if (Number.isFinite(n) && n >= 0) return Math.ceil(n);
+  const at = Date.parse(s);
+  if (Number.isFinite(at)) {
+    const diff = Math.ceil((at - Date.now()) / 1000);
+    return diff > 0 ? diff : 0;
+  }
+  return null;
+}
+
+function nextUtcResetSec(interval) {
+  if (!interval) return 0;
+  const now = new Date();
+  const y = now.getUTCFullYear();
+  const m = now.getUTCMonth();
+  const d = now.getUTCDate();
+  if (interval === "daily") return Math.floor(Date.UTC(y, m, d + 1) / 1000);
+  if (interval === "weekly") {
+    const weekday = now.getUTCDay() || 7;
+    return Math.floor(Date.UTC(y, m, d + (8 - weekday)) / 1000);
+  }
+  if (interval === "monthly") return Math.floor(Date.UTC(y, m + 1, 1) / 1000);
+  return 0;
+}
+
+function entityPrefix(instId) {
+  return instId === "1" ? "" : "i" + instId + "_";
+}
+
+function cardIdFor(baseId, instId) {
+  return instId === "1" ? baseId : baseId + "@" + instId;
+}
+
+function effectivePct(bucket, nowSec) {
+  if (bucket.pct === null || bucket.pct === undefined || !Number.isFinite(bucket.pct)) return null;
+  if (bucket.resetAt > 0 && nowSec >= bucket.resetAt) return 0;
+  return clampPct(bucket.pct);
+}
+
+function formEncode(pairs) {
+  const parts = [];
+  for (const [k, v] of pairs) {
+    parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(String(v)));
+  }
+  return parts.join("&");
+}
+
+function slugify(name) {
+  return String(name || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+}
+
+async function fetchJson(ctx, url, opts) {
+  try {
+    const res = await ctx.net.fetch(url, opts || {});
+    const retryAfterSec = parseRetryAfterSec(res.header("retry-after"));
+    let data = null;
+    if (res.text && res.text.trim()) {
+      try {
+        data = JSON.parse(res.text);
+      } catch {
+        data = null;
+      }
+    }
+    return { ok: res.ok, status: res.status, data, text: res.text || "", retryAfterSec };
+  } catch (e) {
+    return { ok: false, status: 0, data: null, text: "", retryAfterSec: null, netError: String(e && e.message ? e.message : e) };
+  }
+}
+
+function httpErrorSnapshot(provider, res) {
+  if (res.status === 0) return { provider, fetchedAt: Date.now() / 1000, source: "api", buckets: [], error: { kind: "net", text: res.netError || "нет связи" } };
+  if (res.status === 401 || res.status === 403) return { provider, fetchedAt: Date.now() / 1000, source: "api", buckets: [], error: { kind: "auth", text: "нужна авторизация (" + res.status + ")" } };
+  if (res.status === 429) return { provider, fetchedAt: Date.now() / 1000, source: "api", buckets: [], error: { kind: "rate_limit", text: "лимит запросов (429)", retryAfterSec: res.retryAfterSec } };
+  return { provider, fetchedAt: Date.now() / 1000, source: "api", buckets: [], error: { kind: "net", text: "HTTP " + res.status } };
+}
+
+function errorSnapshot(provider, kind, text, source) {
+  return { provider, fetchedAt: Date.now() / 1000, source: source || "api", buckets: [], error: { kind, text } };
+}
+
+// ---- адаптеры провайдеров (возвращают нефильтрованные снимки для кэша) -------
+
+function normalizeClaudeData(data, source, fetchedAt) {
+  const buckets = [];
+  const seen = {};
+
+  function addBucket(key, label, pct, resetRaw, scoped) {
+    if (seen[key] || !Number.isFinite(pct)) return;
+    seen[key] = true;
+    buckets.push({
+      key,
+      label: clampUtf8(label, 19),
+      label16: clampUtf8(label, 27),
+      pct: clampPct(pct),
+      resetAt: parseTimestampSec(resetRaw),
+      scoped: !!scoped,
+    });
+  }
+
+  const root = data && data.rate_limits ? data.rate_limits : (data || {});
+  const valOf = (obj) => {
+    if (!obj || typeof obj !== "object") return NaN;
+    if (Number.isFinite(obj.utilization)) return obj.utilization;
+    if (Number.isFinite(obj.used_percentage)) return obj.used_percentage;
+    if (Number.isFinite(obj.percent)) return obj.percent;
+    return NaN;
+  };
+
+  if (root.five_hour) addBucket("5h", "Сессия", valOf(root.five_hour), root.five_hour.resets_at, false);
+  if (root.seven_day) addBucket("7d", "Неделя", valOf(root.seven_day), root.seven_day.resets_at, false);
+  if (root.seven_day_sonnet) {
+    addBucket("7d_sonnet", "Sonnet", valOf(root.seven_day_sonnet), root.seven_day_sonnet.resets_at, true);
+  }
+
+  const limits = Array.isArray(root.limits) ? root.limits : (Array.isArray(data && data.limits) ? data.limits : []);
+  for (const lim of limits) {
+    if (!lim || !Number.isFinite(lim.percent)) continue;
+    if (lim.kind === "session") {
+      addBucket("5h", "Сессия", lim.percent, lim.resets_at, false);
+    } else if (lim.kind === "weekly_all") {
+      addBucket("7d", "Неделя", lim.percent, lim.resets_at, false);
+    } else if (lim.kind === "weekly_scoped") {
+      const model = lim.scope && lim.scope.model && lim.scope.model.display_name ? String(lim.scope.model.display_name).trim() : "";
+      const surface = lim.scope && lim.scope.surface ? String(lim.scope.surface).trim() : "";
+      const name = model || surface;
+      if (!name) continue;
+      addBucket("7d_" + slugify(name), name, lim.percent, lim.resets_at, true);
+    }
+  }
+
+  if (!buckets.length) {
+    return errorSnapshot("claude", "nodata", "нет данных Claude", source);
+  }
+  return { provider: "claude", fetchedAt: fetchedAt || 0, source, buckets, error: null };
+}
+
+async function readClaudeBridge(inst) {
+  const dir = String(inst.settings.get("claudeDir") || "").trim();
+  if (!dir) return null;
+  try {
+    const r = await inst.files.read(BRIDGE_FILE, { dir: "claudeDir", whole: true });
+    if (!r || !r.text || !r.text.trim()) return null;
+    const parsed = JSON.parse(r.text);
+    // Без поля `at` считаем возраст неизвестным (0), чтобы режим auto не держал устаревший файл вечно свежим
+    const at = parseTimestampSec(parsed.at);
+    const snap = normalizeClaudeData(parsed, "bridge", at);
+    return snap.error ? null : snap;
+  } catch {
+    return null;
+  }
+}
+
+let keychainUnavailable = false;
+
+async function readClaudeCredentials(ctx, inst) {
+  const dir = String(inst.settings.get("claudeDir") || "").trim();
+  if (dir) {
+    try {
+      const r = await inst.files.read(".credentials.json", { dir: "claudeDir", whole: true });
+      if (r && r.text && r.text.trim()) {
+        const parsed = JSON.parse(r.text);
+        const oauth = parsed && parsed.claudeAiOauth;
+        if (oauth && oauth.accessToken) return { oauth, source: "file" };
+      }
+    } catch {
+      // файла может не быть (например, на macOS с Keychain)
+    }
+  }
+
+  if (!keychainUnavailable) {
+    try {
+      const r = await ctx.exec.run("claude_keychain");
+      if (r && r.code === 0 && r.stdout && r.stdout.trim()) {
+        const parsed = JSON.parse(r.stdout.trim());
+        const oauth = parsed && parsed.claudeAiOauth;
+        if (oauth && oauth.accessToken) return { oauth, source: "keychain" };
+      }
+    } catch (e) {
+      const msg = String(e && e.message ? e.message : e);
+      if (msg.indexOf("не найдена") >= 0) keychainUnavailable = true;
+    }
+  }
+  return null;
+}
+
+async function fetchClaude(ctx, inst, allowRemote) {
+  const sourceMode = String(inst.settings.get("claudeSource") || "auto");
+  const nowSec = Date.now() / 1000;
+
+  if (sourceMode === "bridge" || sourceMode === "auto") {
+    const bridge = await readClaudeBridge(inst);
+    if (sourceMode === "bridge") {
+      return bridge || errorSnapshot("claude", "nodata", "нет " + BRIDGE_FILE, "bridge");
+    }
+    if (bridge && bridge.fetchedAt > 0 && (nowSec - bridge.fetchedAt) <= BRIDGE_FRESH_SEC) {
+      return bridge;
+    }
+    if (!allowRemote && bridge) {
+      return bridge;
+    }
+  }
+
+  if (!allowRemote) return null;
+
+  const creds = await readClaudeCredentials(ctx, inst);
+  if (!creds || !creds.oauth || !creds.oauth.accessToken) {
+    const fallback = sourceMode === "auto" ? await readClaudeBridge(inst) : null;
+    if (fallback) return fallback;
+    return errorSnapshot("claude", "auth", "нет .credentials.json — войдите в Claude Code", "oauth");
+  }
+
+  const expSec = parseTimestampSec(creds.oauth.expiresAt);
+  if (expSec > 0 && nowSec >= expSec) {
+    // read-only песочница: не вызываем refresh_token, чтобы не сломать ротацию токена Claude Code
+    return errorSnapshot("claude", "expired", "токен истёк — откройте Claude Code", "oauth");
+  }
+
+  const res = await fetchJson(ctx, "https://api.anthropic.com/api/oauth/usage", {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      Authorization: "Bearer " + creds.oauth.accessToken,
+      "anthropic-beta": "oauth-2025-04-20",
+    },
+  });
+  if (!res.ok) {
+    if (res.status === 401) {
+      return errorSnapshot("claude", "expired", "токен отклонён (401) — войдите в Claude Code", "oauth");
+    }
+    return httpErrorSnapshot("claude", res);
+  }
+  return normalizeClaudeData(res.data, "oauth", Date.now() / 1000);
+}
+
+function codexWindowLabel(winSec, fallback) {
+  if (!Number.isFinite(winSec) || winSec < LONG_WINDOW_SEC) return fallback;
+  if (winSec >= 28 * LONG_WINDOW_SEC) return "Месяц";
+  if (winSec >= 7 * LONG_WINDOW_SEC) return "Неделя";
+  return Math.round(winSec / LONG_WINDOW_SEC) + "д";
+}
+
+async function fetchCodex(ctx, inst) {
+  let raw;
+  try {
+    const r = await inst.files.read("auth.json", { dir: "codexDir", whole: true });
+    raw = JSON.parse(r.text);
+  } catch (e) {
+    return errorSnapshot("codex", "auth", "нет auth.json в .codex: " + (e && e.message ? e.message : e));
+  }
+
+  const accessToken = raw && raw.tokens && raw.tokens.access_token;
+  const accountId = raw && raw.tokens && raw.tokens.account_id;
+  if (!accessToken || !accountId) {
+    return errorSnapshot("codex", "auth", "в auth.json нет access_token/account_id");
+  }
+
+  const res = await fetchJson(ctx, "https://chatgpt.com/backend-api/wham/usage", {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      Authorization: "Bearer " + accessToken,
+      "ChatGPT-Account-Id": accountId,
+    },
+  });
+  if (!res.ok) return httpErrorSnapshot("codex", res);
+
+  const rl = (res.data && res.data.rate_limit) || {};
+  const rawWins = [];
+  if (rl.primary_window && Number.isFinite(rl.primary_window.used_percent)) {
+    rawWins.push({ slot: "primary", win: rl.primary_window, fallback: "Сессия" });
+  }
+  if (rl.secondary_window && Number.isFinite(rl.secondary_window.used_percent)) {
+    rawWins.push({ slot: "secondary", win: rl.secondary_window, fallback: "Неделя" });
+  }
+  // Классифицируем окна по длительности и не отбрасываем secondary при длинном primary
+  rawWins.sort((a, b) => {
+    const da = Number.isFinite(a.win.limit_window_seconds) ? a.win.limit_window_seconds : (a.slot === "primary" ? 18000 : 604800);
+    const db = Number.isFinite(b.win.limit_window_seconds) ? b.win.limit_window_seconds : (b.slot === "primary" ? 18000 : 604800);
+    return da - db;
+  });
+
+  const buckets = [];
+  for (const item of rawWins) {
+    const w = item.win;
+    const lbl = codexWindowLabel(w.limit_window_seconds, item.fallback);
+    const isLong = Number.isFinite(w.limit_window_seconds) ? w.limit_window_seconds >= LONG_WINDOW_SEC : item.slot === "secondary";
+    buckets.push({
+      key: isLong ? "win_" + (w.limit_window_seconds || "week") : "session",
+      label: clampUtf8(lbl, 19),
+      label16: clampUtf8(lbl, 27),
+      pct: clampPct(w.used_percent),
+      resetAt: parseTimestampSec(w.reset_at),
+    });
+  }
+
+  const credits = res.data && res.data.credits;
+  if (credits && buckets.length < 4) {
+    const secText = credits.unlimited ? "∞" : (!credits.has_credits ? "$0" : (credits.balance || "есть"));
+    buckets.push({
+      key: "credits",
+      label: "Кредиты",
+      pct: null,
+      resetAt: 0,
+      sec: clampUtf8(secText, 23),
+    });
+  }
+  const resetCredits = res.data && res.data.rate_limit_reset_credits;
+  if (resetCredits && Number.isFinite(resetCredits.available_count) && buckets.length < 4) {
+    buckets.push({
+      key: "resets",
+      label: "Сбросы",
+      pct: null,
+      resetAt: 0,
+      sec: clampUtf8(String(resetCredits.available_count) + " шт", 23),
+    });
+  }
+
+  if (!buckets.length) return errorSnapshot("codex", "nodata", "Codex не вернул окон");
+  return { provider: "codex", fetchedAt: Date.now() / 1000, source: "api", buckets, error: null };
+}
+
+function geminiScopeHash(inst) {
+  return simpleHash(String(inst.settings.get("geminiDir") || "").trim().toLowerCase());
+}
+
+async function resolveGeminiAccessToken(ctx, inst, forceRefresh) {
+  let creds;
+  try {
+    const r = await inst.files.read("oauth_creds.json", { dir: "geminiDir", whole: true });
+    creds = JSON.parse(r.text);
+  } catch (e) {
+    return { error: errorSnapshot("gemini", "auth", "нет oauth_creds.json: " + (e && e.message ? e.message : e)) };
+  }
+
+  const secretKey = "gemini_tok_" + inst.id + "_" + geminiScopeHash(inst);
+  let cached = null;
+  const cachedRaw = ctx.secrets ? ctx.secrets.get(secretKey) : undefined;
+  if (cachedRaw) {
+    try { cached = JSON.parse(cachedRaw); } catch { cached = null; }
+  }
+
+  const fileExp = parseTimestampSec(creds.expiry_date);
+  const cachedExp = cached ? parseTimestampSec(cached.expiresAt) : 0;
+  const nowSec = Date.now() / 1000;
+
+  if (!forceRefresh) {
+    if (cached && cached.accessToken && cachedExp > Math.max(fileExp, nowSec + 60)) {
+      return { token: cached.accessToken, creds };
+    }
+    if (creds.access_token && (fileExp === 0 || fileExp > nowSec + 60)) {
+      return { token: creds.access_token, creds };
+    }
+  }
+
+  const refreshToken = creds.refresh_token;
+  const clientId = String(inst.settings.get("geminiClientId") || creds.client_id || "").trim();
+  const clientSecret = String(inst.settings.get("geminiClientSecret") || creds.client_secret || "").trim();
+
+  if (refreshToken && clientId) {
+    const pairs = [
+      ["grant_type", "refresh_token"],
+      ["refresh_token", refreshToken],
+      ["client_id", clientId],
+    ];
+    if (clientSecret) pairs.push(["client_secret", clientSecret]);
+    const tr = await fetchJson(ctx, "https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+      body: formEncode(pairs),
+    });
+    if (tr.ok && tr.data && tr.data.access_token) {
+      const expiresAt = Date.now() + (Number(tr.data.expires_in) || 3600) * 1000;
+      if (ctx.secrets) ctx.secrets.set(secretKey, JSON.stringify({ accessToken: tr.data.access_token, expiresAt }));
+      return { token: tr.data.access_token, creds };
+    }
+  }
+
+  if (!forceRefresh && creds.access_token) {
+    return { token: creds.access_token, creds };
+  }
+  return { error: errorSnapshot("gemini", "expired", "токен Gemini истёк — откройте gemini CLI") };
+}
+
+async function geminiApiPost(ctx, token, method, body) {
+  return await fetchJson(ctx, "https://cloudcode-pa.googleapis.com/v1internal:" + method, {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer " + token,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+}
+
+async function fetchGemini(ctx, inst) {
+  let tok = await resolveGeminiAccessToken(ctx, inst, false);
+  if (tok.error) return tok.error;
+
+  const scope = geminiScopeHash(inst);
+  const projStorageKey = "gemini_proj_" + inst.id + "_" + scope;
+  let projectId = String(inst.settings.get("geminiProjectId") || "").trim()
+    || String((ctx.storage && ctx.storage.get(projStorageKey)) || "").trim();
+
+  if (!projectId) {
+    let lc = await geminiApiPost(ctx, tok.token, "loadCodeAssist", {
+      metadata: { ideType: "IDE_UNSPECIFIED", platform: "PLATFORM_UNSPECIFIED", pluginType: "GEMINI" },
+    });
+    if (lc.status === 401) {
+      tok = await resolveGeminiAccessToken(ctx, inst, true);
+      if (tok.error) return tok.error;
+      lc = await geminiApiPost(ctx, tok.token, "loadCodeAssist", {
+        metadata: { ideType: "IDE_UNSPECIFIED", platform: "PLATFORM_UNSPECIFIED", pluginType: "GEMINI" },
+      });
+    }
+    if (!lc.ok) return httpErrorSnapshot("gemini", lc);
+    projectId = String((lc.data && lc.data.cloudaicompanionProject) || "").trim();
+    if (!projectId) return errorSnapshot("gemini", "nodata", "не удалось определить Project ID");
+    if (ctx.storage) ctx.storage.set(projStorageKey, projectId);
+  }
+
+  let qr = await geminiApiPost(ctx, tok.token, "retrieveUserQuota", { project: projectId });
+  if (qr.status === 401) {
+    tok = await resolveGeminiAccessToken(ctx, inst, true);
+    if (tok.error) return tok.error;
+    qr = await geminiApiPost(ctx, tok.token, "retrieveUserQuota", { project: projectId });
+  }
+  if (!qr.ok) return httpErrorSnapshot("gemini", qr);
+
+  const rawBuckets = (qr.data && Array.isArray(qr.data.buckets)) ? qr.data.buckets : [];
+  const models = [];
+  const allNames = [];
+  for (const b of rawBuckets) {
+    if (!b || !b.modelId || b.remainingFraction === null || b.remainingFraction === undefined) continue;
+    if (String(b.modelId).endsWith("_vertex")) continue;
+    allNames.push(b.modelId);
+    const shortName = String(b.modelId).replace(/^models\//, "").replace(/^gemini-/, "");
+    const pct = clampPct((1 - Number(b.remainingFraction)) * 100);
+    models.push({
+      key: b.modelId,
+      label: clampUtf8(shortName, 19),
+      label16: clampUtf8(shortName, 27),
+      pct,
+      resetAt: parseTimestampSec(b.resetTime),
+    });
+  }
+
+  if (allNames.length && ctx.storage) {
+    ctx.storage.set("gemini_models_" + scope, allNames);
+  }
+
+  if (!models.length) {
+    return {
+      provider: "gemini",
+      fetchedAt: Date.now() / 1000,
+      source: "api",
+      buckets: [{ key: "overall", label: "Квота", pct: 0, resetAt: 0 }],
+      error: null,
+    };
+  }
+
+  models.sort((a, b) => b.pct - a.pct);
+  // Возвращаем все модели без фильтра — фильтрация по geminiModel идёт в projectSnapshot
+  return { provider: "gemini", fetchedAt: Date.now() / 1000, source: "api", buckets: models, error: null };
+}
+
+async function fetchAntigravity(ctx, inst) {
+  const runtime = String((inst && inst.settings.get("agyRuntime")) || "auto").trim().toLowerCase();
+  const distro = String((inst && inst.settings.get("agyWslDistro")) || "").trim();
+  const execOpts = { wsl: runtime === "local" || runtime === "wsl" ? runtime : "auto" };
+  if (distro && execOpts.wsl !== "local") execOpts.distro = distro;
+
+  let r;
+  try {
+    r = await ctx.exec.run("agy_usage", null, execOpts);
+  } catch (e) {
+    const msg = String(e && e.message ? e.message : e);
+    if (msg.indexOf("не найдена") >= 0) {
+      const where = msg.indexOf("WSL") >= 0 ? "в WSL" : "в PATH";
+      return errorSnapshot("antigravity", "auth", "нет agy " + where, "cli");
+    }
+    if (msg.indexOf("wsl.exe не найден") >= 0) return errorSnapshot("antigravity", "auth", "WSL не найден", "cli");
+    if (msg.indexOf("не уложился") >= 0) return errorSnapshot("antigravity", "net", "таймаут agy /usage", "cli");
+    return errorSnapshot("antigravity", "net", "ошибка agy: " + msg, "cli");
+  }
+
+  if (!r || r.code !== 0 || !r.stdout || !r.stdout.trim()) {
+    const detail = (r && r.stderr && r.stderr.trim()) || ("код " + (r ? r.code : "?"));
+    return errorSnapshot("antigravity", "net", "agy: " + detail.slice(0, 80), "cli");
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(r.stdout.trim());
+  } catch {
+    return errorSnapshot("antigravity", "net", "agy вернул не JSON", "cli");
+  }
+  if (!parsed || parsed.status !== "SUCCESS" || !parsed.command || !parsed.command.data || !Array.isArray(parsed.command.data.groups)) {
+    return errorSnapshot("antigravity", "nodata", "agy: статус " + String(parsed && parsed.status ? parsed.status : "unknown"), "cli");
+  }
+
+  const buckets = [];
+  const seen = {};
+  for (const grp of parsed.command.data.groups) {
+    const rawGroup = String((grp && grp.name) || "Antigravity").trim();
+    const shortGroup = rawGroup
+      .replace(/\s*\([^)]*\)\s*$/, "")
+      .replace(/^Gemini Models$/i, "Gemini")
+      .replace(/^Claude and GPT models$/i, "Claude/GPT");
+    const grpBuckets = (grp && Array.isArray(grp.buckets)) ? grp.buckets.filter((b) => b && b.id && typeof b.remaining_fraction === "number") : [];
+    const multi = grpBuckets.length > 1;
+    for (const b of grpBuckets) {
+      if (seen[b.id]) continue;
+      seen[b.id] = true;
+      const suffix = multi && (b.window || b.name) ? " " + String(b.window || b.name).replace(/\s*remaining$/i, "").trim() : "";
+      const lbl = shortGroup + suffix;
+      buckets.push({
+        key: b.id,
+        label: clampUtf8(lbl, 19),
+        label16: clampUtf8(lbl, 27),
+        pct: clampPct((1 - b.remaining_fraction) * 100),
+        resetAt: parseTimestampSec(b.reset_time),
+      });
+    }
+  }
+
+  if (!buckets.length) return errorSnapshot("antigravity", "nodata", "agy не вернул квот", "cli");
+  buckets.sort((a, b) => b.pct - a.pct);
+  return { provider: "antigravity", fetchedAt: Date.now() / 1000, source: "cli", buckets: buckets.slice(0, 4), error: null };
+}
+
+async function fetchOpenRouter(ctx, inst) {
+  const apiKey = String(inst.settings.get("apiKey") || "").trim();
+  if (!apiKey) return errorSnapshot("openrouter", "auth", "укажите API-ключ OpenRouter");
+
+  const res = await fetchJson(ctx, "https://openrouter.ai/api/v1/key", {
+    method: "GET",
+    headers: { Authorization: "Bearer " + apiKey, Accept: "application/json" },
+  });
+  if (!res.ok) return httpErrorSnapshot("openrouter", res);
+
+  const d = res.data && res.data.data;
+  if (!d) return errorSnapshot("openrouter", "nodata", "пустой ответ OpenRouter");
+
+  const buckets = [];
+  if (d.limit !== null && d.limit !== undefined && Number(d.limit) > 0) {
+    const limit = Number(d.limit);
+    const interval = d.limit_reset || null;
+    const used = d.limit_remaining !== null && d.limit_remaining !== undefined
+      ? Math.max(0, limit - Number(d.limit_remaining))
+      : Number(interval === "daily" ? (d.usage_daily ?? d.usage) : interval === "weekly" ? (d.usage_weekly ?? d.usage) : interval === "monthly" ? (d.usage_monthly ?? d.usage) : d.usage) || 0;
+    const pct = clampPct((used / limit) * 100);
+    buckets.push({
+      key: "limit",
+      label: "Лимит",
+      pct,
+      resetAt: nextUtcResetSec(interval),
+      shortUnit: clampUtf8(fmtUsd(used) + " / " + fmtUsd(limit), 23),
+    });
+  }
+
+  if (Number.isFinite(d.usage_daily)) {
+    buckets.push({ key: "daily", label: "День", pct: null, resetAt: nextUtcResetSec("daily"), sec: clampUtf8(fmtUsd(d.usage_daily), 23) });
+  }
+  if (Number.isFinite(d.usage_weekly)) {
+    buckets.push({ key: "weekly", label: "Неделя", pct: null, resetAt: nextUtcResetSec("weekly"), sec: clampUtf8(fmtUsd(d.usage_weekly), 23) });
+  }
+  if (Number.isFinite(d.usage_monthly)) {
+    buckets.push({ key: "monthly", label: "Месяц", pct: null, resetAt: nextUtcResetSec("monthly"), sec: clampUtf8(fmtUsd(d.usage_monthly), 23) });
+  }
+  if (buckets.length < 4 && Number.isFinite(d.usage)) {
+    buckets.push({ key: "total", label: "Всего", pct: null, resetAt: 0, sec: clampUtf8(fmtUsd(d.usage), 23) });
+  }
+
+  if (!buckets.length) return errorSnapshot("openrouter", "nodata", "нет данных OpenRouter");
+  return { provider: "openrouter", fetchedAt: Date.now() / 1000, source: "api", buckets: buckets.slice(0, 4), error: null };
+}
+
+async function fetchOpenCode(ctx, inst) {
+  const apiKey = String(inst.settings.get("apiKey") || "").trim();
+  if (!apiKey) return errorSnapshot("opencode", "auth", "укажите API-ключ OpenCode");
+  const ws = String(inst.settings.get("opencodeWorkspace") || "").trim();
+
+  const baseHeaders = { Authorization: "Bearer " + apiKey, Accept: "application/json" };
+  const goHeaders = ws ? { Authorization: "Bearer " + apiKey, Accept: "application/json", "x-opencode-org-id": ws } : baseHeaders;
+  const budgetHeaders = ws ? { Authorization: "Bearer " + apiKey, Accept: "application/json", "x-org-id": ws } : baseHeaders;
+
+  const [goRes, budgetRes, billingRes] = await Promise.all([
+    fetchJson(ctx, "https://opencode.ai/zen/go/v1/usage", { method: "GET", headers: goHeaders }),
+    fetchJson(ctx, "https://opencode.ai/console/api/policies/current-budgets", { method: "GET", headers: budgetHeaders }),
+    fetchJson(ctx, "https://opencode.ai/console/api/billing/status", { method: "GET", headers: baseHeaders }),
+  ]);
+
+  const buckets = [];
+  if (goRes.ok && goRes.data && goRes.data.usage) {
+    const u = goRes.data.usage;
+    const defs = [
+      ["go_rolling", u.rolling, "5ч"],
+      ["go_weekly", u.weekly, "Неделя"],
+      ["go_monthly", u.monthly, "Месяц"],
+    ];
+    for (const [key, m, lbl] of defs) {
+      if (!m) continue;
+      const pct = m.status === "rate-limited" ? 100 : (Number.isFinite(m.percent) ? clampPct(m.percent) : null);
+      if (pct === null) continue;
+      buckets.push({ key, label: lbl, pct, resetAt: parseTimestampSec(m.resetsAt) });
+    }
+  }
+
+  if (budgetRes.ok && Array.isArray(budgetRes.data)) {
+    for (const b of budgetRes.data) {
+      if (!b || !Number.isFinite(b.limitDollars)) continue;
+      const limit = Number(b.limitDollars);
+      if (b.per === "model" && Array.isArray(b.models) && b.models.length > 0) {
+        for (const m of b.models) {
+          const spent = Number.isFinite(m.spentDollars) ? Number(m.spentDollars) : 0;
+          const pct = limit > 0 ? clampPct((spent / limit) * 100) : 100;
+          const name = String(m.name || m.modelID || "Модель");
+          buckets.push({
+            key: "budget_" + slugify(b.ruleID + "_" + name),
+            label: clampUtf8(name, 19),
+            label16: clampUtf8(name, 27),
+            pct,
+            resetAt: parseTimestampSec(b.resetsAt),
+            shortUnit: clampUtf8(fmtUsd(spent) + " / " + fmtUsd(limit), 23),
+          });
+        }
+      } else {
+        const spent = Number.isFinite(b.spentDollars) ? Number(b.spentDollars) : 0;
+        const pct = limit > 0 ? clampPct((spent / limit) * 100) : 100;
+        buckets.push({
+          key: "budget_" + slugify(b.ruleID || "main"),
+          label: "Бюджет",
+          pct,
+          resetAt: parseTimestampSec(b.resetsAt),
+          shortUnit: clampUtf8(fmtUsd(spent) + " / " + fmtUsd(limit), 23),
+        });
+      }
+    }
+  }
+
+  if (billingRes.ok && billingRes.data && billingRes.data.balanceMicroCents !== undefined && billingRes.data.balanceMicroCents !== null) {
+    const bal = Number(billingRes.data.balanceMicroCents);
+    if (Number.isFinite(bal)) {
+      buckets.push({
+        key: "zen_balance",
+        label: "Баланс",
+        pct: null,
+        resetAt: 0,
+        sec: clampUtf8(fmtUsd(bal / MICROCENTS_PER_DOLLAR), 23),
+      });
+    }
+  }
+
+  if (buckets.length > 0) {
+    return { provider: "opencode", fetchedAt: Date.now() / 1000, source: "api", buckets: buckets.slice(0, 4), error: null };
+  }
+
+  // 403 означает отсутствие этого тарифа; проверяем реальные сбои по всем трём эндпоинтам
+  const failures = [goRes, budgetRes, billingRes].filter((r) => !r.ok && r.status !== 403);
+  const authFail = failures.find((r) => r.status === 401);
+  if (authFail) return httpErrorSnapshot("opencode", authFail);
+  const rlFail = failures.find((r) => r.status === 429);
+  if (rlFail) return httpErrorSnapshot("opencode", rlFail);
+  if (failures.length > 0) return httpErrorSnapshot("opencode", failures[0]);
+  return errorSnapshot("opencode", "nodata", "нет подписки Go или бюджетов");
+}
+
+async function fetchMiniMax(ctx, inst) {
+  const apiKey = String(inst.settings.get("apiKey") || "").trim();
+  if (!apiKey) return errorSnapshot("minimax", "auth", "укажите API-ключ MiniMax");
+
+  const res = await fetchJson(ctx, "https://platform.minimax.io/v1/api/openplatform/coding_plan/remains", {
+    method: "GET",
+    headers: { Authorization: "Bearer " + apiKey, Accept: "application/json" },
+  });
+  if (!res.ok) return httpErrorSnapshot("minimax", res);
+
+  const br = res.data && res.data.base_resp;
+  if (!br || br.status_code !== 0) {
+    return errorSnapshot("minimax", "net", (br && br.status_msg) || "ошибка API MiniMax");
+  }
+  const list = Array.isArray(res.data.model_remains) ? res.data.model_remains : [];
+  const model = list.find((m) => m && m.model_name === "general") || list[0];
+  if (!model) return errorSnapshot("minimax", "nodata", "нет данных по модели general");
+
+  const buckets = [];
+  if (Number.isFinite(model.current_interval_remaining_percent)) {
+    buckets.push({
+      key: "daily",
+      label: "День",
+      pct: clampPct(100 - model.current_interval_remaining_percent),
+      resetAt: parseTimestampSec(model.end_time),
+    });
+  }
+  if (Number.isFinite(model.current_weekly_remaining_percent)) {
+    buckets.push({
+      key: "weekly",
+      label: "Неделя",
+      pct: clampPct(100 - model.current_weekly_remaining_percent),
+      resetAt: parseTimestampSec(model.weekly_end_time),
+    });
+  }
+  if (!buckets.length) return errorSnapshot("minimax", "nodata", "MiniMax не вернул остатков");
+  return { provider: "minimax", fetchedAt: Date.now() / 1000, source: "api", buckets, error: null };
+}
+
+function codexBarWindowLabel(providerId, winKey, win) {
+  const mapped = CODEXBAR_WINDOW_LABELS[String(providerId || "").toLowerCase()];
+  if (mapped && mapped[winKey]) return mapped[winKey];
+  const mins = win && Number(win.windowMinutes);
+  if (Number.isFinite(mins) && mins > 0) {
+    if (mins >= 28 * 1440) return "Месяц";
+    if (mins >= 7 * 1440) return "Неделя";
+    if (mins >= 1440) return mins === 1440 ? "День" : Math.round(mins / 1440) + "д";
+    if (mins >= 60) return Math.round(mins / 60) + "ч";
+    return mins + "м";
+  }
+  return winKey === "primary" ? "Основной" : "Доп.";
+}
+
+async function fetchCodexBarAll(ctx, port) {
+  const res = await fetchJson(ctx, "http://127.0.0.1:" + port + "/usage", {
+    method: "GET",
+    headers: { Accept: "application/json" },
+  });
+  if (!res.ok) return { error: httpErrorSnapshot("codexbar", res) };
+  if (!Array.isArray(res.data)) {
+    return { error: errorSnapshot("codexbar", "net", "неожиданный ответ codexbar serve", "codexbar") };
+  }
+  return { provider: "codexbar", fetchedAt: Date.now() / 1000, source: "codexbar", payloads: res.data, buckets: [], error: null };
+}
+
+function extractCodexBarSnapshot(rawSnap, provId, account) {
+  if (!provId) return errorSnapshot("codexbar", "auth", "укажите провайдера CodexBar", "codexbar");
+  if (!rawSnap || rawSnap.error) return rawSnap || errorSnapshot("codexbar", "net", "нет данных CodexBar", "codexbar");
+  const payloads = Array.isArray(rawSnap.payloads) ? rawSnap.payloads : [];
+
+  const matches = payloads.filter((p) => p && String(p.provider || "").toLowerCase() === provId.toLowerCase());
+  const payload = account
+    ? matches.find((p) => String(p.account || "") === account)
+    : (matches.find((p) => p.usage) || matches[0]);
+  if (!payload) return errorSnapshot("codexbar", "nodata", "CodexBar: нет данных для " + provId, "codexbar");
+  if (payload.error && payload.error.message) {
+    return errorSnapshot("codexbar", "net", String(payload.error.message), "codexbar");
+  }
+
+  const u = payload.usage || {};
+  const balanceOnly = !!CODEXBAR_BALANCE_ONLY[provId.toLowerCase()];
+  const buckets = [];
+  const winPairs = [["primary", u.primary], ["secondary", u.secondary], ["tertiary", u.tertiary]];
+  for (const [wk, w] of winPairs) {
+    if (!w || w.isSyntheticPlaceholder) continue;
+    const lbl = codexBarWindowLabel(provId, wk, w);
+    if (balanceOnly && wk === "primary") {
+      buckets.push({
+        key: wk,
+        label: clampUtf8(lbl, 19),
+        label16: clampUtf8(lbl, 27),
+        pct: null,
+        resetAt: 0,
+        sec: clampUtf8(String(w.resetDescription || "—"), 23),
+      });
+    } else if (Number.isFinite(w.usedPercent)) {
+      buckets.push({
+        key: wk,
+        label: clampUtf8(lbl, 19),
+        label16: clampUtf8(lbl, 27),
+        pct: clampPct(w.usedPercent),
+        resetAt: parseTimestampSec(w.resetsAt),
+      });
+    }
+  }
+  for (const ex of (Array.isArray(u.extraRateWindows) ? u.extraRateWindows : [])) {
+    if (buckets.length >= 4) break;
+    if (!ex || !ex.window || ex.usageKnown === false || !Number.isFinite(ex.window.usedPercent)) continue;
+    const lbl = String(ex.title || ex.id || "Квота");
+    buckets.push({
+      key: "extra_" + slugify(ex.id || lbl),
+      label: clampUtf8(lbl, 19),
+      label16: clampUtf8(lbl, 27),
+      pct: clampPct(ex.window.usedPercent),
+      resetAt: parseTimestampSec(ex.window.resetsAt),
+    });
+  }
+
+  if (!buckets.length) return errorSnapshot("codexbar", "nodata", "нет окон у " + provId, "codexbar");
+  return { provider: "codexbar", fetchedAt: rawSnap.fetchedAt, source: "codexbar", buckets: buckets.slice(0, 4), error: null };
+}
+
+// Проекция общего нефильтрованного снимка на настройки конкретного экземпляра
+function projectSnapshot(inst, rawSnap) {
+  if (!rawSnap || rawSnap.error) return rawSnap;
+  const prov = String(inst.settings.get("provider") || "claude");
+  if (prov === "codexbar") {
+    const provId = String(inst.settings.get("codexBarProvider") || "").trim();
+    const account = String(inst.settings.get("codexBarAccount") || "").trim();
+    return extractCodexBarSnapshot(rawSnap, provId, account);
+  }
+  if (prov === "claude") {
+    const showScoped = inst.settings.get("claudeScoped") !== false;
+    const list = showScoped ? rawSnap.buckets : rawSnap.buckets.filter((b) => !b.scoped);
+    return {
+      provider: rawSnap.provider,
+      fetchedAt: rawSnap.fetchedAt,
+      source: rawSnap.source,
+      buckets: list.slice(0, 4),
+      error: null,
+    };
+  }
+  if (prov === "gemini") {
+    const filter = String(inst.settings.get("geminiModel") || "").trim();
+    const selected = filter
+      ? rawSnap.buckets.filter((m) => m.key === filter || m.label === filter)
+      : rawSnap.buckets.slice(0, 4);
+    const out = selected.length ? selected.slice(0, 4) : rawSnap.buckets.slice(0, 4);
+    return {
+      provider: rawSnap.provider,
+      fetchedAt: rawSnap.fetchedAt,
+      source: rawSnap.source,
+      buckets: out,
+      error: null,
+    };
+  }
+  return rawSnap;
+}
+
+// ---- отображение карточек, сущностей и тостов -------------------------------
+
+function displayNameOf(inst) {
+  const custom = String(inst.settings.get("label") || "").trim();
+  if (custom) return custom;
+  const prov = String(inst.settings.get("provider") || "claude");
+  if (prov === "codexbar") {
+    const cb = String(inst.settings.get("codexBarProvider") || "").trim();
+    if (cb) return cb.charAt(0).toUpperCase() + cb.slice(1);
+  }
+  return PROVIDER_TITLES[prov] || inst.name || prov;
+}
+
+// Первые два варианта НЕ обрезаем заранее, чтобы хост (PluginPayloadSchema.Pick)
+// сам выбрал самый длинный вариант, влезающий в 31 байт UTF-8 целиком.
+function buildSummaryTitle(name, resetStr) {
+  if (!resetStr) return clampUtf8(name, 31);
+  return [
+    name + " · сброс " + resetStr,
+    name + " · " + resetStr,
+    clampUtf8(resetStr, 31),
+  ];
+}
+
+function renderInstance(ctx, inst, snap, staleError, thresholds, toastState, saveToastState) {
+  const nowSec = Date.now() / 1000;
+  const name = displayNameOf(inst);
+  const pfx = entityPrefix(inst.id);
+
+  if (!snap || !snap.buckets || !snap.buckets.length) {
+    const errText = (snap && snap.error && snap.error.text) || (staleError && staleError.text) || "нет данных";
+    const errKind = (snap && snap.error && snap.error.kind) || (staleError && staleError.kind) || "error";
+    // Сохраняем summary с явным прочерком и текстом сбоя, чтобы карточка не исчезала у тех, кто поставил только summary
+    inst.cards.summary.set({
+      title: [name + " · " + errText, clampUtf8(errText, 31)],
+      rows: [{ label: clampUtf8(name, 19), pct: 0, sec: "—" }],
+      state: errKind,
+    });
+    inst.cards.secondary.remove();
+    inst.cards.primary.set({
+      title: clampUtf8(name, 79),
+      titleShort: clampUtf8(name, 15),
+      pct: 0,
+      error: true,
+      foot: clampUtf8(errText, 23),
+      state: errKind,
+    });
+    ctx.entities.setMany({
+      [pfx + "primary_pct"]: null,
+      [pfx + "secondary_pct"]: null,
+      [pfx + "primary_reset_min"]: null,
+      [pfx + "secondary_reset_min"]: null,
+      [pfx + "state"]: errKind === "auth" || errKind === "expired" ? "auth" : errKind === "rate_limit" ? "rate_limit" : "error",
+    });
+    return { ok: false, statusText: errText };
+  }
+
+  const pctBuckets = [];
+  const rows = [];
+  for (const b of snap.buckets) {
+    const pct = effectivePct(b, nowSec);
+    if (pct !== null) pctBuckets.push({ bucket: b, pct });
+    if (rows.length < 4) {
+      const row = {
+        label: clampUtf8(b.label, 19),
+        pct: pct !== null ? pct : 0,
+      };
+      // Сохраняем длинную подпись только если она реально расширяет обрезанный label (отсеивает и старый кэш с «AGY · »)
+      const longLabel = b.label16 ? clampUtf8(b.label16, 27) : "";
+      if (longLabel && longLabel !== row.label && longLabel.indexOf(row.label) === 0) {
+        row.label16 = longLabel;
+      }
+      if (b.sec) row.sec = clampUtf8(b.sec, 23);
+      rows.push(row);
+    }
+  }
+
+  const b1 = pctBuckets[0] || null;
+  const b2 = pctBuckets[1] || null;
+  const r1Sec = b1 && b1.bucket.resetAt > nowSec ? b1.bucket.resetAt - nowSec : 0;
+  const r2Sec = b2 && b2.bucket.resetAt > nowSec ? b2.bucket.resetAt - nowSec : 0;
+
+  let headlineReset = "";
+  if (b2 && b2.pct >= thresholds.critAt && r2Sec > 0) headlineReset = fmtCountdown(r2Sec);
+  else if (r1Sec > 0) headlineReset = fmtCountdown(r1Sec);
+  else if (r2Sec > 0) headlineReset = fmtCountdown(r2Sec);
+
+  const summaryPayload = {
+    title: buildSummaryTitle(name, headlineReset),
+    rows,
+    state: b1 ? (b1.pct + "%") : (rows[0] && rows[0].sec ? rows[0].sec : "—"),
+  };
+  if (b1 !== null) summaryPayload.number = b1.pct;
+  else if (b2 !== null) summaryPayload.number = b2.pct;
+  inst.cards.summary.set(summaryPayload);
+
+  const staleAgeMin = staleError ? Math.max(1, Math.round((nowSec - (snap.fetchedAt || nowSec)) / 60)) : 0;
+  const staleFoot = staleError
+    ? clampUtf8((staleError.kind === "rate_limit" ? "429 · кэш " : "кэш ") + staleAgeMin + "м", 23)
+    : "";
+
+  if (b1) {
+    const p1 = {
+      title: clampUtf8(name + " · " + b1.bucket.label, 79),
+      titleShort: clampUtf8(name, 15),
+      pct: b1.pct,
+      number: b1.pct,
+      state: b1.pct + "%",
+    };
+    if (r1Sec > 0) p1.eta = clampUtf8(fmtCountdown(r1Sec), 11);
+    const foot1 = staleFoot || b1.bucket.shortUnit || "";
+    if (foot1) p1.foot = clampUtf8(foot1, 23);
+    inst.cards.primary.set(p1);
+  } else {
+    const first = snap.buckets[0];
+    inst.cards.primary.set({
+      title: clampUtf8(name + " · " + first.label, 79),
+      titleShort: clampUtf8(name, 15),
+      pct: 0,
+      foot: clampUtf8(first.sec || staleFoot || "—", 23),
+      state: first.sec || "—",
+    });
+  }
+
+  if (b2) {
+    const p2 = {
+      title: clampUtf8(name + " · " + b2.bucket.label, 79),
+      titleShort: clampUtf8(b2.bucket.label, 15),
+      pct: b2.pct,
+      number: b2.pct,
+      state: b2.pct + "%",
+    };
+    if (r2Sec > 0) p2.eta = clampUtf8(fmtCountdown(r2Sec), 11);
+    const foot2 = staleFoot || b2.bucket.shortUnit || "";
+    if (foot2) p2.foot = clampUtf8(foot2, 23);
+    inst.cards.secondary.set(p2);
+  } else {
+    inst.cards.secondary.remove();
+  }
+
+  const maxPct = Math.max(b1 ? b1.pct : 0, b2 ? b2.pct : 0);
+  let entState = "ok";
+  if (staleError) {
+    entState = staleError.kind === "auth" || staleError.kind === "expired" ? "auth"
+      : staleError.kind === "rate_limit" ? "rate_limit" : "error";
+  } else if ((b1 || b2) && maxPct >= thresholds.critAt) entState = "crit";
+  else if ((b1 || b2) && maxPct >= thresholds.warnAt) entState = "warn";
+
+  ctx.entities.setMany({
+    [pfx + "primary_pct"]: b1 ? b1.pct : null,
+    [pfx + "secondary_pct"]: b2 ? b2.pct : null,
+    [pfx + "primary_reset_min"]: r1Sec > 0 ? Math.round(r1Sec / 60) : (b1 ? 0 : null),
+    [pfx + "secondary_reset_min"]: r2Sec > 0 ? Math.round(r2Sec / 60) : (b2 ? 0 : null),
+    [pfx + "state"]: entState,
+  });
+
+  // Тосты по порогу и сбросу: квантование resetAt до минуты защищает от ±1 с дрейфа сервера
+  if (thresholds.toastThreshold || thresholds.toastReset) {
+    let toastDirty = false;
+    for (const item of [b1, b2]) {
+      if (!item) continue;
+      const k = inst.id + ":" + item.bucket.key;
+      const prev = toastState[k] || { pct: -1, resetAt: 0, warnedWin: 0, critWin: 0 };
+      const winId = item.bucket.resetAt > 0 ? Math.round(item.bucket.resetAt / 60) : 1;
+      if (thresholds.toastThreshold) {
+        if (item.pct >= thresholds.critAt && prev.critWin !== winId) {
+          ctx.toast("critical", name + ": " + item.bucket.label + " " + item.pct + "%",
+            item.bucket.resetAt > nowSec ? "Сброс через " + fmtCountdown(item.bucket.resetAt - nowSec) : "");
+          prev.critWin = winId;
+          prev.warnedWin = winId;
+          toastDirty = true;
+        } else if (item.pct >= thresholds.warnAt && prev.warnedWin !== winId) {
+          ctx.toast("warn", name + ": " + item.bucket.label + " " + item.pct + "%",
+            item.bucket.resetAt > nowSec ? "Сброс через " + fmtCountdown(item.bucket.resetAt - nowSec) : "");
+          prev.warnedWin = winId;
+          toastDirty = true;
+        }
+      }
+      if (thresholds.toastReset && prev.pct >= thresholds.warnAt) {
+        const localExpired = prev.resetAt > 0 && nowSec >= prev.resetAt && item.pct === 0;
+        const serverRolled = prev.resetAt > 0 && item.bucket.resetAt > prev.resetAt + 60 && item.pct < prev.pct;
+        if (localExpired || serverRolled) {
+          ctx.toast("done", name + ": " + item.bucket.label + " сброшен", "Лимит обновлён");
+          toastDirty = true;
+        }
+      }
+      if (prev.pct !== item.pct || prev.resetAt !== item.bucket.resetAt) {
+        prev.pct = item.pct;
+        prev.resetAt = item.bucket.resetAt;
+        toastDirty = true;
+      }
+      toastState[k] = prev;
+    }
+    if (toastDirty && saveToastState) saveToastState();
+  }
+
+  const parts = [];
+  if (b1) parts.push(b1.bucket.label.toLowerCase() + " " + b1.pct + "%");
+  if (b2) parts.push(b2.bucket.label.toLowerCase() + " " + b2.pct + "%");
+  if (!parts.length && rows[0]) parts.push(rows[0].label.toLowerCase() + " " + (rows[0].sec || rows[0].pct + "%"));
+  if (staleError) parts.push("(" + staleError.text + ")");
+  return { ok: !staleError, statusText: parts.join(" · ") };
+}
+
+// ---- точка входа плагина ----------------------------------------------------
+
+definePlugin({
+  cards: {
+    summary: {
+      label: "Сводка лимитов",
+      type: "meters",
+      families: ["M", "H", "L"],
+      input: { tap: "refresh", hold: "@full" },
+      fields: { number: { label: "Главный %", kind: "number", unit: "%" } },
+    },
+    primary: {
+      label: "Окно 1 (сессия / лимит)",
+      type: "progress",
+      families: ["S", "M", "W", "H"],
+      input: { tap: "refresh", hold: "@full" },
+      fields: { number: { label: "Окно 1 %", kind: "number", unit: "%" } },
+    },
+    secondary: {
+      label: "Окно 2 (неделя)",
+      type: "progress",
+      families: ["S", "M", "W", "H"],
+      input: { tap: "refresh", hold: "@full" },
+      fields: { number: { label: "Окно 2 %", kind: "number", unit: "%" } },
+    },
+  },
+
+  providers: {
+    async listCodexBarProviders(ctx, formValues) {
+      const port = parseNum(formValues && formValues.codexBarPort, 8080);
+      const res = await fetchCodexBarAll(ctx, port);
+      if (res.error) {
+        const msg = (res.error.error && res.error.error.text) || "codexbar serve недоступен";
+        throw new Error(msg);
+      }
+      const items = [];
+      const seen = {};
+      for (const p of res.payloads) {
+        if (!p || !p.provider) continue;
+        const id = String(p.provider);
+        const acc = p.account ? String(p.account) : "";
+        const dedup = id.toLowerCase() + "|" + acc;
+        if (seen[dedup]) continue;
+        seen[dedup] = true;
+        const pct = p.usage && p.usage.primary && Number.isFinite(p.usage.primary.usedPercent)
+          ? Math.round(p.usage.primary.usedPercent) + "%" : "";
+        const detailParts = [];
+        if (acc) detailParts.push(acc);
+        if (pct) detailParts.push(pct);
+        items.push({ id, label: acc ? id + " (" + acc + ")" : id, detail: detailParts.join(" · ") });
+      }
+      return items;
+    },
+
+    async listGeminiModels(ctx, formValues) {
+      const seen = {};
+      const items = [];
+      const addModel = (m) => {
+        if (!m || seen[m]) return;
+        seen[m] = true;
+        items.push({ id: String(m), label: String(m).replace(/^models\//, "") });
+      };
+
+      const formDir = String((formValues && formValues.geminiDir) || "").trim();
+      if (ctx.storage) {
+        if (formDir) {
+          const byDir = ctx.storage.get("gemini_models_" + simpleHash(formDir.toLowerCase()));
+          if (Array.isArray(byDir)) {
+            for (const m of byDir) addModel(m);
+          }
+        }
+        if (!items.length && ctx.instances) {
+          for (const info of ctx.instances.list()) {
+            const list = ctx.storage.get("gemini_models_" + info.id);
+            if (Array.isArray(list)) {
+              for (const m of list) addModel(m);
+            }
+          }
+        }
+      }
+
+      // Если кэша ещё нет, но папка .gemini указана в форме — пробуем загрузить модели на лету
+      if (!items.length && formDir && ctx.files) {
+        const fakeInst = {
+          id: "form",
+          settings: {
+            get(k) { return formValues ? formValues[k] : undefined; },
+          },
+          files: ctx.files,
+        };
+        const snap = await fetchGemini(ctx, fakeInst);
+        if (snap && !snap.error && Array.isArray(snap.buckets)) {
+          for (const b of snap.buckets) {
+            if (b.key && b.key !== "overall") addModel(b.key);
+          }
+        }
+      }
+      return items;
+    },
+  },
+
+  activate(ctx) {
+    const sharedCache = {};      // fetchKey -> { snap, at } (нефильтрованные снимки)
+    const inFlight = {};         // fetchKey -> Promise<rawSnap>
+    const rateState = {};        // fetchKey -> { count429, cooldownUntil, lastRemoteAt }
+    const savedToast = ctx.storage ? ctx.storage.get("toast_state") : null;
+    const toastState = savedToast && typeof savedToast === "object" ? savedToast : {};
+    const runners = {};          // instId -> { poll, state, fkey }
+
+    function saveToastState() {
+      if (ctx.storage) ctx.storage.set("toast_state", toastState);
+    }
+
+    const entityDecls = [];
+    ctx.instances.each((inst) => {
+      const pfx = entityPrefix(inst.id);
+      const sec = displayNameOf(inst);
+      entityDecls.push(
+        { id: pfx + "primary_pct", label: sec + ": окно 1", kind: "number", unit: "%", section: sec },
+        { id: pfx + "secondary_pct", label: sec + ": окно 2", kind: "number", unit: "%", section: sec },
+        { id: pfx + "primary_reset_min", label: sec + ": сброс 1", kind: "number", unit: "мин", section: sec },
+        { id: pfx + "secondary_reset_min", label: sec + ": сброс 2", kind: "number", unit: "мин", section: sec },
+        { id: pfx + "state", label: sec + ": состояние", kind: "string", states: ["ok", "warn", "crit", "auth", "rate_limit", "error"], section: sec }
+      );
+    });
+    if (entityDecls.length) ctx.entities.declare(entityDecls);
+
+    function getThresholds() {
+      return {
+        warnAt: parseNum(ctx.settings.get("warnAt"), 80),
+        critAt: parseNum(ctx.settings.get("critAt"), 95),
+        toastThreshold: !!ctx.settings.get("toastThreshold"),
+        toastReset: !!ctx.settings.get("toastReset"),
+      };
+    }
+
+    function getApiIntervalSec() {
+      const m = parseNum(ctx.settings.get("apiIntervalMin"), 10);
+      return (m >= 5 ? m : 10) * 60;
+    }
+
+    function fetchKeyOf(inst) {
+      const prov = String(inst.settings.get("provider") || "claude");
+      if (prov === "claude") return "claude:" + String(inst.settings.get("claudeDir") || "").trim().toLowerCase() + ":" + String(inst.settings.get("claudeSource") || "auto");
+      if (prov === "codex") return "codex:" + String(inst.settings.get("codexDir") || "").trim().toLowerCase();
+      if (prov === "gemini") return "gemini:" + String(inst.settings.get("geminiDir") || "").trim().toLowerCase() + ":" + String(inst.settings.get("geminiProjectId") || "").trim();
+      if (prov === "antigravity") {
+        const rt = String(inst.settings.get("agyRuntime") || "auto").trim().toLowerCase();
+        const distro = rt === "local" ? "" : String(inst.settings.get("agyWslDistro") || "").trim().toLowerCase();
+        return "antigravity:" + rt + ":" + distro;
+      }
+      // Один запрос GET /usage на порт для всех провайдеров CodexBar
+      if (prov === "codexbar") return "codexbar:" + parseNum(inst.settings.get("codexBarPort"), 8080);
+      return prov + ":" + simpleHash(inst.settings.get("apiKey") || "") + ":" + String(inst.settings.get("opencodeWorkspace") || "");
+    }
+
+    function filterKeyOf(inst) {
+      const prov = String(inst.settings.get("provider") || "claude");
+      if (prov === "claude") return String(inst.settings.get("claudeScoped") !== false);
+      if (prov === "gemini") return String(inst.settings.get("geminiModel") || "").trim();
+      if (prov === "codexbar") return String(inst.settings.get("codexBarProvider") || "").trim().toLowerCase() + "|" + String(inst.settings.get("codexBarAccount") || "").trim();
+      return "";
+    }
+
+    function isInstanceActive(instId) {
+      const placed = ctx.cards.placed();
+      for (const cid of ["summary", "primary", "secondary"]) {
+        if (placed.indexOf(cardIdFor(cid, instId)) >= 0) return true;
+      }
+      const pfx = entityPrefix(instId);
+      const demanded = ctx.entities.demanded();
+      for (const e of ["primary_pct", "secondary_pct", "primary_reset_min", "secondary_reset_min", "state"]) {
+        if (demanded.indexOf(pfx + e) >= 0) return true;
+      }
+      return false;
+    }
+
+    async function runProviderRemote(inst) {
+      const prov = String(inst.settings.get("provider") || "claude");
+      if (prov === "claude") return await fetchClaude(ctx, inst, true);
+      if (prov === "codex") return await fetchCodex(ctx, inst);
+      if (prov === "gemini") return await fetchGemini(ctx, inst);
+      if (prov === "antigravity") return await fetchAntigravity(ctx, inst);
+      if (prov === "openrouter") return await fetchOpenRouter(ctx, inst);
+      if (prov === "opencode") return await fetchOpenCode(ctx, inst);
+      if (prov === "minimax") return await fetchMiniMax(ctx, inst);
+      if (prov === "codexbar") {
+        const port = parseNum(inst.settings.get("codexBarPort"), 8080);
+        const all = await fetchCodexBarAll(ctx, port);
+        return all.error || all;
+      }
+      return errorSnapshot(prov, "nodata", "неизвестный провайдер " + prov);
+    }
+
+    async function fetchDeduplicated(inst, fkey, force) {
+      const nowSec = Date.now() / 1000;
+      const rs = rateState[fkey] || (rateState[fkey] = { count429: 0, cooldownUntil: 0, lastRemoteAt: 0 });
+
+      if (rs.cooldownUntil > nowSec) {
+        const left = Math.ceil(rs.cooldownUntil - nowSec);
+        return errorSnapshot(String(inst.settings.get("provider") || ""), "rate_limit", "пауза 429 (" + left + "с)");
+      }
+
+      if (!force && sharedCache[fkey] && (nowSec - sharedCache[fkey].at) < 25) {
+        return sharedCache[fkey].snap;
+      }
+      // Cooldown на ручной refresh действует только если уже есть успешный кэш
+      if (force && sharedCache[fkey] && rs.lastRemoteAt > 0 && (nowSec - rs.lastRemoteAt) < MANUAL_COOLDOWN_SEC) {
+        return sharedCache[fkey].snap;
+      }
+
+      if (!inFlight[fkey]) {
+        rs.lastRemoteAt = nowSec;
+        inFlight[fkey] = runProviderRemote(inst).then(
+          (snap) => {
+            delete inFlight[fkey];
+            if (snap && snap.error && snap.error.kind === "rate_limit") {
+              rs.count429 += 1;
+              const backoff = Math.min(300, 30 * Math.pow(2, rs.count429 - 1));
+              const retryAfter = Number.isFinite(snap.error.retryAfterSec) ? snap.error.retryAfterSec : 0;
+              const waitSec = rs.count429 >= CIRCUIT_MAX_429
+                ? Math.max(CIRCUIT_COOLDOWN_SEC, retryAfter)
+                : Math.max(backoff, retryAfter);
+              rs.cooldownUntil = Date.now() / 1000 + waitSec;
+            } else if (snap && !snap.error) {
+              rs.count429 = 0;
+              rs.cooldownUntil = 0;
+              sharedCache[fkey] = { snap, at: Date.now() / 1000 };
+            }
+            return snap;
+          },
+          (err) => {
+            delete inFlight[fkey];
+            return errorSnapshot(String(inst.settings.get("provider") || ""), "net", String(err && err.message ? err.message : err));
+          }
+        );
+      }
+      return await inFlight[fkey];
+    }
+
+    ctx.instances.each((inst) => {
+      const fkey = fetchKeyOf(inst);
+      const fltKey = filterKeyOf(inst);
+      const storageKey = "snap:" + inst.id;
+      const saved = ctx.storage ? ctx.storage.get(storageKey) : null;
+      const validSaved = saved && typeof saved === "object"
+        && saved.fetchKey === fkey && saved.filterKey === fltKey
+        && saved.snap && Array.isArray(saved.snap.buckets)
+        ? saved.snap : null;
+
+      const localState = {
+        snap: validSaved,
+        lastError: null,
+        appliedAt: validSaved ? (validSaved.fetchedAt || 0) : 0,
+        didInitialFetch: false,
+        forceNext: false,
+      };
+
+      const handle = inst.poll(async () => {
+        const prov = String(inst.settings.get("provider") || "claude");
+        const nowSec = Date.now() / 1000;
+        const force = localState.forceNext;
+        localState.forceNext = false;
+        const active = isInstanceActive(inst.id);
+
+        // 1. Локальный мост Claude проверяем на каждом тике (дёшево и без сети)
+        let rawFresh = null;
+        if (prov === "claude") {
+          const srcMode = String(inst.settings.get("claudeSource") || "auto");
+          if (srcMode === "bridge" || srcMode === "auto") {
+            const bridge = await fetchClaude(ctx, inst, false);
+            if (bridge && !bridge.error && (srcMode === "bridge" || (bridge.fetchedAt > 0 && (nowSec - bridge.fetchedAt) <= BRIDGE_FRESH_SEC))) {
+              rawFresh = bridge;
+            } else if (srcMode === "bridge") {
+              rawFresh = bridge;
+            }
+          }
+        }
+
+        // 2. Если другой экземпляр уже обновил sharedCache по этому fetchKey — забираем сразу, не застревая
+        if (!rawFresh && !force && sharedCache[fkey] && sharedCache[fkey].at > localState.appliedAt) {
+          rawFresh = sharedCache[fkey].snap;
+          localState.didInitialFetch = true;
+        }
+
+        // 3. Сетевой / CLI опрос: только при force или когда экземпляр размещён / востребован
+        if (!rawFresh) {
+          const apiSec = getApiIntervalSec();
+          const rs = rateState[fkey] || { lastRemoteAt: 0 };
+          const due = force || (active && (!localState.didInitialFetch || (nowSec - rs.lastRemoteAt) >= apiSec));
+          if (due) {
+            localState.didInitialFetch = true;
+            rawFresh = await fetchDeduplicated(inst, fkey, force);
+          }
+        }
+
+        if (rawFresh) {
+          const projected = projectSnapshot(inst, rawFresh);
+          if (projected && !projected.error) {
+            localState.snap = projected;
+            localState.lastError = null;
+            localState.appliedAt = (sharedCache[fkey] && sharedCache[fkey].at) || Date.now() / 1000;
+            if (ctx.storage) ctx.storage.set(storageKey, { fetchKey: fkey, filterKey: fltKey, snap: projected });
+          } else if (projected && projected.error) {
+            localState.lastError = projected.error;
+          }
+        }
+
+        // Неактивный экземпляр без данных и без ошибок спит без шума
+        if (!active && !localState.snap && !localState.lastError) {
+          return "ждёт размещения карточки";
+        }
+
+        const out = renderInstance(ctx, inst, localState.snap, localState.lastError, getThresholds(), toastState, saveToastState);
+        if (!out.ok && !localState.snap) {
+          // Бросаем ошибку в inst.poll, чтобы InstanceStatus() корректно агрегировал статус по экземплярам
+          throw new Error(out.statusText);
+        }
+        return out.statusText;
+      }, { everySetting: "localIntervalSec", staleFactor: 6 });
+
+      runners[inst.id] = { poll: handle, state: localState, fkey };
+    });
+
+    function wakeIfActive() {
+      for (const id of Object.keys(runners)) {
+        if (isInstanceActive(id)) runners[id].poll.now();
+      }
+    }
+
+    ctx.cards.onPlacedChanged(wakeIfActive);
+    ctx.entities.onDemandChanged(wakeIfActive);
+
+    ctx.actions.refresh.on((ev) => {
+      const nowSec = Date.now() / 1000;
+      const targetIds = (ev && ev.instance && runners[ev.instance])
+        ? [ev.instance]
+        : Object.keys(runners);
+
+      let blockedText = "";
+      let triggered = 0;
+      for (const id of targetIds) {
+        const r = runners[id];
+        const rs = rateState[r.fkey];
+        if (rs && rs.cooldownUntil > nowSec) {
+          blockedText = "пауза 429 (" + Math.ceil(rs.cooldownUntil - nowSec) + "с)";
+          continue;
+        }
+        r.state.forceNext = true;
+        r.poll.now();
+        triggered += 1;
+      }
+      if (triggered === 0 && blockedText) return { fail: blockedText };
+      return "ok";
+    });
+  },
+});
