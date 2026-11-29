@@ -1,0 +1,373 @@
+{
+  "id": "ai-limits",
+  "name": "Лимиты ИИ",
+  "version": "1.1.2",
+  "minAgent": "1.20.0",
+  "sdk": 22,
+  "entry": "plugin.js",
+  "permissions": {
+    "net": [
+      "api.anthropic.com",
+      "chatgpt.com",
+      "cloudcode-pa.googleapis.com",
+      "oauth2.googleapis.com",
+      "openrouter.ai",
+      "opencode.ai",
+      "platform.minimax.io",
+      "127.0.0.1"
+    ],
+    "files": [
+      "setting:claudeDir",
+      "setting:codexDir",
+      "setting:geminiDir",
+      "setting:agyConfigDir",
+      "setting:opencodeDir"
+    ],
+    "filesWrite": [
+      "setting:claudeDir",
+      "setting:codexDir",
+      "setting:geminiDir",
+      "setting:agyConfigDir",
+      "setting:opencodeDir"
+    ],
+    "notifications": true
+  },
+  "exec": [
+    {
+      "id": "agy_usage",
+      "run": "agy",
+      "args": ["--print", "/usage", "--print-timeout", "20s", "--output-format", "json"],
+      "timeoutSec": 30,
+      "wsl": true,
+      "env": {
+        "AGY_CLI_DISABLE_AUTO_UPDATE": "true"
+      }
+    },
+    {
+      "id": "claude_keychain",
+      "run": "security",
+      "args": ["find-generic-password", "-s", "Claude Code-credentials", "-w"],
+      "timeoutSec": 5
+    }
+  ],
+  "actions": {
+    "refresh": {
+      "label": "Лимиты ИИ: обновить",
+      "title": "Обновить",
+      "icon": "arrow-clockwise"
+    }
+  },
+  "settings": [
+    {
+      "key": "apiIntervalMin",
+      "type": "number",
+      "label": "Сетевой опрос раз в N минут",
+      "default": 10,
+      "min": 5,
+      "max": 60,
+      "section": "Опрос"
+    },
+    {
+      "key": "localIntervalSec",
+      "type": "number",
+      "label": "Обновление таймера / локального моста, с",
+      "default": 30,
+      "min": 10,
+      "max": 300,
+      "section": "Опрос"
+    },
+    {
+      "key": "warnAt",
+      "type": "number",
+      "label": "Порог предупреждения, %",
+      "default": 80,
+      "min": 0,
+      "max": 100,
+      "section": "Пороги и уведомления"
+    },
+    {
+      "key": "critAt",
+      "type": "number",
+      "label": "Критический порог, %",
+      "default": 95,
+      "min": 0,
+      "max": 100,
+      "section": "Пороги и уведомления"
+    },
+    {
+      "key": "toastThreshold",
+      "type": "bool",
+      "label": "Тост при достижении порога",
+      "default": false,
+      "section": "Пороги и уведомления"
+    },
+    {
+      "key": "toastReset",
+      "type": "bool",
+      "label": "Тост при сбросе окна",
+      "default": false,
+      "section": "Пороги и уведомления"
+    },
+    {
+      "key": "toastAgentWaiting",
+      "type": "bool",
+      "label": "Тост, когда агент ждёт ответа",
+      "default": true,
+      "section": "Статус агента"
+    },
+    {
+      "key": "toastAgentDone",
+      "type": "bool",
+      "label": "Тост, когда агент закончил работу",
+      "default": false,
+      "section": "Статус агента"
+    },
+    {
+      "key": "agentStaleMin",
+      "type": "number",
+      "label": "Считать «думает» устаревшим через N мин",
+      "default": 15,
+      "min": 2,
+      "max": 120,
+      "section": "Статус агента"
+    }
+  ],
+  "instances": {
+    "label": "Провайдер",
+    "settings": [
+      {
+        "key": "label",
+        "type": "string",
+        "label": "Название (пусто — имя провайдера)"
+      },
+      {
+        "key": "provider",
+        "type": "select",
+        "label": "Провайдер",
+        "required": true,
+        "default": "claude",
+        "options": [
+          { "value": "claude", "label": "Claude" },
+          { "value": "codex", "label": "Codex" },
+          { "value": "gemini", "label": "Gemini CLI" },
+          { "value": "antigravity", "label": "Antigravity" },
+          { "value": "openrouter", "label": "OpenRouter" },
+          { "value": "opencode", "label": "OpenCode" },
+          { "value": "minimax", "label": "MiniMax" },
+          { "value": "codexbar", "label": "CodexBar" }
+        ]
+      },
+      {
+        "key": "claudeSource",
+        "type": "select",
+        "label": "Источник Claude",
+        "default": "auto",
+        "options": [
+          { "value": "auto", "label": "Авто (свежий мост → OAuth API)" },
+          { "value": "oauth", "label": "Только OAuth API (.credentials.json)" },
+          { "value": "bridge", "label": "Только мост (usee-limits.json)" }
+        ],
+        "showWhen": { "field": "provider", "in": ["claude"] }
+      },
+      {
+        "key": "claudeDir",
+        "type": "string",
+        "label": "Папка Claude Code (.claude)",
+        "editor": { "type": "folder", "options": "%USERPROFILE%\\.claude;{wsl:.claude};~/.claude" },
+        "showWhen": { "field": "provider", "in": ["claude"] }
+      },
+      {
+        "key": "claudeScoped",
+        "type": "bool",
+        "label": "Показывать модельные лимиты (Sonnet и др.)",
+        "default": true,
+        "showWhen": { "field": "provider", "in": ["claude"] }
+      },
+      {
+        "type": "info",
+        "text": "Авто-режим читает usee-limits.json (если открыт Claude Code со statusline-мостом) либо токен из .credentials.json (на macOS при отсутствии файла пробует Keychain). Токен читается без перезаписи.",
+        "showWhen": { "field": "provider", "in": ["claude"] }
+      },
+      {
+        "key": "codexDir",
+        "type": "string",
+        "label": "Папка Codex (.codex)",
+        "required": true,
+        "editor": { "type": "folder", "options": "%USERPROFILE%\\.codex;{wsl:.codex};~/.codex" },
+        "showWhen": { "field": "provider", "in": ["codex"] }
+      },
+      {
+        "key": "geminiDir",
+        "type": "string",
+        "label": "Папка Gemini CLI (.gemini)",
+        "required": true,
+        "editor": { "type": "folder", "options": "%USERPROFILE%\\.gemini;{wsl:.gemini};~/.gemini" },
+        "showWhen": { "field": "provider", "in": ["gemini"] }
+      },
+      {
+        "key": "geminiProjectId",
+        "type": "string",
+        "label": "Google Cloud Project ID (пусто — авто)",
+        "showWhen": { "field": "provider", "in": ["gemini"] }
+      },
+      {
+        "key": "geminiModel",
+        "type": "string",
+        "label": "Модель Gemini (пусто — топ моделей / общая)",
+        "editor": { "type": "autocomplete", "options": "listGeminiModels" },
+        "showWhen": { "field": "provider", "in": ["gemini"] }
+      },
+      {
+        "key": "geminiClientId",
+        "type": "string",
+        "label": "OAuth Client ID (необязательно, для автообновления токена)",
+        "showWhen": { "field": "provider", "in": ["gemini"] }
+      },
+      {
+        "key": "geminiClientSecret",
+        "type": "secret",
+        "label": "OAuth Client Secret (необязательно)",
+        "showWhen": { "field": "provider", "in": ["gemini"] }
+      },
+      {
+        "key": "agyRuntime",
+        "type": "select",
+        "label": "Где искать agy",
+        "default": "auto",
+        "options": [
+          { "value": "auto", "label": "Авто (локально → WSL)" },
+          { "value": "local", "label": "Только локальный PATH" },
+          { "value": "wsl", "label": "Только WSL" }
+        ],
+        "showWhen": { "field": "provider", "in": ["antigravity"] }
+      },
+      {
+        "key": "agyWslDistro",
+        "type": "string",
+        "label": "Дистрибутив WSL (пусто — по умолчанию)",
+        "showWhen": { "field": "provider", "in": ["antigravity"] }
+      },
+      {
+        "key": "agyConfigDir",
+        "type": "string",
+        "label": "Папка настроек Antigravity (для статуса агента)",
+        "editor": { "type": "folder", "options": "%USERPROFILE%\\.gemini\\config;{wsl:.gemini/config};~/.gemini/config" },
+        "showWhen": { "field": "provider", "in": ["antigravity"] }
+      },
+      {
+        "type": "info",
+        "text": "Antigravity читает квоты командой `agy --print /usage --output-format json`. На Windows в режиме «Авто» сначала ищется локальный `agy`, а при его отсутствии команда запускается в WSL.",
+        "showWhen": { "field": "provider", "in": ["antigravity"] }
+      },
+      {
+        "key": "apiKey",
+        "type": "secret",
+        "label": "API-ключ",
+        "required": true,
+        "showWhen": { "field": "provider", "in": ["openrouter", "opencode", "minimax"] }
+      },
+      {
+        "key": "opencodeWorkspace",
+        "type": "string",
+        "label": "Workspace ID (wrk_…, необязательно)",
+        "showWhen": { "field": "provider", "in": ["opencode"] }
+      },
+      {
+        "key": "opencodeDir",
+        "type": "string",
+        "label": "Папка плагинов OpenCode (для статуса агента)",
+        "editor": { "type": "folder", "options": "%USERPROFILE%\\.config\\opencode\\plugins;{wsl:.config/opencode/plugins};~/.config/opencode/plugins" },
+        "showWhen": { "field": "provider", "in": ["opencode"] }
+      },
+      {
+        "key": "trackAgent",
+        "type": "bool",
+        "label": "Отслеживать статус агента (думает / ждёт / готов)",
+        "default": true,
+        "section": "Статус агента",
+        "showWhen": { "field": "provider", "in": ["claude", "codex", "gemini", "antigravity", "opencode"] }
+      },
+      {
+        "type": "info",
+        "label": "Подключить хук статуса",
+        "text": "Добавит хук Usee в конфиг агента (с бэкапом .usee.bak), чтобы дисплей видел, когда агент думает, ждёт ответа или закончил работу.",
+        "editor": { "type": "button", "options": "installAgentHook" },
+        "showWhen": { "field": "provider", "in": ["claude", "codex", "gemini", "antigravity", "opencode"] }
+      },
+      {
+        "type": "info",
+        "label": "Отключить хук статуса",
+        "editor": { "type": "button", "options": "removeAgentHook" },
+        "showWhen": { "field": "provider", "in": ["claude", "codex", "gemini", "antigravity", "opencode"] }
+      },
+      {
+        "key": "codexBarPort",
+        "type": "number",
+        "label": "Порт codexbar serve",
+        "default": 8080,
+        "min": 1024,
+        "max": 65535,
+        "showWhen": { "field": "provider", "in": ["codexbar"] }
+      },
+      {
+        "key": "codexBarProvider",
+        "type": "string",
+        "label": "Провайдер в CodexBar",
+        "required": true,
+        "editor": { "type": "autocomplete", "options": "listCodexBarProviders" },
+        "showWhen": { "field": "provider", "in": ["codexbar"] }
+      },
+      {
+        "key": "codexBarAccount",
+        "type": "string",
+        "label": "Аккаунт в CodexBar (необязательно)",
+        "showWhen": { "field": "provider", "in": ["codexbar"] }
+      }
+    ]
+  },
+  "preview": [
+    {
+      "card": "summary",
+      "type": "meters",
+      "data": {
+        "title": "Claude · 2:14 / 2д 5ч",
+        "rows": [
+          { "label": "Сессия", "pct": 38 },
+          { "label": "Неделя", "pct": 61 }
+        ]
+      }
+    },
+    {
+      "card": "primary",
+      "type": "progress",
+      "data": {
+        "title": "Claude · сессия",
+        "titleShort": "Claude",
+        "pct": 38,
+        "eta": "2:14"
+      }
+    },
+    {
+      "card": "secondary",
+      "type": "progress",
+      "data": {
+        "title": "Claude · неделя",
+        "titleShort": "Неделя",
+        "pct": 61,
+        "eta": "2д 5ч"
+      }
+    },
+    {
+      "card": "agent",
+      "type": "status",
+      "data": {
+        "icon": "chat-circle-dots",
+        "line1": "Claude · display",
+        "badge": "Ждёт ответа",
+        "line2": "Вопрос с выбором",
+        "on": true,
+        "alarm": true
+      }
+    }
+  ]
+}
