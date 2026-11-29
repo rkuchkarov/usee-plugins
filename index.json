@@ -1082,13 +1082,20 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "latest": {
-      "version": "1.2.3",
+      "version": "1.2.4",
       "minAgent": "1.17.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.3/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.3/plugin.js",
-      "sha256": "2348312F08CF8737081E88D3E9B8C616EA6B3A7D83670EBBEEC09ABCC3E75E83"
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.4/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.4/plugin.js",
+      "sha256": "C69B44F426D9876526ECC350F532D40630560723975CABAA2EBDB6ED012B71A5"
     },
     "versions": [
+      {
+        "version": "1.2.3",
+        "minAgent": "1.17.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.3/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.3/plugin.js",
+        "sha256": "2348312F08CF8737081E88D3E9B8C616EA6B3A7D83670EBBEEC09ABCC3E75E83"
+      },
       {
         "version": "1.2.2",
         "minAgent": "1.15.0",
