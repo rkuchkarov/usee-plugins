@@ -267,7 +267,7 @@
   {
     "id": "weather",
     "name": "Погода",
-    "description": "Текущая погода по городу через Open-Meteo (без ключа): gauge температуры и status условий (описание, ощущается, влажность, ветер)",
+    "description": "Текущая погода по городу через Open-Meteo (без ключа): карточка «Условия» — небо, температура, прогноз на часы и три дня; температура, влажность, ветер и давление — сущностями для условий сцен",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "latest": {
@@ -1118,5 +1118,20 @@
         "sha256": "AC6327CDE732234B624C3EA7885AE7DC29337A84F59A3251B556D4AFD32CD123"
       }
     ]
+  },
+  {
+    "id": "ai-limits",
+    "name": "Лимиты ИИ",
+    "description": "Лимиты и квоты ИИ (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): сводка meters с таймером сброса в заголовке, компактные progress-карточки окон, сущности на шину, обновление тапом",
+    "author": "Usee",
+    "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "latest": {
+      "version": "1.0.0",
+      "minAgent": "1.18.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.0.0/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.0.0/plugin.js",
+      "sha256": "098ED77EE429E5C38EB202A4761EC1CDEE3D2F7FFCF76DC3F597D701A4B5C429"
+    },
+    "versions": []
   }
 ]
