@@ -1225,5 +1225,20 @@
         "sha256": "098ED77EE429E5C38EB202A4761EC1CDEE3D2F7FFCF76DC3F597D701A4B5C429"
       }
     ]
+  },
+  {
+    "id": "calendar",
+    "name": "Календарь",
+    "description": "Расписание встреч и созвонов по iCal (.ics) из Google Calendar, Outlook, iCloud и Яндекс Календаря (до 3 фидов): список встреч (list), ближайшая встреча (status), живой таймер (timer), вход на звонок касанием (Meet/Zoom/Teams/Телемост/Толк) и напоминания",
+    "author": "Usee",
+    "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "latest": {
+      "version": "1.0.0",
+      "minAgent": "1.22.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.0.0/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.0.0/plugin.js",
+      "sha256": "D1EEBC936D43ACE9F3A36BFD219AE075ECF2EA3F06A0A8879197053B6C8F87D5"
+    },
+    "versions": []
   }
 ]
