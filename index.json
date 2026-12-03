@@ -1233,12 +1233,20 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "latest": {
-      "version": "1.0.0",
+      "version": "1.0.1",
       "minAgent": "1.22.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.0.0/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.0.0/plugin.js",
-      "sha256": "D1EEBC936D43ACE9F3A36BFD219AE075ECF2EA3F06A0A8879197053B6C8F87D5"
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.0.1/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.0.1/plugin.js",
+      "sha256": "5F6A4C05DF1A676A85B3633621E193B530D4241EA0C097BD3663538C90AD0A4F"
     },
-    "versions": []
+    "versions": [
+      {
+        "version": "1.0.0",
+        "minAgent": "1.22.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.0.0/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.0.0/plugin.js",
+        "sha256": "D1EEBC936D43ACE9F3A36BFD219AE075ECF2EA3F06A0A8879197053B6C8F87D5"
+      }
+    ]
   }
 ]
