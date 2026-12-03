@@ -1229,17 +1229,24 @@
   {
     "id": "calendar",
     "name": "Календарь",
-    "description": "Расписание встреч и созвонов по iCal (.ics) из Google Calendar, Outlook, iCloud и Яндекс Календаря (до 3 фидов): список встреч (list), ближайшая встреча (status), живой таймер (timer), вход на звонок касанием (Meet/Zoom/Teams/Телемост/Толк) и напоминания",
+    "description": "Расписание встреч и созвонов по iCal (.ics) из Google Calendar, Outlook, iCloud и Яндекс Календаря (экземплярами): список встреч (list), ближайшая встреча (status), живой таймер (timer), вход на звонок касанием (Meet/Zoom/Teams/Телемост/Толк) и напоминания",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "latest": {
-      "version": "1.0.1",
+      "version": "1.1.0",
       "minAgent": "1.22.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.0.1/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.0.1/plugin.js",
-      "sha256": "5F6A4C05DF1A676A85B3633621E193B530D4241EA0C097BD3663538C90AD0A4F"
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.1.0/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.1.0/plugin.js",
+      "sha256": "E193DAF4F0DD62E1023E3057FE04F7C6095EF24DD8C918A4CFE1B4882D910AA3"
     },
     "versions": [
+      {
+        "version": "1.0.1",
+        "minAgent": "1.22.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.0.1/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.0.1/plugin.js",
+        "sha256": "5F6A4C05DF1A676A85B3633621E193B530D4241EA0C097BD3663538C90AD0A4F"
+      },
       {
         "version": "1.0.0",
         "minAgent": "1.22.0",

@@ -1,0 +1,186 @@
+{
+  "id": "calendar",
+  "name": "Календарь",
+  "version": "1.1.0",
+  "sdk": 24,
+  "minAgent": "1.22.0",
+  "entry": "plugin.js",
+  "permissions": {
+    "net": ["setting:url"],
+    "notifications": true,
+    "openUrl": true
+  },
+  "actions": {
+    "join": {
+      "label": "Календарь: войти на встречу",
+      "title": "Войти",
+      "icon": "video-camera"
+    },
+    "refresh": {
+      "label": "Календарь: обновить расписание",
+      "title": "Обновить",
+      "icon": "arrow-clockwise"
+    },
+    "dismiss": {
+      "label": "Календарь: закрыть напоминание",
+      "hidden": true
+    },
+    "join_notice": {
+      "label": "Календарь: войти из напоминания",
+      "hidden": true
+    }
+  },
+  "scenes": [
+    {
+      "id": "meeting",
+      "name": "Созвон",
+      "cards": ["countdown", "next"],
+      "when": { "card": "next", "field": "is_on", "op": "on" }
+    }
+  ],
+  "settings": [
+    {
+      "key": "pollMin",
+      "type": "number",
+      "label": "Обновлять календарь раз в N мин",
+      "default": 5,
+      "min": 1,
+      "max": 60,
+      "section": "Расписание и пороги"
+    },
+    {
+      "key": "lookaheadHours",
+      "type": "number",
+      "label": "Горизонт списка встреч, ч",
+      "default": 24,
+      "min": 6,
+      "max": 72,
+      "section": "Расписание и пороги"
+    },
+    {
+      "key": "hideFree",
+      "type": "bool",
+      "label": "Скрывать события со статусом «Свободно»",
+      "default": true,
+      "section": "Расписание и пороги"
+    },
+    {
+      "key": "showAllDay",
+      "type": "bool",
+      "label": "Показывать события на весь день в списке",
+      "default": false,
+      "section": "Расписание и пороги"
+    },
+    {
+      "key": "warnMin",
+      "type": "number",
+      "label": "Внимание за N мин до начала",
+      "default": 15,
+      "min": 1,
+      "max": 60,
+      "section": "Расписание и пороги"
+    },
+    {
+      "key": "alarmMin",
+      "type": "number",
+      "label": "Тревога за N мин до начала",
+      "default": 5,
+      "min": 1,
+      "max": 30,
+      "section": "Расписание и пороги"
+    },
+    {
+      "key": "remindMode",
+      "type": "select",
+      "label": "Напоминание перед встречей",
+      "default": "screen",
+      "options": [
+        { "value": "off", "label": "выключено" },
+        { "value": "toast", "label": "капсула сверху" },
+        { "value": "screen", "label": "во весь экран с кнопкой входа" }
+      ],
+      "section": "Напоминания на приборе"
+    },
+    {
+      "key": "remindMin",
+      "type": "number",
+      "label": "За сколько минут напоминать",
+      "default": 5,
+      "min": 0,
+      "max": 30,
+      "showWhen": { "field": "remindMode", "in": ["toast", "screen"] },
+      "section": "Напоминания на приборе"
+    }
+  ],
+  "instances": {
+    "label": "Календарь",
+    "settings": [
+      {
+        "key": "name",
+        "type": "string",
+        "label": "Название календаря",
+        "default": "Работа"
+      },
+      {
+        "key": "url",
+        "type": "secret",
+        "label": "Ссылка iCal (.ics)",
+        "required": true
+      },
+      {
+        "key": "userEmail",
+        "type": "string",
+        "label": "Ваш email (необязательно — скрывать отклонённые встречи)"
+      },
+      {
+        "type": "info",
+        "label": "Проверка календаря",
+        "editor": { "type": "button", "options": "checkFeed" }
+      },
+      {
+        "type": "info",
+        "text": "Где взять ссылку iCal (.ics):\n• Google Calendar: Настройки календаря → Интеграция календаря → «Секретный адрес в формате iCal».\n• Outlook / M365: Параметры → Календарь → Общие календари → Опубликовать календарь → выберите «Может просматривать все сведения» (иначе приходят только Busy/Free без названий и ссылок) → ссылка ICS.\n• Apple iCloud / Яндекс Календарь: Настройки экспорта → ссылка iCal (https:// или webcal://)."
+      }
+    ]
+  },
+  "preview": [
+    {
+      "card": "agenda",
+      "type": "list",
+      "data": {
+        "title": "СЕГОДНЯ",
+        "count": 3,
+        "rows": [
+          { "icon": "video-camera", "tone": "alarm", "text": "Ежедневный синк", "value": "до 14:30" },
+          { "icon": "video-camera", "tone": "warn", "text": "Дизайн-ревью", "value": "15:00" },
+          { "icon": "calendar-blank", "text": "1-on-1 с лидом", "value": "16:30" }
+        ]
+      }
+    },
+    {
+      "card": "next",
+      "type": "status",
+      "data": {
+        "icon": "video-camera",
+        "line1": "Ежедневный синк",
+        "badge": "через 8 мин",
+        "line2": "14:30–15:00 · Meet",
+        "on": false,
+        "alarm": false
+      }
+    },
+    {
+      "card": "countdown",
+      "type": "timer",
+      "data": {
+        "tone": "violet",
+        "word": "Синк · Meet",
+        "mode": "pause",
+        "durSec": 3600,
+        "left": 480,
+        "at": { "word": "начало в", "time": "14:30" },
+        "today": { "word": "сегодня", "count": 3 }
+      }
+    }
+  ]
+}
