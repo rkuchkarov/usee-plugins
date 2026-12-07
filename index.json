@@ -6,13 +6,20 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "latest": {
-      "version": "1.12.2",
-      "minAgent": "1.23.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.2/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.2/plugin.js",
-      "sha256": "3BA44DA850FB388191C6F75DD13FF28408ADC4510227C869E683FD0C2231360C"
+      "version": "1.12.3",
+      "minAgent": "1.24.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.3/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.3/plugin.js",
+      "sha256": "94AE7EC1B431F81287220926143335C848D20C766CE7BA35EE6DA2F8DEEDF89D"
     },
     "versions": [
+      {
+        "version": "1.12.2",
+        "minAgent": "1.23.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.2/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.2/plugin.js",
+        "sha256": "3BA44DA850FB388191C6F75DD13FF28408ADC4510227C869E683FD0C2231360C"
+      },
       {
         "version": "1.12.1",
         "minAgent": "1.21.0",
