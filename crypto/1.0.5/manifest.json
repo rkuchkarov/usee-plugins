@@ -1,0 +1,83 @@
+{
+  "id": "crypto",
+  "name": "Криптовалюты",
+  "version": "1.0.5",
+  "minAgent": "1.26.0",
+  "sdk": 28,
+  "entry": "plugin.js",
+  "permissions": {
+    "net": ["api.coingecko.com"]
+  },
+  "settings": [
+    {
+      "key": "currency",
+      "type": "select",
+      "label": "Валюта котировок",
+      "default": "usd",
+      "options": [
+        { "value": "usd", "label": "USD ($)" },
+        { "value": "eur", "label": "EUR (€)" },
+        { "value": "rub", "label": "RUB (₽)" }
+      ]
+    },
+    {
+      "key": "intervalMin",
+      "type": "number",
+      "label": "Обновлять раз в N минут",
+      "default": 2,
+      "min": 1,
+      "max": 60
+    }
+  ],
+  "instances": {
+    "label": "Монета",
+    "settings": [
+      {
+        "key": "coin",
+        "type": "string",
+        "label": "Монета (название или тикер)",
+        "required": true,
+        "default": "bitcoin",
+        "editor": { "type": "autocomplete", "options": "searchCoin" }
+      }
+    ]
+  },
+  "preview": [
+    {
+      "card": "quote",
+      "type": "value",
+      "data": {
+        "label": "BTC",
+        "sub": "Bitcoin",
+        "text": "97\u00a0412",
+        "unit": "$",
+        "delta": ["▼ 2,1\u00a0% за 24\u00a0ч", "\u22122,1\u00a0%"],
+        "mood": "bad",
+        "history": [99480, 99310, 99620, 99050, 98870, 99120, 98640, 98410, 98720, 98230, 97980, 98160, 97710, 97540, 97890, 97420, 97180, 97530, 97060, 96910, 97240, 97380, 97120, 97412],
+        "base": 99480
+      }
+    },
+    {
+      "card": "ticker",
+      "type": "status",
+      "data": {
+        "icon": "sparkle",
+        "line1": "BTC · $74,359",
+        "line2": "24ч: −2.1% · H: $76.0k · L: $73.7k",
+        "badge": "-2.1%",
+        "on": false,
+        "detail": "Объём 24ч: $30.5B"
+      }
+    },
+    {
+      "card": "chart",
+      "type": "spark",
+      "data": {
+        "label": "BTC/USD",
+        "number": 74,
+        "unit": "k",
+        "windowSec": 0
+      }
+    }
+  ]
+}

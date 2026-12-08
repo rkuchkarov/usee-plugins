@@ -1027,13 +1027,20 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "latest": {
-      "version": "1.0.4",
-      "minAgent": "1.8.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.4/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.4/plugin.js",
-      "sha256": "6CB6B10E2077189ADDE4DE30019578440EF52A40C8A1DE576A2727F203D20AA8"
+      "version": "1.0.5",
+      "minAgent": "1.26.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.5/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.5/plugin.js",
+      "sha256": "B8FBF8B9C51FBA23995403FBA8A0DB74AEA8072FF6D21AD73E0C6AA4452242C6"
     },
     "versions": [
+      {
+        "version": "1.0.4",
+        "minAgent": "1.8.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.4/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.4/plugin.js",
+        "sha256": "6CB6B10E2077189ADDE4DE30019578440EF52A40C8A1DE576A2727F203D20AA8"
+      },
       {
         "version": "1.0.3",
         "minAgent": "1.7.0",
