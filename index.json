@@ -1157,13 +1157,20 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "latest": {
-      "version": "1.0.4",
+      "version": "1.0.5",
       "minAgent": "1.26.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.4/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.4/plugin.js",
-      "sha256": "B271B10A8DD4333BC3B951E8F0C8EDAFA8A92D3421A537400AF553E9D414CCAA"
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.5/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.5/plugin.js",
+      "sha256": "D41D9AC3C23718D4A78208EC5107B36D3C685B2EE8AD2282F1C4532F60CA98DE"
     },
     "versions": [
+      {
+        "version": "1.0.4",
+        "minAgent": "1.26.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.4/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.4/plugin.js",
+        "sha256": "B271B10A8DD4333BC3B951E8F0C8EDAFA8A92D3421A537400AF553E9D414CCAA"
+      },
       {
         "version": "1.0.3",
         "minAgent": "1.26.0",
