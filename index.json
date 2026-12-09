@@ -948,13 +948,20 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "latest": {
-      "version": "0.6.6",
-      "minAgent": "1.7.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.6/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.6/plugin.js",
-      "sha256": "BCCA13E992944D2011F78C2CBDF860C6343C40B7B8CDFE6F53C3FFFE8CB9BBD3"
+      "version": "0.6.7",
+      "minAgent": "1.23.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.7/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.7/plugin.js",
+      "sha256": "857270569AACDDF1B3708804B1C603E2C0C2F81C3ED17264698BCF84F2E36CB3"
     },
     "versions": [
+      {
+        "version": "0.6.6",
+        "minAgent": "1.7.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.6/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.6/plugin.js",
+        "sha256": "BCCA13E992944D2011F78C2CBDF860C6343C40B7B8CDFE6F53C3FFFE8CB9BBD3"
+      },
       {
         "version": "0.6.5",
         "minAgent": "1.7.0",
