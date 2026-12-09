@@ -1092,13 +1092,20 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "latest": {
-      "version": "1.0.3",
+      "version": "1.0.4",
       "minAgent": "1.26.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.3/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.3/plugin.js",
-      "sha256": "0577E3368718F6594BAB8CC96F961FFEF0A5A07D51440BC76AC8D76C9A8CFE92"
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.4/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.4/plugin.js",
+      "sha256": "ED08FB728F3E2FDAB7EBF92877F85B4B23734F18D1E5B0EBB6423E1F8FD408E3"
     },
     "versions": [
+      {
+        "version": "1.0.3",
+        "minAgent": "1.26.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.3/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.3/plugin.js",
+        "sha256": "0577E3368718F6594BAB8CC96F961FFEF0A5A07D51440BC76AC8D76C9A8CFE92"
+      },
       {
         "version": "1.0.2",
         "minAgent": "1.8.0",
