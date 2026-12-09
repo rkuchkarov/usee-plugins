@@ -1,0 +1,84 @@
+{
+  "id": "twitch",
+  "name": "Twitch",
+  "version": "1.0.4",
+  "minAgent": "1.26.0",
+  "sdk": 28,
+  "entry": "plugin.js",
+  "permissions": {
+    "net": ["api.twitch.tv", "id.twitch.tv", "gql.twitch.tv"]
+  },
+  "settings": [
+    {
+      "key": "intervalSec",
+      "type": "number",
+      "label": "Частота обновления (сек)",
+      "default": 30,
+      "min": 10,
+      "max": 300
+    },
+    {
+      "key": "clientId",
+      "type": "string",
+      "label": "Client ID (для Helix API)"
+    },
+    {
+      "key": "clientSecret",
+      "type": "secret",
+      "label": "Client Secret (для Helix API)"
+    }
+  ],
+  "instances": {
+    "label": "Канал / Стример",
+    "settings": [
+      {
+        "key": "channel",
+        "type": "string",
+        "label": "Канал или никнейм стримера",
+        "required": true,
+        "editor": { "type": "autocomplete", "options": "searchChannel" }
+      }
+    ]
+  },
+  "preview": [
+    {
+      "card": "stream",
+      "type": "status",
+      "data": {
+        "icon": "record",
+        "line1": "shroud",
+        "chips": [
+          { "dot": true, "tone": "alarm", "text": ["В эфире", "Эфир"] },
+          { "icon": "users-three", "text": ["14\u00a0532\u00a0зрит.", "14.5k"] },
+          { "icon": "timer", "text": "2:15" }
+        ],
+        "line2": "Apex Legends",
+        "detail": "Ranked grind with the boys"
+      }
+    },
+    {
+      "card": "viewers",
+      "type": "spark",
+      "data": {
+        "label": "SHROUD",
+        "number": 15,
+        "unit": "k",
+        "windowSec": 3600
+      }
+    },
+    {
+      "card": "card",
+      "type": "value",
+      "data": {
+        "label": "shroud",
+        "sub": "2:15",
+        "text": "14\u00a0532",
+        "unit": "зрит.",
+        "live": true,
+        "delta": ["▲ 8\u00a0% за час", "+8\u00a0%"],
+        "mood": "good",
+        "history": [13410, 13520, 13480, 13650, 13700, 13820, 13790, 13950, 14080, 14020, 14210, 14330, 14290, 14460, 14532]
+      }
+    }
+  ]
+}
