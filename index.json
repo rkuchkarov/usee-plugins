@@ -362,14 +362,29 @@
     "description": "Текущая погода по городу через Open-Meteo (без ключа): карточка «Условия» — небо, температура, прогноз на часы и три дня; температура, влажность, ветер и давление — сущностями для условий сцен",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "i18n": {
+      "en": {
+        "name": "Weather",
+        "description": "Current weather for a city from Open-Meteo (no key): the “Conditions” card — sky, temperature, hourly and three-day forecast; temperature, humidity, wind and pressure as entities for scene conditions"
+      }
+    },
     "latest": {
-      "version": "1.4.2",
-      "minAgent": "1.8.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.2/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.2/plugin.js",
-      "sha256": "72B7030FA0DEE42EC17DF4021FF54EBBD51942ED737C57459743C7DF0BD67DFD"
+      "version": "1.4.3",
+      "minAgent": "1.30.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.3/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.3/plugin.js",
+      "sha256": "F50CC6C686BC8B3E6A0A1E389AFD62FD6C150E6288E59AC4EDCEFF38E0A864B7",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.3/locales.json",
+      "localesSha256": "994F60CDA12517968C6A9F3D1615EA990B32CA54103533C1F7CB8180DE33A053"
     },
     "versions": [
+      {
+        "version": "1.4.2",
+        "minAgent": "1.8.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.2/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.2/plugin.js",
+        "sha256": "72B7030FA0DEE42EC17DF4021FF54EBBD51942ED737C57459743C7DF0BD67DFD"
+      },
       {
         "version": "1.4.1",
         "minAgent": "1.8.0",
