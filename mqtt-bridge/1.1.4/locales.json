@@ -1,0 +1,47 @@
+{
+  "en": {
+    "manifest": {
+      "description": "Exports Usee data to Home Assistant: MQTT Discovery, a source tree, LWT, event notifications",
+      "name": "MQTT bridge (Home Assistant)",
+      "settings.cleanOnDisable.label": "Clear the entities when disabled",
+      "settings.deviceName.label": "Device name in HA",
+      "settings.host.label": "Broker address",
+      "settings.host.section": "Connection",
+      "settings.minIntervalSec.label": "Min. publish interval, s",
+      "settings.password.label": "Password",
+      "settings.password.section": "Connection",
+      "settings.port.label": "Port",
+      "settings.port.section": "Connection",
+      "settings.sources.label": "Sources",
+      "settings.tls.section": "Connection",
+      "settings.username.label": "Login",
+      "settings.username.section": "Connection"
+    },
+    "strings": {
+      "connack.1": "protocol version",
+      "connack.2": "client id rejected",
+      "connack.3": "service unavailable",
+      "connack.4": "wrong login or password",
+      "connack.5": "not authorized",
+      "err.code": "code {code}",
+      "err.no_broker": "no connection to the broker",
+      "err.no_host": "set the broker address",
+      "err.refused": "the broker refused: {why}",
+      "status.entities": "entities: {n}"
+    }
+  },
+  "ru": {
+    "strings": {
+      "connack.1": "версия протокола",
+      "connack.2": "отвергнут client id",
+      "connack.3": "сервис недоступен",
+      "connack.4": "неверный логин или пароль",
+      "connack.5": "нет прав",
+      "err.code": "код {code}",
+      "err.no_broker": "нет связи с брокером",
+      "err.no_host": "укажите адрес брокера",
+      "err.refused": "брокер отказал: {why}",
+      "status.entities": "сущностей: {n}"
+    }
+  }
+}

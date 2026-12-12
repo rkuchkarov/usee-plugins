@@ -289,14 +289,29 @@
     "description": "Экспорт данных Usee в Home Assistant: MQTT Discovery, дерево источников, LWT, уведомления событием",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "i18n": {
+      "en": {
+        "name": "MQTT bridge (Home Assistant)",
+        "description": "Exports Usee data to Home Assistant: MQTT Discovery, a source tree, LWT, event notifications"
+      }
+    },
     "latest": {
-      "version": "1.1.3",
-      "minAgent": "1.5.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/mqtt-bridge/1.1.3/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/mqtt-bridge/1.1.3/plugin.js",
-      "sha256": "1483DB96FED1B468CD1CBD47747111B9D23037E0AFA01F01E46D09653834EE6A"
+      "version": "1.1.4",
+      "minAgent": "1.30.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/mqtt-bridge/1.1.4/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/mqtt-bridge/1.1.4/plugin.js",
+      "sha256": "823ACFCE3666305E69172EB6930E65279B979B58E6655EB4DBEEA6C479D73F18",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/mqtt-bridge/1.1.4/locales.json",
+      "localesSha256": "EB61610C0170AFD7C6848906B64D05FDA1ADD926074F152162ABD9D874E9A968"
     },
     "versions": [
+      {
+        "version": "1.1.3",
+        "minAgent": "1.5.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/mqtt-bridge/1.1.3/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/mqtt-bridge/1.1.3/plugin.js",
+        "sha256": "1483DB96FED1B468CD1CBD47747111B9D23037E0AFA01F01E46D09653834EE6A"
+      },
       {
         "version": "1.1.2",
         "minAgent": "1.5.0",
