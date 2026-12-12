@@ -790,14 +790,29 @@
     "description": "llama.cpp-сервер: скорость генерации, занятость контекста, ход генерации и состояние (наблюдатель, ничего не отправляет)",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "i18n": {
+      "en": {
+        "name": "LLM on llama.cpp",
+        "description": "llama.cpp server: generation speed, context usage, generation progress and state (an observer, sends nothing)"
+      }
+    },
     "latest": {
-      "version": "1.1.4",
-      "minAgent": "1.8.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.4/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.4/plugin.js",
-      "sha256": "37680489F92BC6F9755F49FD75D8592191622466C6EE9F2B47548E60C808C8B9"
+      "version": "1.1.5",
+      "minAgent": "1.30.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.5/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.5/plugin.js",
+      "sha256": "BDB5646B959E1EFF9632A0556290A099C16EC28A9A032514869CC0DA32E02C05",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.5/locales.json",
+      "localesSha256": "7BAC066DBC3B8447599C33D81693A3641133045C3967CAC8B51AAB15EEB08F1C"
     },
     "versions": [
+      {
+        "version": "1.1.4",
+        "minAgent": "1.8.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.4/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.4/plugin.js",
+        "sha256": "37680489F92BC6F9755F49FD75D8592191622466C6EE9F2B47548E60C808C8B9"
+      },
       {
         "version": "1.1.3",
         "minAgent": "1.7.0",
