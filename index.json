@@ -1388,14 +1388,29 @@
     "description": "Помодоро: фокус, отдых и долгий отдых на карточке «Таймер» (секунды считает прибор), экран-уведомление с кнопками в конце фазы, экран отдыха сценой",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "i18n": {
+      "en": {
+        "name": "Pomodoro",
+        "description": "Pomodoro: focus, break and long break on the “Timer” card (the device counts the seconds), a notice screen with buttons at the end of a phase, a break screen as a scene"
+      }
+    },
     "latest": {
-      "version": "1.2.4",
-      "minAgent": "1.17.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.4/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.4/plugin.js",
-      "sha256": "C69B44F426D9876526ECC350F532D40630560723975CABAA2EBDB6ED012B71A5"
+      "version": "1.2.5",
+      "minAgent": "1.30.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.5/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.5/plugin.js",
+      "sha256": "FEBC192092C424B874C1B5F72A1D55F6FAC664A81C521A52356B1FB76B11DEC1",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.5/locales.json",
+      "localesSha256": "56371D95AB85B75B9B8317DAE56691006BDDCB0D15885496D9AB0F9E2C2DA74E"
     },
     "versions": [
+      {
+        "version": "1.2.4",
+        "minAgent": "1.17.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.4/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.4/plugin.js",
+        "sha256": "C69B44F426D9876526ECC350F532D40630560723975CABAA2EBDB6ED012B71A5"
+      },
       {
         "version": "1.2.3",
         "minAgent": "1.17.0",
