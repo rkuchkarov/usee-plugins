@@ -499,13 +499,20 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "latest": {
-      "version": "1.3.5",
-      "minAgent": "1.23.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.5/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.5/plugin.js",
-      "sha256": "7C1E9C3A394983BA783DDCE8B5426DE17E83F3CB7530E908C92521D3EF309572"
+      "version": "1.3.6",
+      "minAgent": "1.28.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.6/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.6/plugin.js",
+      "sha256": "0F54229C1E41780262CEB37553FDA9B79358C1038B413A842E7C1542968C1DCB"
     },
     "versions": [
+      {
+        "version": "1.3.5",
+        "minAgent": "1.23.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.5/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.5/plugin.js",
+        "sha256": "7C1E9C3A394983BA783DDCE8B5426DE17E83F3CB7530E908C92521D3EF309572"
+      },
       {
         "version": "1.3.4",
         "minAgent": "1.23.0",
