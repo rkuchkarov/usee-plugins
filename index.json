@@ -1090,14 +1090,29 @@
     "description": "Котировки криптовалют через CoinGecko (без ключа): карточка котировки (message), компактный тикер (status) и график 24ч (spark)",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "i18n": {
+      "en": {
+        "name": "Cryptocurrencies",
+        "description": "Cryptocurrency quotes from CoinGecko (no key): a quote card (message), a compact ticker (status) and a 24h chart (spark)"
+      }
+    },
     "latest": {
-      "version": "1.0.5",
-      "minAgent": "1.26.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.5/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.5/plugin.js",
-      "sha256": "B8FBF8B9C51FBA23995403FBA8A0DB74AEA8072FF6D21AD73E0C6AA4452242C6"
+      "version": "1.0.6",
+      "minAgent": "1.30.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.6/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.6/plugin.js",
+      "sha256": "D4D2B4C94AAAFB17959ECB7B89F3FCB6CD9BC74BFB3039CF46B2A85CBCFD9E27",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.6/locales.json",
+      "localesSha256": "18AE4BBC8C8E532D54529C5E037639175D213565C1A44B5470C3670F48BB2C59"
     },
     "versions": [
+      {
+        "version": "1.0.5",
+        "minAgent": "1.26.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.5/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.5/plugin.js",
+        "sha256": "B8FBF8B9C51FBA23995403FBA8A0DB74AEA8072FF6D21AD73E0C6AA4452242C6"
+      },
       {
         "version": "1.0.4",
         "minAgent": "1.8.0",

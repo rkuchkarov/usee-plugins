@@ -1,0 +1,52 @@
+{
+  "en": {
+    "manifest": {
+      "cards.chart.label": "24h chart (chart)",
+      "cards.quote.label": "Quote (quote)",
+      "cards.ticker.label": "Ticker (ticker)",
+      "description": "Cryptocurrency quotes from CoinGecko (no key): a quote card (message), a compact ticker (status) and a 24h chart (spark)",
+      "instances.label": "Coin",
+      "instances.settings.coin.label": "Coin (name or ticker)",
+      "name": "Cryptocurrencies",
+      "preview.quote.delta.0": "▼ 2.1\u00A0% in 24\u00A0h",
+      "preview.quote.delta.1": "−2.1\u00A0%",
+      "preview.quote.text": "97,412",
+      "preview.ticker.detail": "Volume 24h: $30.5B",
+      "preview.ticker.line2": "24h: −2.1% · H: $76.0k · L: $73.7k",
+      "settings.currency.label": "Quote currency",
+      "settings.intervalMin.label": "Update every N minutes"
+    },
+    "strings": {
+      "chg.day": "{arrow} {n}\u00A0% in 24\u00A0h",
+      "detail.volume": "Volume 24h: {v}",
+      "entity.change": "Change 24h",
+      "entity.high": "High 24h",
+      "entity.low": "Low 24h",
+      "entity.price": "Price",
+      "entity.volume": "Volume 24h",
+      "err.bad_markets": "bad markets answer",
+      "err.no_coin": "coin not found: {coin}",
+      "err.no_quote": "no quote for {coin}",
+      "line.day": "24h: {chg}",
+      "num.decimal": ".",
+      "num.group": ","
+    }
+  },
+  "ru": {
+    "strings": {
+      "chg.day": "{arrow} {n}\u00A0% за 24\u00A0ч",
+      "detail.volume": "Объём 24ч: {v}",
+      "entity.change": "Изменение 24ч",
+      "entity.high": "Максимум 24ч",
+      "entity.low": "Минимум 24ч",
+      "entity.price": "Цена",
+      "entity.volume": "Объём 24ч",
+      "err.bad_markets": "неверный ответ markets",
+      "err.no_coin": "монета не найдена: {coin}",
+      "err.no_quote": "нет котировки для {coin}",
+      "line.day": "24ч: {chg}",
+      "num.decimal": ",",
+      "num.group": "\u00A0"
+    }
+  }
+}
