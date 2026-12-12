@@ -1373,14 +1373,29 @@
     "description": "Расписание встреч и созвонов по iCal (.ics) из Google Calendar, Outlook, iCloud и Яндекс Календаря (экземплярами): список встреч (list), ближайшая встреча (status), живой таймер (timer), вход на звонок касанием (Meet/Zoom/Teams/Телемост/Толк) и напоминания",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "i18n": {
+      "en": {
+        "name": "Calendar",
+        "description": "Meetings and calls from iCal (.ics) — Google Calendar, Outlook, iCloud and Yandex Calendar (as instances): meeting list (list), next meeting (status), live timer (timer), joining a call with a tap (Meet/Zoom/Teams/Telemost/Talk) and reminders"
+      }
+    },
     "latest": {
-      "version": "1.1.4",
-      "minAgent": "1.28.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.1.4/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.1.4/plugin.js",
-      "sha256": "7A6ADE751286DE1C276F22651CA9F84B3E7CDD5F121C7D42B17E8172B00896CE"
+      "version": "1.1.5",
+      "minAgent": "1.30.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.1.5/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.1.5/plugin.js",
+      "sha256": "9F6BD72D8A23D6183AED8D7DE5BE5F7DB984B37FD15F03998303AE2E216614A4",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.1.5/locales.json",
+      "localesSha256": "C3BEE79A7F5E464BF739DB6141B232370B825B320965F4DA67B07DBED682D13A"
     },
     "versions": [
+      {
+        "version": "1.1.4",
+        "minAgent": "1.28.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.1.4/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/calendar/1.1.4/plugin.js",
+        "sha256": "7A6ADE751286DE1C276F22651CA9F84B3E7CDD5F121C7D42B17E8172B00896CE"
+      },
       {
         "version": "1.1.3",
         "minAgent": "1.25.0",
