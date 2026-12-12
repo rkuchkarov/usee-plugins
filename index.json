@@ -927,14 +927,28 @@
     "description": "OBS Studio: запись и эфир (мгновенно по событиям), сцена в программе, метры OBS — кадры/с, CPU, скипнутые кадры, конжестия и битрейт, микрофон. Жестом на карточке прибора (агент 1.9.0) — запись, пауза записи, микрофон; эфир — только если вы сами привяжете его к жесту",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "i18n": {
+      "en": {
+        "description": "OBS Studio: recording and streaming (instantly, by events), the program scene, OBS meters — fps, CPU, skipped frames, congestion and bitrate, the microphone. With a gesture on a device card (agent 1.9.0) — recording, recording pause, microphone; streaming only if you bind it to a gesture yourself"
+      }
+    },
     "latest": {
-      "version": "1.7.0",
-      "minAgent": "1.13.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.0/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.0/plugin.js",
-      "sha256": "C007AA7C0F9B4CD9EE7A84608B7CB605B63AEAA503CB53A31F3A078C92A91793"
+      "version": "1.7.1",
+      "minAgent": "1.30.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.1/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.1/plugin.js",
+      "sha256": "5A4C9607B2D16AD9EC06F596CF7CB73944A6E2D339FC55AD2D10B616296AE8C6",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.1/locales.json",
+      "localesSha256": "DE1767CCDF407C5253E2987D4A2B7F2BD9FFCAEAC4F733A79C3DBAB58239E3D5"
     },
     "versions": [
+      {
+        "version": "1.7.0",
+        "minAgent": "1.13.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.0/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.0/plugin.js",
+        "sha256": "C007AA7C0F9B4CD9EE7A84608B7CB605B63AEAA503CB53A31F3A078C92A91793"
+      },
       {
         "version": "1.6.0",
         "minAgent": "1.12.0",
