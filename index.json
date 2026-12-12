@@ -203,14 +203,28 @@
     "description": "Голосовой канал: ростер, «кто говорит» мгновенно, аватарки, рамка при локальном говорении",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "i18n": {
+      "en": {
+        "description": "Voice channel: roster, “who is speaking” instantly, avatars, a frame while you speak locally"
+      }
+    },
     "latest": {
-      "version": "1.3.2",
-      "minAgent": "1.7.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.2/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.2/plugin.js",
-      "sha256": "F749142C3949DDA25EFC3EBC7C844EC1D7E31BA34C72AC14139E39562E512C39"
+      "version": "1.3.3",
+      "minAgent": "1.30.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.3/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.3/plugin.js",
+      "sha256": "58E3B149D6031C8DC6C99A269BDECCC2924E342997661476974A04090C207E17",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.3/locales.json",
+      "localesSha256": "B53B63A8884C0073E599EB41B745F547B6B02D17E2FEC30403C5CBB5A2E74839"
     },
     "versions": [
+      {
+        "version": "1.3.2",
+        "minAgent": "1.7.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.2/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.2/plugin.js",
+        "sha256": "F749142C3949DDA25EFC3EBC7C844EC1D7E31BA34C72AC14139E39562E512C39"
+      },
       {
         "version": "1.3.1",
         "minAgent": "1.7.0",

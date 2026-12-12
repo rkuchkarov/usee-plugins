@@ -1,0 +1,44 @@
+{
+  "en": {
+    "manifest": {
+      "cards.voice.fields.members.any(speaking).label": "Someone is speaking",
+      "cards.voice.fields.members.count.label": "Members",
+      "cards.voice.label": "Discord — voice channel",
+      "description": "Voice channel: roster, “who is speaking” instantly, avatars, a frame while you speak locally",
+      "preview.voice.label": "VOICE",
+      "preview.voice.members.0.mono": "AL",
+      "preview.voice.members.0.name": "Alex",
+      "preview.voice.members.1.mono": "MA",
+      "preview.voice.members.1.name": "Maya",
+      "preview.voice.members.2.mono": "EL",
+      "preview.voice.members.2.name": "Eli",
+      "settings.notifyJoin.label": "Notify when someone joins the call"
+    },
+    "strings": {
+      "status.auth_denied": "authorization denied: {why}",
+      "status.closed": "Discord is closed",
+      "status.connected": "connected",
+      "status.exchange": "code exchange: {why}",
+      "status.no_code": "no code",
+      "status.no_token": "no access_token",
+      "status.not_running": "Discord is not running",
+      "status.reconnecting": "reconnecting…",
+      "toast.joined": "{who} in {channel}",
+      "toast.voice_channel": "the voice channel"
+    }
+  },
+  "ru": {
+    "strings": {
+      "status.auth_denied": "авторизация отклонена: {why}",
+      "status.closed": "Discord закрыт",
+      "status.connected": "подключено",
+      "status.exchange": "обмен кода: {why}",
+      "status.no_code": "нет кода",
+      "status.no_token": "нет access_token",
+      "status.not_running": "Discord не запущен",
+      "status.reconnecting": "переподключение…",
+      "toast.joined": "{who} в {channel}",
+      "toast.voice_channel": "голосовом канале"
+    }
+  }
+}
