@@ -1090,14 +1090,29 @@
     "description": "Фарм Path of Exile 2: сессия, зоны и забеги по игровому логу + доход в divine по публичным вкладкам через trade2 (только чтение, игру не трогает)",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "i18n": {
+      "en": {
+        "name": "PoE2 farm",
+        "description": "Path of Exile 2 farming: session, zones and runs from the game log + divine income from public tabs through trade2 (read-only, does not touch the game)"
+      }
+    },
     "latest": {
-      "version": "0.6.7",
-      "minAgent": "1.23.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.7/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.7/plugin.js",
-      "sha256": "857270569AACDDF1B3708804B1C603E2C0C2F81C3ED17264698BCF84F2E36CB3"
+      "version": "0.6.8",
+      "minAgent": "1.30.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.8/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.8/plugin.js",
+      "sha256": "2E751866173F5501762EB8CA2058D235259D0AB63CD27207858B5E8D386F758B",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.8/locales.json",
+      "localesSha256": "4A8AF076568AB3417467696B03ABBDDC84045B8567A9962F5917389B4F0F4704"
     },
     "versions": [
+      {
+        "version": "0.6.7",
+        "minAgent": "1.23.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.7/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.7/plugin.js",
+        "sha256": "857270569AACDDF1B3708804B1C603E2C0C2F81C3ED17264698BCF84F2E36CB3"
+      },
       {
         "version": "0.6.6",
         "minAgent": "1.7.0",
