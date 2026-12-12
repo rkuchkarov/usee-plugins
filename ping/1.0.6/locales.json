@@ -1,0 +1,68 @@
+{
+  "en": {
+    "manifest": {
+      "cards.chart.label": "Latency chart (chart)",
+      "cards.quote.label": "Summary (quote)",
+      "cards.status.label": "Ping status (status)",
+      "description": "Network latency, packet loss and jitter: a latency chart (spark), loss status (status) and a summary (message)",
+      "instances.label": "Target",
+      "instances.settings.host.label": "Host or IP address",
+      "instances.settings.name.label": "Name (label)",
+      "name": "Network ping",
+      "preview.chart.unit": "ms",
+      "preview.quote.delta.0": "▲ 21\u00A0ms",
+      "preview.quote.label": "Ping",
+      "preview.quote.unit": "ms",
+      "preview.status.chips.0.text.0": "14\u00A0ms",
+      "preview.status.chips.1.text.0": "loss 0\u00A0%",
+      "preview.status.chips.2.text.0": "±2\u00A0ms jitter",
+      "preview.status.chips.2.text.1": "±2\u00A0ms",
+      "preview.status.line2.0": "min 12 · avg 14 · max 18 ms",
+      "preview.status.line2.1": "avg 14 ms",
+      "settings.intervalSec.label": "Poll every N seconds",
+      "settings.timeoutMs.label": "Ping timeout (ms)"
+    },
+    "strings": {
+      "chip.jitter": "±{n}\u00A0ms jitter",
+      "chip.loss": "loss {n}\u00A0%",
+      "chip.no": "No",
+      "chip.no_answer": "No answer",
+      "entity.avg": "Average latency",
+      "entity.jitter": "Jitter",
+      "entity.loss": "Loss",
+      "entity.online": "Reachable",
+      "entity.rtt": "Latency",
+      "host.gateway": "Router gateway ({ip})",
+      "host.yandex": "Yandex (ya.ru)",
+      "line.avg": "avg {avg} ms",
+      "line.stats": "min {min} · avg {avg} · max {max} ms",
+      "offline": "OFFLINE",
+      "quote.label": "Ping",
+      "state.ms": "{n} ms",
+      "unit.ms": "ms",
+      "unit.n_ms": "{n}\u00A0ms"
+    }
+  },
+  "ru": {
+    "strings": {
+      "chip.jitter": "±{n}\u00A0мс джиттер",
+      "chip.loss": "потерь {n}\u00A0%",
+      "chip.no": "Нет",
+      "chip.no_answer": "Нет ответа",
+      "entity.avg": "Средняя задержка",
+      "entity.jitter": "Джиттер",
+      "entity.loss": "Потери",
+      "entity.online": "Доступен",
+      "entity.rtt": "Задержка",
+      "host.gateway": "Шлюз роутера ({ip})",
+      "host.yandex": "Яндекс (ya.ru)",
+      "line.avg": "ср {avg} мс",
+      "line.stats": "мин {min} · ср {avg} · макс {max} мс",
+      "offline": "ОФФЛАЙН",
+      "quote.label": "Пинг",
+      "state.ms": "{n} мс",
+      "unit.ms": "мс",
+      "unit.n_ms": "{n}\u00A0мс"
+    }
+  }
+}

@@ -1256,14 +1256,29 @@
     "description": "Мониторинг задержки сети, потерь пакетов и джиттера: график задержки (spark), статус потерь (status) и сводка (message)",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "i18n": {
+      "en": {
+        "name": "Network ping",
+        "description": "Network latency, packet loss and jitter: a latency chart (spark), loss status (status) and a summary (message)"
+      }
+    },
     "latest": {
-      "version": "1.0.5",
-      "minAgent": "1.26.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.5/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.5/plugin.js",
-      "sha256": "D196718B66451322AC083615678FDA1E6593E33C995EFB31B7DF4E0C8C68E594"
+      "version": "1.0.6",
+      "minAgent": "1.30.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.6/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.6/plugin.js",
+      "sha256": "4174C2F0851FC3818F296E31212E85420CA3985C440B74BB47F6F79E852E81E5",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.6/locales.json",
+      "localesSha256": "D212C7E0249B5EF7DCD7185CB8F668EE87EE9F4A702FC82856236E2F174B2E95"
     },
     "versions": [
+      {
+        "version": "1.0.5",
+        "minAgent": "1.26.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.5/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.5/plugin.js",
+        "sha256": "D196718B66451322AC083615678FDA1E6593E33C995EFB31B7DF4E0C8C68E594"
+      },
       {
         "version": "1.0.4",
         "minAgent": "1.26.0",
