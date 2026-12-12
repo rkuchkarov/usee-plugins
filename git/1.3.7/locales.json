@@ -1,0 +1,53 @@
+{
+  "en": {
+    "manifest": {
+      "cards.branch.fields.is_on.label": "Has uncommitted changes",
+      "cards.branch.fields.number.label": "Changed files",
+      "cards.branch.label": "Git · branch",
+      "cards.files.label": "Git · files",
+      "description": "Branch, ahead/behind, uncommitted changes and the last commit (ctx.exec): branch status + file meters, the number of changed files on the bus",
+      "instances.label": "Repository",
+      "instances.settings.repoPath.label": "Repository folder",
+      "preview.branch.chips.0.text.0": "12 edits",
+      "preview.files.footer": "total: +138 −28 · 3 files",
+      "preview.files.title": "GIT · FILES",
+      "settings.intervalSec.label": "Poll every N seconds"
+    },
+    "strings": {
+      "chip.clean": "Clean",
+      "chip.conflict": "Conflict · {n}",
+      "chip.edits": {
+        "one": "{count} edit",
+        "other": "{count} edits"
+      },
+      "chip.error": "Error",
+      "err.no_repo": "no repository folder set",
+      "err.not_repo": "not a git repository",
+      "file.new": "new",
+      "files.footer": "total: +{added} −{removed} · {n} files",
+      "files.none": "no changes",
+      "files.none_short": "no edits",
+      "files.title": "GIT · FILES"
+    }
+  },
+  "ru": {
+    "strings": {
+      "chip.clean": "Чисто",
+      "chip.conflict": "Конфликт · {n}",
+      "chip.edits": {
+        "one": "{count} правка",
+        "few": "{count} правки",
+        "many": "{count} правок",
+        "other": "{count} правки"
+      },
+      "chip.error": "Ошибка",
+      "err.no_repo": "не указана папка репозитория",
+      "err.not_repo": "не git-репозиторий",
+      "file.new": "новый",
+      "files.footer": "всего: +{added} −{removed} · {n} файл.",
+      "files.none": "нет изменений",
+      "files.none_short": "нет правок",
+      "files.title": "GIT · ФАЙЛЫ"
+    }
+  }
+}
