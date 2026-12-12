@@ -1,0 +1,70 @@
+{
+  "en": {
+    "manifest": {
+      "cards.docker.fields.number.label": "Running containers",
+      "cards.docker.label": "Docker · status",
+      "cards.stats.label": "Docker · containers",
+      "description": "Docker daemon status and containers (CPU/RAM) through ctx.pipe (Docker Desktop) or a TCP endpoint; its own HTTP-over-pipe client",
+      "preview.docker.chips.0.text.0": "4 of 5 running",
+      "preview.docker.chips.0.text.1": "4 of 5",
+      "preview.docker.chips.1.text.0": "1 stopped",
+      "preview.docker.chips.1.text.1": "1 stop",
+      "preview.stats.rows.0.sec2": "1.2\u00A0GB",
+      "preview.stats.rows.1.sec2": "86\u00A0MB",
+      "preview.stats.rows.2.sec2": "12\u00A0MB",
+      "settings.endpoint.label": "Daemon TCP address (empty = named pipe)",
+      "settings.endpoint.section": "Connection",
+      "settings.intervalSec.label": "Poll every N seconds",
+      "settings.label.label": "Label (Docker by default)",
+      "settings.metric.label": "Metric in the mini bars"
+    },
+    "strings": {
+      "chip.down": "Not running",
+      "chip.no": "No",
+      "chip.of": "{n} of {all}",
+      "chip.running": "{n} of {all} running",
+      "chip.sick": {
+        "one": "{count} unhealthy",
+        "other": "{count} unhealthy"
+      },
+      "chip.stop": "{n} stop",
+      "chip.stopped": {
+        "one": "{count} stopped",
+        "other": "{count} stopped"
+      },
+      "num.decimal": ".",
+      "rows.none": "none running",
+      "rows.none_short": "none",
+      "status.ok": "Docker · {n}/{all} containers",
+      "unit.gb": "{n}\u00A0GB",
+      "unit.mb": "{n}\u00A0MB"
+    }
+  },
+  "ru": {
+    "strings": {
+      "chip.down": "Не запущен",
+      "chip.no": "Нет",
+      "chip.of": "{n} из {all}",
+      "chip.running": "{n} из {all} работают",
+      "chip.sick": {
+        "one": "{count} нездоров",
+        "few": "{count} нездоровы",
+        "many": "{count} нездоровы",
+        "other": "{count} нездоровы"
+      },
+      "chip.stop": "{n} стоп",
+      "chip.stopped": {
+        "one": "{count} остановлен",
+        "few": "{count} остановлены",
+        "many": "{count} остановлены",
+        "other": "{count} остановлены"
+      },
+      "num.decimal": ",",
+      "rows.none": "нет запущенных",
+      "rows.none_short": "нет конт.",
+      "status.ok": "Docker · {n}/{all} контейнеров",
+      "unit.gb": "{n}\u00A0ГБ",
+      "unit.mb": "{n}\u00A0МБ"
+    }
+  }
+}
