@@ -420,13 +420,20 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "latest": {
-      "version": "1.1.6",
-      "minAgent": "1.23.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.6/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.6/plugin.js",
-      "sha256": "481305A3E3B6F7B5E7F4210AC3443EB1A00A35487088D6CF96999DA3C5F2A783"
+      "version": "1.1.7",
+      "minAgent": "1.28.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.7/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.7/plugin.js",
+      "sha256": "4C847579F374E1C40BF85B6EBCD55FEFBB8B592810458AB87111E0888C8FD9C2"
     },
     "versions": [
+      {
+        "version": "1.1.6",
+        "minAgent": "1.23.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.6/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.6/plugin.js",
+        "sha256": "481305A3E3B6F7B5E7F4210AC3443EB1A00A35487088D6CF96999DA3C5F2A783"
+      },
       {
         "version": "1.1.5",
         "minAgent": "1.23.0",
