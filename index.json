@@ -1337,14 +1337,28 @@
     "description": "Мониторинг стримов Twitch: статус канала (status), динамика зрителей (spark) и сводка эфира (message) без ключей или через Helix API",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "i18n": {
+      "en": {
+        "description": "Twitch stream monitoring: channel status (status), viewer trend (spark) and a live summary (message), without keys or through the Helix API"
+      }
+    },
     "latest": {
-      "version": "1.0.5",
-      "minAgent": "1.26.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.5/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.5/plugin.js",
-      "sha256": "D41D9AC3C23718D4A78208EC5107B36D3C685B2EE8AD2282F1C4532F60CA98DE"
+      "version": "1.0.6",
+      "minAgent": "1.30.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.6/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.6/plugin.js",
+      "sha256": "61FE364DB44FC7DC913E7A0A3964240E9F86C7D4D9E63F2A063F433BCE3B0DE2",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.6/locales.json",
+      "localesSha256": "A6F960FECBF90F29129E862BC45298E87EA69FDC737A7312CAF239CD0B32A001"
     },
     "versions": [
+      {
+        "version": "1.0.5",
+        "minAgent": "1.26.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.5/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.5/plugin.js",
+        "sha256": "D41D9AC3C23718D4A78208EC5107B36D3C685B2EE8AD2282F1C4532F60CA98DE"
+      },
       {
         "version": "1.0.4",
         "minAgent": "1.26.0",
