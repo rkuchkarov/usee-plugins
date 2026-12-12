@@ -1,0 +1,57 @@
+{
+  "en": {
+    "manifest": {
+      "cards.limits.fields.number.label": "Session %",
+      "cards.limits.label": "Claude limits",
+      "description": "Claude Code limits on the display as one meters card (session/week bars + a “RESET …” footer — time until the reset). Data comes from the statusline through usee-limits.json (a bridge, see README); read via ctx.exec under the chosen .claude folder",
+      "name": "Claude Code limits",
+      "preview.limits.footer": "RESET 2:14",
+      "preview.limits.rows.0.label": "Session",
+      "preview.limits.rows.0.label16": "Claude · session",
+      "preview.limits.rows.1.label": "Week",
+      "preview.limits.rows.1.label16": "Claude · week",
+      "settings.cards.label": "Rows",
+      "settings.cards.options.both": "session + week",
+      "settings.cards.options.session": "session only",
+      "settings.cards.options.week": "week only",
+      "settings.claudeDir.label": "Claude Code folder (.claude)",
+      "settings.claudeDir.section": "Source",
+      "settings.intervalSec.label": "Poll every N seconds",
+      "settings.weekFooterAt.label": "Show the week reset when filled ≥ N%"
+    },
+    "strings": {
+      "dur.dh": "{d}d {h}h",
+      "dur.hm": "{h}h {m}m",
+      "dur.m": "{m}m",
+      "err.broken": "broken {file}",
+      "err.no_data": "no data — is the statusline not writing {file}?",
+      "err.no_data_readme": "no data — is the statusline not writing {file}? (see README)",
+      "err.no_dir": "set the .claude folder in the settings",
+      "err.read": "error reading {file}: {why}",
+      "footer.reset": "RESET {t}",
+      "row.session": "Session",
+      "row.session16": "Claude · session",
+      "row.week": "Week",
+      "row.week16": "Claude · week",
+      "status.ok": "session {s}% · week {w}%"
+    }
+  },
+  "ru": {
+    "strings": {
+      "dur.dh": "{d}д {h}ч",
+      "dur.hm": "{h}ч {m}м",
+      "dur.m": "{m}м",
+      "err.broken": "битый {file}",
+      "err.no_data": "нет данных — statusline не пишет {file}?",
+      "err.no_data_readme": "нет данных — statusline не пишет {file}? (см. README)",
+      "err.no_dir": "укажите папку .claude в настройках",
+      "err.read": "ошибка чтения {file}: {why}",
+      "footer.reset": "СБРОС {t}",
+      "row.session": "Сессия",
+      "row.session16": "Claude · сессия",
+      "row.week": "Неделя",
+      "row.week16": "Claude · неделя",
+      "status.ok": "сессия {s}% · неделя {w}%"
+    }
+  }
+}
