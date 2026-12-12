@@ -1293,14 +1293,29 @@
     "description": "Лимиты и квоты ИИ (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): сводка meters с таймером сброса в заголовке, компактные progress-карточки окон, сущности на шину, обновление тапом",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "i18n": {
+      "en": {
+        "name": "AI limits",
+        "description": "AI limits and quotas (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): a meters summary with the reset timer in the title, compact progress cards for windows, entities on the bus, refresh with a tap"
+      }
+    },
     "latest": {
-      "version": "1.1.2",
-      "minAgent": "1.20.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.2/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.2/plugin.js",
-      "sha256": "2D1831836512837F2721F4079669B75CD978882AF8328B35E7549276F74FA026"
+      "version": "1.1.3",
+      "minAgent": "1.30.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.3/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.3/plugin.js",
+      "sha256": "8FE8438F8D156FFA7CC176B98C73F1756D37E4814F53D972E8AA01EEED556844",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.3/locales.json",
+      "localesSha256": "2F9E5B96A6C6F9C8042F00F389C9B38C545A3D09C058D48416EC60CDF2FF6A7F"
     },
     "versions": [
+      {
+        "version": "1.1.2",
+        "minAgent": "1.20.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.2/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.2/plugin.js",
+        "sha256": "2D1831836512837F2721F4079669B75CD978882AF8328B35E7549276F74FA026"
+      },
       {
         "version": "1.1.1",
         "minAgent": "1.20.0",
