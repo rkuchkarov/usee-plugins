@@ -470,21 +470,62 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
+      "de": {
+        "name": "Wetter",
+        "description": "Aktuelles Wetter für eine Stadt über Open-Meteo (ohne Schlüssel): Karte „Bedingungen“ – Himmel, Temperatur, Stunden- und Dreitagesvorhersage; Temperatur, Luftfeuchtigkeit, Wind und Luftdruck als Entitäten für Szenenbedingungen"
+      },
       "en": {
         "name": "Weather",
         "description": "Current weather for a city from Open-Meteo (no key): the “Conditions” card — sky, temperature, hourly and three-day forecast; temperature, humidity, wind and pressure as entities for scene conditions"
+      },
+      "es": {
+        "name": "Clima",
+        "description": "Clima actual de una ciudad con Open-Meteo (sin clave): tarjeta “Condiciones” con cielo, temperatura y pronóstico por horas y tres días; temperatura, humedad, viento y presión como entidades para condiciones de escenas"
+      },
+      "fr": {
+        "name": "Météo",
+        "description": "Météo actuelle d'une ville via Open-Meteo (sans clé)\u202F: carte «\u202FConditions\u202F» — ciel, température, prévisions horaires et sur trois jours\u202F; température, humidité, vent et pression en entités pour les conditions de scènes"
+      },
+      "it": {
+        "name": "Meteo",
+        "description": "Meteo attuale per città da Open-Meteo (senza chiave): scheda «Condizioni» — cielo, temperatura, previsioni orarie e a tre giorni; temperatura, umidità, vento e pressione come entità per le condizioni delle scene"
+      },
+      "pl": {
+        "name": "Pogoda",
+        "description": "Bieżąca pogoda dla miasta z Open-Meteo (bez klucza): karta „Warunki” – niebo, temperatura, prognoza godzinowa i na trzy dni; temperatura, wilgotność, wiatr i ciśnienie – jako encje do warunków scen"
+      },
+      "pt-BR": {
+        "name": "Clima",
+        "description": "Clima atual de uma cidade via Open-Meteo (sem chave): card “Condições” — céu, temperatura, previsão por hora e para três dias; temperatura, umidade, vento e pressão como entidades para condições de cenas"
+      },
+      "tr": {
+        "name": "Hava durumu",
+        "description": "Open-Meteo üzerinden şehir için anlık hava durumu (anahtarsız): “Koşullar” kartı — gökyüzü, sıcaklık, saatlik ve üç günlük tahmin; sıcaklık, nem, rüzgar ve basınç, sahne koşulları için varlık olarak sunulur"
+      },
+      "uk": {
+        "name": "Погода",
+        "description": "Поточна погода в місті через Open-Meteo (без ключа): картка «Умови» — небо, температура, погодинний і триденний прогноз; температура, вологість, вітер і тиск — як сутності для умов сцен"
       }
     },
     "latest": {
-      "version": "1.4.3",
+      "version": "1.4.4",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.3/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.3/plugin.js",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.4/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.4/plugin.js",
       "sha256": "F50CC6C686BC8B3E6A0A1E389AFD62FD6C150E6288E59AC4EDCEFF38E0A864B7",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.3/locales.json",
-      "localesSha256": "994F60CDA12517968C6A9F3D1615EA990B32CA54103533C1F7CB8180DE33A053"
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.4/locales.json",
+      "localesSha256": "128377FF643E15FD784CC1A28B99195DCDFA0217D01ECB216BC8BFCBA1EB4DD2"
     },
     "versions": [
+      {
+        "version": "1.4.3",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.3/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.3/plugin.js",
+        "sha256": "F50CC6C686BC8B3E6A0A1E389AFD62FD6C150E6288E59AC4EDCEFF38E0A864B7",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.3/locales.json",
+        "localesSha256": "994F60CDA12517968C6A9F3D1615EA990B32CA54103533C1F7CB8180DE33A053"
+      },
       {
         "version": "1.4.2",
         "minAgent": "1.8.0",
