@@ -1498,21 +1498,62 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
+      "de": {
+        "name": "KI-Limits",
+        "description": "Limits und Kontingente von KI-Diensten (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): meters-Übersicht mit Reset-Timer im Titel, kompakte progress-Karten der Fenster, Entitäten auf dem Wertebus, Aktualisieren per Tippen"
+      },
       "en": {
         "name": "AI limits",
         "description": "AI limits and quotas (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): a meters summary with the reset timer in the title, compact progress cards for windows, entities on the bus, refresh with a tap"
+      },
+      "es": {
+        "name": "Límites de IA",
+        "description": "Límites y cuotas de IA (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): resumen meters con temporizador de reinicio en el título, tarjetas progress compactas de ventanas, entidades en el bus de valores y actualización con un toque"
+      },
+      "fr": {
+        "name": "Limites IA",
+        "description": "Limites et quotas d'IA (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar)\u202F: résumé meters avec le minuteur de réinitialisation dans le titre, cartes progress compactes par fenêtre, entités sur le bus de valeurs, actualisation d'un toucher"
+      },
+      "it": {
+        "name": "Limiti IA",
+        "description": "Limiti e quote IA (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): riepilogo meters con il timer di reset nel titolo, schede progress compatte per le finestre, entità sul bus, aggiornamento con un tocco"
+      },
+      "pl": {
+        "name": "Limity AI",
+        "description": "Limity i przydziały AI (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): podsumowanie meters z licznikiem do resetu w tytule, kompaktowe karty progress dla okien, encje na magistralę wartości, odświeżanie dotknięciem"
+      },
+      "pt-BR": {
+        "name": "Limites de IA",
+        "description": "Limites e cotas de IA (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): resumo meters com o timer de reset no título, cards progress compactos das janelas, entidades no barramento de valores, atualização com um toque"
+      },
+      "tr": {
+        "name": "Yapay zekâ limitleri",
+        "description": "Yapay zekâ limitleri ve kotaları (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): başlıkta sıfırlanma sayacıyla meters özeti, pencereler için kompakt progress kartları, değer yoluna varlıklar, dokunarak yenileme"
+      },
+      "uk": {
+        "name": "Ліміти ШІ",
+        "description": "Ліміти й квоти ШІ (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): зведення meters із таймером скидання в заголовку, компактні progress-картки вікон, сутності на шину, оновлення дотиком"
       }
     },
     "latest": {
-      "version": "1.1.3",
+      "version": "1.1.4",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.3/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.3/plugin.js",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.4/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.4/plugin.js",
       "sha256": "8FE8438F8D156FFA7CC176B98C73F1756D37E4814F53D972E8AA01EEED556844",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.3/locales.json",
-      "localesSha256": "2F9E5B96A6C6F9C8042F00F389C9B38C545A3D09C058D48416EC60CDF2FF6A7F"
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.4/locales.json",
+      "localesSha256": "A2488891A0162176B6C0D75AB6B0FCAD2F3C6044CC8CD420AA3342918E561641"
     },
     "versions": [
+      {
+        "version": "1.1.3",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.3/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.3/plugin.js",
+        "sha256": "8FE8438F8D156FFA7CC176B98C73F1756D37E4814F53D972E8AA01EEED556844",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.3/locales.json",
+        "localesSha256": "2F9E5B96A6C6F9C8042F00F389C9B38C545A3D09C058D48416EC60CDF2FF6A7F"
+      },
       {
         "version": "1.1.2",
         "minAgent": "1.20.0",
