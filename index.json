@@ -692,21 +692,62 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
+      "de": {
+        "name": "Claude-Code-Limits",
+        "description": "Limits von Claude Code auf dem Display als eine meters-Karte (Balken für Session/Woche + Fußzeile „RESET …“ – Zeit bis zum Reset). Die Daten kommen aus der Statusline über usee-limits.json (Bridge, siehe README); gelesen per ctx.exec im gewählten .claude-Ordner"
+      },
       "en": {
         "name": "Claude Code limits",
         "description": "Claude Code limits on the display as one meters card (session/week bars + a “RESET …” footer — time until the reset). Data comes from the statusline through usee-limits.json (a bridge, see README); read via ctx.exec under the chosen .claude folder"
+      },
+      "es": {
+        "name": "Límites de Claude Code",
+        "description": "Límites de Claude Code en el dispositivo como una sola tarjeta meters (barras de sesión/semana y pie “REINICIO …” con el tiempo hasta el reinicio). Los datos llegan de statusline mediante usee-limits.json (puente, consulta README); se leen con ctx.exec en la carpeta .claude elegida"
+      },
+      "fr": {
+        "name": "Limites Claude Code",
+        "description": "Limites de Claude Code à l'écran sur une seule carte meters (barres session/semaine + pied «\u202FRÉINIT. …\u202F» — temps restant avant la réinitialisation). Données issues de la statusline via usee-limits.json (pont, voir README)\u202F; lecture par ctx.exec dans le dossier .claude choisi"
+      },
+      "it": {
+        "name": "Limiti Claude Code",
+        "description": "Limiti di Claude Code sul display in una scheda meters (barre sessione/settimana + piè di pagina «RESET …» — tempo al reset). I dati arrivano dalla statusline tramite usee-limits.json (ponte, vedi README); lettura con ctx.exec nella cartella .claude scelta"
+      },
+      "pl": {
+        "name": "Limity Claude Code",
+        "description": "Limity Claude Code na wyświetlaczu jedną kartą meters (paski sesji/tygodnia + stopka „RESET …” – czas do resetu). Dane – ze statusline przez usee-limits.json (most, zob. README); odczyt przez ctx.exec w wybranym folderze .claude"
+      },
+      "pt-BR": {
+        "name": "Limites do Claude Code",
+        "description": "Limites do Claude Code no display em um card meters (barras de sessão/semana + rodapé “RESET …” — tempo até o reset). Os dados vêm da statusline via usee-limits.json (ponte, veja o README); leitura via ctx.exec na pasta .claude escolhida"
+      },
+      "tr": {
+        "name": "Claude Code limitleri",
+        "description": "Ekranda tek bir meters kartıyla Claude Code limitleri (oturum/hafta çubukları + “SIFIRLAMA …” alt satırı — sıfırlanmaya kalan süre). Veriler statusline'dan usee-limits.json üzerinden gelir (köprü, bkz. README); seçilen .claude klasörü altında ctx.exec ile okunur"
+      },
+      "uk": {
+        "name": "Ліміти Claude Code",
+        "description": "Ліміти Claude Code на дисплеї однією карткою meters (смуги сесії/тижня + нижній рядок «СКИДАННЯ …» — час до скидання). Дані — зі statusline через usee-limits.json (міст, див. README); читання через ctx.exec у вибраній теці .claude"
       }
     },
     "latest": {
-      "version": "1.3.5",
+      "version": "1.3.6",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/claude-limits/1.3.5/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/claude-limits/1.3.5/plugin.js",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/claude-limits/1.3.6/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/claude-limits/1.3.6/plugin.js",
       "sha256": "F64D781DCF9140F3CE06A1A328E97A1B6BCAD6AFFB4B6EAE24C0F3A3D884747A",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/claude-limits/1.3.5/locales.json",
-      "localesSha256": "3CB74A48B3F7F62FADB5B1CA522DA0CB6C7C80A91A09E5FAFF365C889481763C"
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/claude-limits/1.3.6/locales.json",
+      "localesSha256": "B59AC62EC2A73298D4578D2E759571847559A508E9D2101890A475CF2922C858"
     },
     "versions": [
+      {
+        "version": "1.3.5",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/claude-limits/1.3.5/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/claude-limits/1.3.5/plugin.js",
+        "sha256": "F64D781DCF9140F3CE06A1A328E97A1B6BCAD6AFFB4B6EAE24C0F3A3D884747A",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/claude-limits/1.3.5/locales.json",
+        "localesSha256": "3CB74A48B3F7F62FADB5B1CA522DA0CB6C7C80A91A09E5FAFF365C889481763C"
+      },
       {
         "version": "1.3.4",
         "minAgent": "1.5.0",
