@@ -1,0 +1,305 @@
+{
+  "de": {
+    "manifest": {
+      "cards.branch.fields.is_on.label": "Hat nicht committete Änderungen",
+      "cards.branch.fields.number.label": "Geänderte Dateien",
+      "cards.branch.label": "Git · Branch",
+      "cards.files.label": "Git · Dateien",
+      "description": "Branch, ahead/behind, nicht committete Änderungen und letzter Commit (ctx.exec): status des Branches + meters der Dateien, Zahl geänderter Dateien auf dem Wertebus",
+      "instances.label": "Repository",
+      "instances.settings.repoPath.label": "Repository-Ordner",
+      "preview.branch.chips.0.text.0": "12 geändert",
+      "preview.files.footer": "gesamt: +138 −28 · Dateien: 3",
+      "preview.files.title": "GIT · DATEIEN",
+      "settings.intervalSec.label": "Abfrage alle N Sekunden"
+    },
+    "strings": {
+      "chip.clean": "Sauber",
+      "chip.conflict": "Konflikt · {n}",
+      "chip.edits": {
+        "one": "{count} geändert",
+        "other": "{count} geändert"
+      },
+      "chip.error": "Fehler",
+      "err.no_repo": "kein Repository-Ordner angegeben",
+      "err.not_repo": "kein Git-Repository",
+      "file.new": "neu",
+      "files.footer": "gesamt: +{added} −{removed} · Dateien: {n}",
+      "files.none": "keine Änderungen",
+      "files.none_short": "unverändert",
+      "files.title": "GIT · DATEIEN"
+    }
+  },
+  "en": {
+    "manifest": {
+      "cards.branch.fields.is_on.label": "Has uncommitted changes",
+      "cards.branch.fields.number.label": "Changed files",
+      "cards.branch.label": "Git · branch",
+      "cards.files.label": "Git · files",
+      "description": "Branch, ahead/behind, uncommitted changes and the last commit (ctx.exec): branch status + file meters, the number of changed files on the bus",
+      "instances.label": "Repository",
+      "instances.settings.repoPath.label": "Repository folder",
+      "preview.branch.chips.0.text.0": "12 edits",
+      "preview.files.footer": "total: +138 −28 · 3 files",
+      "preview.files.title": "GIT · FILES",
+      "settings.intervalSec.label": "Poll every N seconds"
+    },
+    "strings": {
+      "chip.clean": "Clean",
+      "chip.conflict": "Conflict · {n}",
+      "chip.edits": {
+        "one": "{count} edit",
+        "other": "{count} edits"
+      },
+      "chip.error": "Error",
+      "err.no_repo": "no repository folder set",
+      "err.not_repo": "not a git repository",
+      "file.new": "new",
+      "files.footer": "total: +{added} −{removed} · files: {n}",
+      "files.none": "no changes",
+      "files.none_short": "no edits",
+      "files.title": "GIT · FILES"
+    }
+  },
+  "es": {
+    "manifest": {
+      "cards.branch.fields.is_on.label": "Tiene cambios sin confirmar",
+      "cards.branch.fields.number.label": "Archivos modificados",
+      "cards.branch.label": "Git · rama",
+      "cards.files.label": "Git · archivos",
+      "description": "Rama, ahead/behind, cambios sin confirmar y último commit (ctx.exec): status de la rama + meters de archivos, número de archivos modificados en el bus de valores",
+      "instances.label": "Repositorio",
+      "instances.settings.repoPath.label": "Carpeta del repositorio",
+      "preview.branch.chips.0.text.0": "12 cambios",
+      "preview.files.footer": "total: +138 −28 · 3 arch.",
+      "preview.files.title": "GIT · ARCHIVOS",
+      "settings.intervalSec.label": "Consultar cada N segundos"
+    },
+    "strings": {
+      "chip.clean": "Limpio",
+      "chip.conflict": "Conflicto · {n}",
+      "chip.edits": {
+        "one": "{count} cambio",
+        "other": "{count} cambios"
+      },
+      "chip.error": "Error",
+      "err.no_repo": "no se indicó la carpeta del repositorio",
+      "err.not_repo": "no es un repositorio git",
+      "file.new": "nuevo",
+      "files.footer": "total: +{added} −{removed} · {n} arch.",
+      "files.none": "sin cambios",
+      "files.none_short": "sin camb.",
+      "files.title": "GIT · ARCHIVOS"
+    }
+  },
+  "fr": {
+    "manifest": {
+      "cards.branch.fields.is_on.label": "Modifications non validées",
+      "cards.branch.fields.number.label": "Fichiers modifiés",
+      "cards.branch.label": "Git · branche",
+      "cards.files.label": "Git · fichiers",
+      "description": "Branche, ahead/behind, modifications non validées et dernier commit (ctx.exec)\u202F: status de branche + meters des fichiers, nombre de fichiers modifiés sur le bus de valeurs",
+      "instances.label": "Dépôt",
+      "instances.settings.repoPath.label": "Dossier du dépôt",
+      "preview.branch.chips.0.text.0": "12 modifs",
+      "preview.files.footer": "total\u202F: +138 −28 · fichiers\u202F: 3",
+      "preview.files.title": "GIT · FICHIERS",
+      "settings.intervalSec.label": "Interroger toutes les N secondes"
+    },
+    "strings": {
+      "chip.clean": "Propre",
+      "chip.conflict": "Conflit · {n}",
+      "chip.edits": {
+        "one": "{count} modif",
+        "other": "{count} modifs"
+      },
+      "chip.error": "Erreur",
+      "err.no_repo": "dossier du dépôt non indiqué",
+      "err.not_repo": "pas un dépôt git",
+      "file.new": "nouveau",
+      "files.footer": "total\u202F: +{added} −{removed} · fichiers\u202F: {n}",
+      "files.none": "aucune modification",
+      "files.none_short": "aucune modif",
+      "files.title": "GIT · FICHIERS"
+    }
+  },
+  "it": {
+    "manifest": {
+      "cards.branch.fields.is_on.label": "Ci sono modifiche non committate",
+      "cards.branch.fields.number.label": "File modificati",
+      "cards.branch.label": "Git · ramo",
+      "cards.files.label": "Git · file",
+      "description": "Ramo, ahead/behind, modifiche non committate e ultimo commit (ctx.exec): status del ramo + meters dei file, numero di file modificati sul bus",
+      "instances.label": "Repository",
+      "instances.settings.repoPath.label": "Cartella del repository",
+      "preview.branch.chips.0.text.0": "12 modifiche",
+      "preview.files.footer": "totale: +138 −28 · file: 3",
+      "preview.files.title": "GIT · FILE",
+      "settings.intervalSec.label": "Interroga ogni N secondi"
+    },
+    "strings": {
+      "chip.clean": "Pulito",
+      "chip.conflict": "Conflitto · {n}",
+      "chip.edits": {
+        "one": "{count} modifica",
+        "other": "{count} modifiche"
+      },
+      "chip.error": "Errore",
+      "err.no_repo": "cartella del repository non impostata",
+      "err.not_repo": "non è un repository git",
+      "file.new": "nuovo",
+      "files.footer": "totale: +{added} −{removed} · file: {n}",
+      "files.none": "nessuna modifica",
+      "files.none_short": "nessuna mod.",
+      "files.title": "GIT · FILE"
+    }
+  },
+  "pl": {
+    "manifest": {
+      "cards.branch.fields.is_on.label": "Ma niezatwierdzone zmiany",
+      "cards.branch.fields.number.label": "Zmienione pliki",
+      "cards.branch.label": "Git · gałąź",
+      "cards.files.label": "Git · pliki",
+      "description": "Gałąź, ahead/behind, niezatwierdzone zmiany i ostatni commit (ctx.exec): status gałęzi + meters plików, liczba zmienionych plików na magistralę wartości",
+      "instances.label": "Repozytorium",
+      "instances.settings.repoPath.label": "Folder repozytorium",
+      "preview.branch.chips.0.text.0": "12 zmian",
+      "preview.files.footer": "razem: +138 −28 · pliki: 3",
+      "preview.files.title": "GIT · PLIKI",
+      "settings.intervalSec.label": "Odpytywanie co N sekund"
+    },
+    "strings": {
+      "chip.clean": "Czysto",
+      "chip.conflict": "Konflikt · {n}",
+      "chip.edits": {
+        "one": "{count} zmiana",
+        "few": "{count} zmiany",
+        "many": "{count} zmian",
+        "other": "{count} zmiany"
+      },
+      "chip.error": "Błąd",
+      "err.no_repo": "nie podano folderu repozytorium",
+      "err.not_repo": "to nie repozytorium git",
+      "file.new": "nowy",
+      "files.footer": "razem: +{added} −{removed} · pliki: {n}",
+      "files.none": "brak zmian",
+      "files.none_short": "brak zmian",
+      "files.title": "GIT · PLIKI"
+    }
+  },
+  "pt-BR": {
+    "manifest": {
+      "cards.branch.fields.is_on.label": "Há alterações sem commit",
+      "cards.branch.fields.number.label": "Arquivos alterados",
+      "cards.branch.label": "Git · branch",
+      "cards.files.label": "Git · arquivos",
+      "description": "Branch, ahead/behind, alterações sem commit e o último commit (ctx.exec): status do branch + meters de arquivos, o número de arquivos alterados no barramento de valores",
+      "instances.label": "Repositório",
+      "instances.settings.repoPath.label": "Pasta do repositório",
+      "preview.branch.chips.0.text.0": "12 edições",
+      "preview.files.footer": "total: +138 −28 · 3 arq.",
+      "preview.files.title": "GIT · ARQUIVOS",
+      "settings.intervalSec.label": "Consulta a cada N segundos"
+    },
+    "strings": {
+      "chip.clean": "Limpo",
+      "chip.conflict": "Conflito · {n}",
+      "chip.edits": {
+        "one": "{count} edição",
+        "other": "{count} edições"
+      },
+      "chip.error": "Erro",
+      "err.no_repo": "pasta do repositório não definida",
+      "err.not_repo": "não é um repositório git",
+      "file.new": "novo",
+      "files.footer": "total: +{added} −{removed} · {n} arq.",
+      "files.none": "sem alterações",
+      "files.none_short": "sem edições",
+      "files.title": "GIT · ARQUIVOS"
+    }
+  },
+  "ru": {
+    "strings": {
+      "chip.clean": "Чисто",
+      "chip.conflict": "Конфликт · {n}",
+      "chip.edits": {
+        "one": "{count} правка",
+        "few": "{count} правки",
+        "many": "{count} правок",
+        "other": "{count} правки"
+      },
+      "chip.error": "Ошибка",
+      "err.no_repo": "не указана папка репозитория",
+      "err.not_repo": "не git-репозиторий",
+      "file.new": "новый",
+      "files.footer": "всего: +{added} −{removed} · {n} файл.",
+      "files.none": "нет изменений",
+      "files.none_short": "нет правок",
+      "files.title": "GIT · ФАЙЛЫ"
+    }
+  },
+  "tr": {
+    "manifest": {
+      "cards.branch.fields.is_on.label": "Kaydedilmemiş değişiklikler var",
+      "cards.branch.fields.number.label": "Değişen dosyalar",
+      "cards.branch.label": "Git · dal",
+      "cards.files.label": "Git · dosyalar",
+      "description": "Dal, ahead/behind, commit edilmemiş değişiklikler ve son commit (ctx.exec): dal için status + dosyalar için meters, değişen dosya sayısı değer yoluna",
+      "instances.label": "Depo",
+      "instances.settings.repoPath.label": "Depo klasörü",
+      "preview.branch.chips.0.text.0": "12 değişiklik",
+      "preview.files.footer": "toplam: +138 −28 · 3 dosya",
+      "preview.files.title": "GİT · DOSYALAR",
+      "settings.intervalSec.label": "Her N saniyede bir sorgula"
+    },
+    "strings": {
+      "chip.clean": "Temiz",
+      "chip.conflict": "Çakışma · {n}",
+      "chip.edits": {
+        "one": "{count} değişiklik",
+        "other": "{count} değişiklik"
+      },
+      "chip.error": "Hata",
+      "err.no_repo": "depo klasörü belirtilmedi",
+      "err.not_repo": "git deposu değil",
+      "file.new": "yeni",
+      "files.footer": "toplam: +{added} −{removed} · {n} dosya",
+      "files.none": "değişiklik yok",
+      "files.none_short": "değişiklik yok",
+      "files.title": "GİT · DOSYALAR"
+    }
+  },
+  "uk": {
+    "manifest": {
+      "cards.branch.fields.is_on.label": "Є незакомічені зміни",
+      "cards.branch.fields.number.label": "Змінені файли",
+      "cards.branch.label": "Git · гілка",
+      "cards.files.label": "Git · файли",
+      "description": "Гілка, ahead/behind, незакомічені зміни й останній коміт (ctx.exec): status гілки + meters файлів, кількість змінених файлів на шину",
+      "instances.label": "Репозиторій",
+      "instances.settings.repoPath.label": "Тека репозиторію",
+      "preview.branch.chips.0.text.0": "12 правок",
+      "preview.files.footer": "усього: +138 −28 · 3 файл.",
+      "preview.files.title": "GIT · ФАЙЛИ",
+      "settings.intervalSec.label": "Опитування раз на N секунд"
+    },
+    "strings": {
+      "chip.clean": "Чисто",
+      "chip.conflict": "Конфлікт · {n}",
+      "chip.edits": {
+        "one": "{count} правка",
+        "few": "{count} правки",
+        "many": "{count} правок",
+        "other": "{count} правки"
+      },
+      "chip.error": "Помилка",
+      "err.no_repo": "не вказано теку репозиторію",
+      "err.not_repo": "не git-репозиторій",
+      "file.new": "новий",
+      "files.footer": "усього: +{added} −{removed} · {n} файл.",
+      "files.none": "немає змін",
+      "files.none_short": "немає правок",
+      "files.title": "GIT · ФАЙЛИ"
+    }
+  }
+}

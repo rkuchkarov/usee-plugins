@@ -637,20 +637,53 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
+      "de": {
+        "description": "Branch, ahead/behind, nicht committete Änderungen und letzter Commit (ctx.exec): status des Branches + meters der Dateien, Zahl geänderter Dateien auf dem Wertebus"
+      },
       "en": {
         "description": "Branch, ahead/behind, uncommitted changes and the last commit (ctx.exec): branch status + file meters, the number of changed files on the bus"
+      },
+      "es": {
+        "description": "Rama, ahead/behind, cambios sin confirmar y último commit (ctx.exec): status de la rama + meters de archivos, número de archivos modificados en el bus de valores"
+      },
+      "fr": {
+        "description": "Branche, ahead/behind, modifications non validées et dernier commit (ctx.exec)\u202F: status de branche + meters des fichiers, nombre de fichiers modifiés sur le bus de valeurs"
+      },
+      "it": {
+        "description": "Ramo, ahead/behind, modifiche non committate e ultimo commit (ctx.exec): status del ramo + meters dei file, numero di file modificati sul bus"
+      },
+      "pl": {
+        "description": "Gałąź, ahead/behind, niezatwierdzone zmiany i ostatni commit (ctx.exec): status gałęzi + meters plików, liczba zmienionych plików na magistralę wartości"
+      },
+      "pt-BR": {
+        "description": "Branch, ahead/behind, alterações sem commit e o último commit (ctx.exec): status do branch + meters de arquivos, o número de arquivos alterados no barramento de valores"
+      },
+      "tr": {
+        "description": "Dal, ahead/behind, commit edilmemiş değişiklikler ve son commit (ctx.exec): dal için status + dosyalar için meters, değişen dosya sayısı değer yoluna"
+      },
+      "uk": {
+        "description": "Гілка, ahead/behind, незакомічені зміни й останній коміт (ctx.exec): status гілки + meters файлів, кількість змінених файлів на шину"
       }
     },
     "latest": {
-      "version": "1.3.7",
+      "version": "1.3.8",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.7/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.7/plugin.js",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.8/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.8/plugin.js",
       "sha256": "901163C9082DF0DA5C1E9A9C38A46A38397B719A4C153108CD52FE3913D3A029",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.7/locales.json",
-      "localesSha256": "6DFFFC7D687ABABFEB3E3C203F43D348B775CC843338D1D9A6DD085432AE030E"
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.8/locales.json",
+      "localesSha256": "285ABE8AE39E0DD8BA828699E14120ED97D248BFBF7FE24834C677E6DC371AEE"
     },
     "versions": [
+      {
+        "version": "1.3.7",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.7/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.7/plugin.js",
+        "sha256": "901163C9082DF0DA5C1E9A9C38A46A38397B719A4C153108CD52FE3913D3A029",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/git/1.3.7/locales.json",
+        "localesSha256": "6DFFFC7D687ABABFEB3E3C203F43D348B775CC843338D1D9A6DD085432AE030E"
+      },
       {
         "version": "1.3.6",
         "minAgent": "1.28.0",
