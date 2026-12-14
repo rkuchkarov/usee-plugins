@@ -1,0 +1,295 @@
+{
+  "de": {
+    "manifest": {
+      "description": "Exportiert Usee-Daten nach Home Assistant: MQTT Discovery, Quellenbaum, LWT, Benachrichtigungen als Ereignis",
+      "name": "MQTT-Bridge (Home Assistant)",
+      "settings.cleanOnDisable.label": "Entitäten beim Deaktivieren entfernen",
+      "settings.deviceName.label": "Gerätename in HA",
+      "settings.host.label": "Broker-Adresse",
+      "settings.host.section": "Verbindung",
+      "settings.minIntervalSec.label": "Min. Veröffentlichungsintervall, s",
+      "settings.password.label": "Passwort",
+      "settings.password.section": "Verbindung",
+      "settings.port.label": "Port",
+      "settings.port.section": "Verbindung",
+      "settings.sources.label": "Quellen",
+      "settings.tls.section": "Verbindung",
+      "settings.username.label": "Benutzername",
+      "settings.username.section": "Verbindung"
+    },
+    "strings": {
+      "connack.1": "Protokollversion",
+      "connack.2": "Client-ID abgelehnt",
+      "connack.3": "Dienst nicht verfügbar",
+      "connack.4": "falscher Benutzername oder falsches Passwort",
+      "connack.5": "keine Berechtigung",
+      "err.code": "Code {code}",
+      "err.no_broker": "keine Verbindung zum Broker",
+      "err.no_host": "Broker-Adresse angeben",
+      "err.refused": "Broker hat abgelehnt: {why}",
+      "status.entities": "Entitäten: {n}"
+    }
+  },
+  "en": {
+    "manifest": {
+      "description": "Exports Usee data to Home Assistant: MQTT Discovery, a source tree, LWT, event notifications",
+      "name": "MQTT bridge (Home Assistant)",
+      "settings.cleanOnDisable.label": "Clear the entities when disabled",
+      "settings.deviceName.label": "Device name in HA",
+      "settings.host.label": "Broker address",
+      "settings.host.section": "Connection",
+      "settings.minIntervalSec.label": "Min. publish interval, s",
+      "settings.password.label": "Password",
+      "settings.password.section": "Connection",
+      "settings.port.label": "Port",
+      "settings.port.section": "Connection",
+      "settings.sources.label": "Sources",
+      "settings.tls.section": "Connection",
+      "settings.username.label": "Username",
+      "settings.username.section": "Connection"
+    },
+    "strings": {
+      "connack.1": "protocol version",
+      "connack.2": "client id rejected",
+      "connack.3": "service unavailable",
+      "connack.4": "wrong username or password",
+      "connack.5": "not authorized",
+      "err.code": "code {code}",
+      "err.no_broker": "no connection to the broker",
+      "err.no_host": "set the broker address",
+      "err.refused": "the broker refused: {why}",
+      "status.entities": "entities: {n}"
+    }
+  },
+  "es": {
+    "manifest": {
+      "description": "Exporta datos de Usee a Home Assistant: MQTT Discovery, árbol de fuentes, LWT y notificaciones por evento",
+      "name": "Puente MQTT (Home Assistant)",
+      "settings.cleanOnDisable.label": "Limpiar entidades al desactivar",
+      "settings.deviceName.label": "Nombre del dispositivo en HA",
+      "settings.host.label": "Dirección del bróker",
+      "settings.host.section": "Conexión",
+      "settings.minIntervalSec.label": "Intervalo mín. de publicación, s",
+      "settings.password.label": "Contraseña",
+      "settings.password.section": "Conexión",
+      "settings.port.label": "Puerto",
+      "settings.port.section": "Conexión",
+      "settings.sources.label": "Fuentes",
+      "settings.tls.section": "Conexión",
+      "settings.username.label": "Usuario",
+      "settings.username.section": "Conexión"
+    },
+    "strings": {
+      "connack.1": "versión de protocolo",
+      "connack.2": "client id rechazado",
+      "connack.3": "servicio no disponible",
+      "connack.4": "usuario o contraseña incorrectos",
+      "connack.5": "sin autorización",
+      "err.code": "código {code}",
+      "err.no_broker": "sin conexión con el bróker",
+      "err.no_host": "indica la dirección del bróker",
+      "err.refused": "el bróker rechazó la conexión: {why}",
+      "status.entities": "entidades: {n}"
+    }
+  },
+  "fr": {
+    "manifest": {
+      "description": "Export des données Usee vers Home Assistant\u202F: MQTT Discovery, arborescence des sources, LWT, notifications par événement",
+      "name": "Pont MQTT (Home Assistant)",
+      "settings.cleanOnDisable.label": "Effacer les entités à la désactivation",
+      "settings.deviceName.label": "Nom de l'appareil dans HA",
+      "settings.host.label": "Adresse du broker",
+      "settings.host.section": "Connexion",
+      "settings.minIntervalSec.label": "Intervalle min. de publication, s",
+      "settings.password.label": "Mot de passe",
+      "settings.password.section": "Connexion",
+      "settings.port.label": "Port",
+      "settings.port.section": "Connexion",
+      "settings.sources.label": "Sources",
+      "settings.tls.section": "Connexion",
+      "settings.username.label": "Identifiant",
+      "settings.username.section": "Connexion"
+    },
+    "strings": {
+      "connack.1": "version du protocole",
+      "connack.2": "client id refusé",
+      "connack.3": "service indisponible",
+      "connack.4": "identifiant ou mot de passe incorrect",
+      "connack.5": "non autorisé",
+      "err.code": "code {code}",
+      "err.no_broker": "pas de connexion au broker",
+      "err.no_host": "indiquez l'adresse du broker",
+      "err.refused": "le broker a refusé\u202F: {why}",
+      "status.entities": "entités\u202F: {n}"
+    }
+  },
+  "it": {
+    "manifest": {
+      "description": "Esporta i dati di Usee in Home Assistant: MQTT Discovery, albero delle fonti, LWT, notifiche come eventi",
+      "name": "Ponte MQTT (Home Assistant)",
+      "settings.cleanOnDisable.label": "Cancella le entità alla disattivazione",
+      "settings.deviceName.label": "Nome del dispositivo in HA",
+      "settings.host.label": "Indirizzo del broker",
+      "settings.host.section": "Connessione",
+      "settings.minIntervalSec.label": "Intervallo min. di pubblicazione, s",
+      "settings.password.label": "Password",
+      "settings.password.section": "Connessione",
+      "settings.port.label": "Porta",
+      "settings.port.section": "Connessione",
+      "settings.sources.label": "Fonti",
+      "settings.tls.section": "Connessione",
+      "settings.username.label": "Nome utente",
+      "settings.username.section": "Connessione"
+    },
+    "strings": {
+      "connack.1": "versione del protocollo",
+      "connack.2": "client id rifiutato",
+      "connack.3": "servizio non disponibile",
+      "connack.4": "nome utente o password errati",
+      "connack.5": "non autorizzato",
+      "err.code": "codice {code}",
+      "err.no_broker": "nessuna connessione con il broker",
+      "err.no_host": "indica l'indirizzo del broker",
+      "err.refused": "il broker ha rifiutato: {why}",
+      "status.entities": "entità: {n}"
+    }
+  },
+  "pl": {
+    "manifest": {
+      "description": "Eksport danych Usee do Home Assistant: MQTT Discovery, drzewo źródeł, LWT, powiadomienia zdarzeniami",
+      "name": "Most MQTT (Home Assistant)",
+      "settings.cleanOnDisable.label": "Wyczyść encje po wyłączeniu",
+      "settings.deviceName.label": "Nazwa urządzenia w HA",
+      "settings.host.label": "Adres brokera",
+      "settings.host.section": "Połączenie",
+      "settings.minIntervalSec.label": "Min. odstęp publikacji, s",
+      "settings.password.label": "Hasło",
+      "settings.password.section": "Połączenie",
+      "settings.port.label": "Port",
+      "settings.port.section": "Połączenie",
+      "settings.sources.label": "Źródła",
+      "settings.tls.section": "Połączenie",
+      "settings.username.label": "Login",
+      "settings.username.section": "Połączenie"
+    },
+    "strings": {
+      "connack.1": "wersja protokołu",
+      "connack.2": "odrzucono client id",
+      "connack.3": "usługa niedostępna",
+      "connack.4": "nieprawidłowy login lub hasło",
+      "connack.5": "brak uprawnień",
+      "err.code": "kod {code}",
+      "err.no_broker": "brak połączenia z brokerem",
+      "err.no_host": "podaj adres brokera",
+      "err.refused": "broker odmówił: {why}",
+      "status.entities": "encje: {n}"
+    }
+  },
+  "pt-BR": {
+    "manifest": {
+      "description": "Exporta dados do Usee para o Home Assistant: MQTT Discovery, árvore de fontes, LWT e notificações por evento",
+      "name": "Ponte MQTT (Home Assistant)",
+      "settings.cleanOnDisable.label": "Limpar entidades ao desativar",
+      "settings.deviceName.label": "Nome do dispositivo no HA",
+      "settings.host.label": "Endereço do broker",
+      "settings.host.section": "Conexão",
+      "settings.minIntervalSec.label": "Intervalo mín. de publicação, s",
+      "settings.password.label": "Senha",
+      "settings.password.section": "Conexão",
+      "settings.port.label": "Porta",
+      "settings.port.section": "Conexão",
+      "settings.sources.label": "Fontes",
+      "settings.tls.section": "Conexão",
+      "settings.username.label": "Usuário",
+      "settings.username.section": "Conexão"
+    },
+    "strings": {
+      "connack.1": "versão do protocolo",
+      "connack.2": "client id recusado",
+      "connack.3": "serviço indisponível",
+      "connack.4": "usuário ou senha incorretos",
+      "connack.5": "sem autorização",
+      "err.code": "código {code}",
+      "err.no_broker": "sem conexão com o broker",
+      "err.no_host": "informe o endereço do broker",
+      "err.refused": "o broker recusou: {why}",
+      "status.entities": "entidades: {n}"
+    }
+  },
+  "ru": {
+    "strings": {
+      "connack.1": "версия протокола",
+      "connack.2": "отвергнут client id",
+      "connack.3": "сервис недоступен",
+      "connack.4": "неверный логин или пароль",
+      "connack.5": "нет прав",
+      "err.code": "код {code}",
+      "err.no_broker": "нет связи с брокером",
+      "err.no_host": "укажите адрес брокера",
+      "err.refused": "брокер отказал: {why}",
+      "status.entities": "сущностей: {n}"
+    }
+  },
+  "tr": {
+    "manifest": {
+      "description": "Usee verilerini Home Assistant'a aktarma: MQTT Discovery, kaynak ağacı, LWT, olay bildirimleri",
+      "name": "MQTT köprüsü (Home Assistant)",
+      "settings.cleanOnDisable.label": "Kapatılınca varlıkları temizle",
+      "settings.deviceName.label": "HA'daki cihaz adı",
+      "settings.host.label": "Aracı (broker) adresi",
+      "settings.host.section": "Bağlantı",
+      "settings.minIntervalSec.label": "En kısa yayımlama aralığı, sn",
+      "settings.password.label": "Parola",
+      "settings.password.section": "Bağlantı",
+      "settings.port.label": "Port",
+      "settings.port.section": "Bağlantı",
+      "settings.sources.label": "Kaynaklar",
+      "settings.tls.section": "Bağlantı",
+      "settings.username.label": "Kullanıcı adı",
+      "settings.username.section": "Bağlantı"
+    },
+    "strings": {
+      "connack.1": "protokol sürümü",
+      "connack.2": "client id reddedildi",
+      "connack.3": "hizmet kullanılamıyor",
+      "connack.4": "kullanıcı adı veya parola yanlış",
+      "connack.5": "yetki yok",
+      "err.code": "kod {code}",
+      "err.no_broker": "aracıyla bağlantı yok",
+      "err.no_host": "aracı adresini girin",
+      "err.refused": "aracı reddetti: {why}",
+      "status.entities": "varlık: {n}"
+    }
+  },
+  "uk": {
+    "manifest": {
+      "description": "Експорт даних Usee в Home Assistant: MQTT Discovery, дерево джерел, LWT, сповіщення подією",
+      "name": "MQTT-міст (Home Assistant)",
+      "settings.cleanOnDisable.label": "Очистити сутності під час вимкнення",
+      "settings.deviceName.label": "Ім’я пристрою в HA",
+      "settings.host.label": "Адреса брокера",
+      "settings.host.section": "Підключення",
+      "settings.minIntervalSec.label": "Мін. інтервал публікації, с",
+      "settings.password.label": "Пароль",
+      "settings.password.section": "Підключення",
+      "settings.port.label": "Порт",
+      "settings.port.section": "Підключення",
+      "settings.sources.label": "Джерела",
+      "settings.tls.section": "Підключення",
+      "settings.username.label": "Логін",
+      "settings.username.section": "Підключення"
+    },
+    "strings": {
+      "connack.1": "версія протоколу",
+      "connack.2": "client id відхилено",
+      "connack.3": "сервіс недоступний",
+      "connack.4": "неправильний логін або пароль",
+      "connack.5": "немає прав",
+      "err.code": "код {code}",
+      "err.no_broker": "немає зв’язку з брокером",
+      "err.no_host": "укажіть адресу брокера",
+      "err.refused": "брокер відмовив: {why}",
+      "status.entities": "сутностей: {n}"
+    }
+  }
+}
