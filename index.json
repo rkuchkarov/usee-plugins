@@ -511,20 +511,53 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
+      "de": {
+        "description": "Status des Docker-Daemons und Container (CPU/RAM) über ctx.pipe (Docker Desktop) oder einen TCP-Endpunkt; eigener HTTP-over-Pipe-Client"
+      },
       "en": {
         "description": "Docker daemon status and containers (CPU/RAM) through ctx.pipe (Docker Desktop) or a TCP endpoint; its own HTTP-over-pipe client"
+      },
+      "es": {
+        "description": "Estado del servicio de Docker y contenedores (CPU/RAM) mediante ctx.pipe (Docker Desktop) o endpoint TCP; incluye su propio cliente HTTP sobre pipe"
+      },
+      "fr": {
+        "description": "État du démon Docker et conteneurs (CPU/RAM) via ctx.pipe (Docker Desktop) ou un point de terminaison TCP\u202F; client HTTP-over-pipe intégré"
+      },
+      "it": {
+        "description": "Stato del demone Docker e dei container (CPU/RAM) tramite ctx.pipe (Docker Desktop) o un endpoint TCP; client HTTP-over-pipe proprio"
+      },
+      "pl": {
+        "description": "Status demona Docker i kontenery (CPU/RAM) przez ctx.pipe (Docker Desktop) lub punkt końcowy TCP; własny klient HTTP-over-pipe"
+      },
+      "pt-BR": {
+        "description": "Status do daemon do Docker e contêineres (CPU/RAM) via ctx.pipe (Docker Desktop) ou endpoint TCP; cliente HTTP-over-pipe próprio"
+      },
+      "tr": {
+        "description": "ctx.pipe (Docker Desktop) veya TCP uç noktası üzerinden Docker daemon durumu ve konteynerler (CPU/RAM); kendi HTTP-over-pipe istemcisi"
+      },
+      "uk": {
+        "description": "Стан демона Docker і контейнери (CPU/RAM) через ctx.pipe (Docker Desktop) або TCP-ендпоінт; власний клієнт HTTP-over-pipe"
       }
     },
     "latest": {
-      "version": "1.1.8",
+      "version": "1.1.9",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.8/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.8/plugin.js",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.9/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.9/plugin.js",
       "sha256": "5234DFB411240D5CDB368B6DCA8B7A377641CD3150827CBF8B59002CA5A66779",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.8/locales.json",
-      "localesSha256": "C9B6D37988C712A4279EB03E6EF6D4A1507F4DA38958EE09948D4C028F598496"
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.9/locales.json",
+      "localesSha256": "3F959F904AA543BF7B3556079646B25BB6A9C58C2194898214BE292D6C995901"
     },
     "versions": [
+      {
+        "version": "1.1.8",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.8/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.8/plugin.js",
+        "sha256": "5234DFB411240D5CDB368B6DCA8B7A377641CD3150827CBF8B59002CA5A66779",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/docker/1.1.8/locales.json",
+        "localesSha256": "C9B6D37988C712A4279EB03E6EF6D4A1507F4DA38958EE09948D4C028F598496"
+      },
       {
         "version": "1.1.7",
         "minAgent": "1.28.0",

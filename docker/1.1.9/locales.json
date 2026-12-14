@@ -1,0 +1,406 @@
+{
+  "de": {
+    "manifest": {
+      "cards.docker.fields.number.label": "Laufende Container",
+      "cards.docker.label": "Docker · Status",
+      "cards.stats.label": "Docker · Container",
+      "description": "Status des Docker-Daemons und Container (CPU/RAM) über ctx.pipe (Docker Desktop) oder einen TCP-Endpunkt; eigener HTTP-over-Pipe-Client",
+      "preview.docker.chips.0.text.0": "4 von 5 laufen",
+      "preview.docker.chips.0.text.1": "4 von 5",
+      "preview.docker.chips.1.text.0": "1 gestoppt",
+      "preview.docker.chips.1.text.1": "1 Stopp",
+      "preview.stats.rows.0.sec2": "1,2\u00A0GB",
+      "preview.stats.rows.1.sec2": "86\u00A0MB",
+      "preview.stats.rows.2.sec2": "12\u00A0MB",
+      "settings.endpoint.label": "TCP-Adresse des Daemons (leer = Named Pipe)",
+      "settings.endpoint.section": "Verbindung",
+      "settings.intervalSec.label": "Abfrage alle N Sekunden",
+      "settings.label.label": "Beschriftung (Standard: Docker)",
+      "settings.metric.label": "Messwert in den Mini-Balken"
+    },
+    "strings": {
+      "chip.down": "Läuft nicht",
+      "chip.no": "Nein",
+      "chip.of": "{n} von {all}",
+      "chip.running": "{n} von {all} laufen",
+      "chip.sick": {
+        "one": "{count} gestört",
+        "other": "{count} gestört"
+      },
+      "chip.stop": "{n} Stopp",
+      "chip.stopped": {
+        "one": "{count} gestoppt",
+        "other": "{count} gestoppt"
+      },
+      "num.decimal": ",",
+      "rows.none": "keine aktiv",
+      "rows.none_short": "keine",
+      "status.ok": "Docker · {n}/{all} Container",
+      "unit.gb": "{n}\u00A0GB",
+      "unit.mb": "{n}\u00A0MB"
+    }
+  },
+  "en": {
+    "manifest": {
+      "cards.docker.fields.number.label": "Running containers",
+      "cards.docker.label": "Docker · status",
+      "cards.stats.label": "Docker · containers",
+      "description": "Docker daemon status and containers (CPU/RAM) through ctx.pipe (Docker Desktop) or a TCP endpoint; its own HTTP-over-pipe client",
+      "preview.docker.chips.0.text.0": "4 of 5 running",
+      "preview.docker.chips.0.text.1": "4 of 5",
+      "preview.docker.chips.1.text.0": "1 stopped",
+      "preview.docker.chips.1.text.1": "1 stop",
+      "preview.stats.rows.0.sec2": "1.2\u00A0GB",
+      "preview.stats.rows.1.sec2": "86\u00A0MB",
+      "preview.stats.rows.2.sec2": "12\u00A0MB",
+      "settings.endpoint.label": "Daemon TCP address (empty = named pipe)",
+      "settings.endpoint.section": "Connection",
+      "settings.intervalSec.label": "Poll every N seconds",
+      "settings.label.label": "Label (Docker by default)",
+      "settings.metric.label": "Metric in the mini bars"
+    },
+    "strings": {
+      "chip.down": "Not running",
+      "chip.no": "No",
+      "chip.of": "{n} of {all}",
+      "chip.running": "{n} of {all} running",
+      "chip.sick": {
+        "one": "{count} unhealthy",
+        "other": "{count} unhealthy"
+      },
+      "chip.stop": "{n} stop",
+      "chip.stopped": {
+        "one": "{count} stopped",
+        "other": "{count} stopped"
+      },
+      "num.decimal": ".",
+      "rows.none": "none running",
+      "rows.none_short": "none",
+      "status.ok": "Docker · {n}/{all} containers",
+      "unit.gb": "{n}\u00A0GB",
+      "unit.mb": "{n}\u00A0MB"
+    }
+  },
+  "es": {
+    "manifest": {
+      "cards.docker.fields.number.label": "Contenedores activos",
+      "cards.docker.label": "Docker · estado",
+      "cards.stats.label": "Docker · contenedores",
+      "description": "Estado del servicio de Docker y contenedores (CPU/RAM) mediante ctx.pipe (Docker Desktop) o endpoint TCP; incluye su propio cliente HTTP sobre pipe",
+      "preview.docker.chips.0.text.0": "4 de 5 activos",
+      "preview.docker.chips.0.text.1": "4 de 5",
+      "preview.docker.chips.1.text.0": "1 detenido",
+      "preview.docker.chips.1.text.1": "1 det.",
+      "preview.stats.rows.0.sec2": "1,2\u00A0GB",
+      "preview.stats.rows.1.sec2": "86\u00A0MB",
+      "preview.stats.rows.2.sec2": "12\u00A0MB",
+      "settings.endpoint.label": "Dirección TCP del daemon (vacío = pipe con nombre)",
+      "settings.endpoint.section": "Conexión",
+      "settings.intervalSec.label": "Consultar cada N segundos",
+      "settings.label.label": "Etiqueta (Docker por defecto)",
+      "settings.metric.label": "Métrica en las minibarras"
+    },
+    "strings": {
+      "chip.down": "Detenido",
+      "chip.no": "No",
+      "chip.of": "{n} de {all}",
+      "chip.running": "{n} de {all} activos",
+      "chip.sick": {
+        "one": "{count} con fallo",
+        "other": "{count} con fallos"
+      },
+      "chip.stop": "{n} det.",
+      "chip.stopped": {
+        "one": "{count} detenido",
+        "other": "{count} detenidos"
+      },
+      "num.decimal": ",",
+      "rows.none": "sin activos",
+      "rows.none_short": "ning.",
+      "status.ok": "Docker · {n}/{all} contenedores",
+      "unit.gb": "{n}\u00A0GB",
+      "unit.mb": "{n}\u00A0MB"
+    }
+  },
+  "fr": {
+    "manifest": {
+      "cards.docker.fields.number.label": "Conteneurs actifs",
+      "cards.docker.label": "Docker · état",
+      "cards.stats.label": "Docker · conteneurs",
+      "description": "État du démon Docker et conteneurs (CPU/RAM) via ctx.pipe (Docker Desktop) ou un point de terminaison TCP\u202F; client HTTP-over-pipe intégré",
+      "preview.docker.chips.0.text.0": "4 sur 5 actifs",
+      "preview.docker.chips.0.text.1": "4 sur 5",
+      "preview.docker.chips.1.text.0": "1 arrêté",
+      "preview.docker.chips.1.text.1": "1 arrêt",
+      "preview.stats.rows.0.sec2": "1,2\u00A0Go",
+      "preview.stats.rows.1.sec2": "86\u00A0Mo",
+      "preview.stats.rows.2.sec2": "12\u00A0Mo",
+      "settings.endpoint.label": "Adresse TCP du démon (vide = pipe nommé)",
+      "settings.endpoint.section": "Connexion",
+      "settings.intervalSec.label": "Interroger toutes les N secondes",
+      "settings.label.label": "Libellé (Docker par défaut)",
+      "settings.metric.label": "Indicateur des mini-barres"
+    },
+    "strings": {
+      "chip.down": "Non lancé",
+      "chip.no": "Non",
+      "chip.of": "{n} sur {all}",
+      "chip.running": "{n} sur {all} actifs",
+      "chip.sick": {
+        "one": "{count} défaillant",
+        "other": "{count} défaillants"
+      },
+      "chip.stop": "{n} arrêt",
+      "chip.stopped": {
+        "one": "{count} arrêté",
+        "other": "{count} arrêtés"
+      },
+      "num.decimal": ",",
+      "rows.none": "aucun actif",
+      "rows.none_short": "aucun",
+      "status.ok": "Docker · {n}/{all} conteneurs",
+      "unit.gb": "{n}\u00A0Go",
+      "unit.mb": "{n}\u00A0Mo"
+    }
+  },
+  "it": {
+    "manifest": {
+      "cards.docker.fields.number.label": "Container attivi",
+      "cards.docker.label": "Docker · stato",
+      "cards.stats.label": "Docker · container",
+      "description": "Stato del demone Docker e dei container (CPU/RAM) tramite ctx.pipe (Docker Desktop) o un endpoint TCP; client HTTP-over-pipe proprio",
+      "preview.docker.chips.0.text.0": "4 su 5 attivi",
+      "preview.docker.chips.0.text.1": "4 su 5",
+      "preview.docker.chips.1.text.0": "1 fermo",
+      "preview.docker.chips.1.text.1": "1 stop",
+      "preview.stats.rows.0.sec2": "1,2\u00A0GB",
+      "preview.stats.rows.1.sec2": "86\u00A0MB",
+      "preview.stats.rows.2.sec2": "12\u00A0MB",
+      "settings.endpoint.label": "Indirizzo TCP del demone (vuoto = pipe con nome)",
+      "settings.endpoint.section": "Connessione",
+      "settings.intervalSec.label": "Interroga ogni N secondi",
+      "settings.label.label": "Etichetta (predefinita — Docker)",
+      "settings.metric.label": "Valore nelle mini-barre"
+    },
+    "strings": {
+      "chip.down": "Non avviato",
+      "chip.no": "No",
+      "chip.of": "{n} su {all}",
+      "chip.running": "{n} su {all} attivi",
+      "chip.sick": {
+        "one": "{count} guasto",
+        "other": "{count} guasti"
+      },
+      "chip.stop": "{n} stop",
+      "chip.stopped": {
+        "one": "{count} fermo",
+        "other": "{count} fermi"
+      },
+      "num.decimal": ",",
+      "rows.none": "nessuno attivo",
+      "rows.none_short": "nessuno",
+      "status.ok": "Docker · {n}/{all} container",
+      "unit.gb": "{n}\u00A0GB",
+      "unit.mb": "{n}\u00A0MB"
+    }
+  },
+  "pl": {
+    "manifest": {
+      "cards.docker.fields.number.label": "Działające kontenery",
+      "cards.docker.label": "Docker · status",
+      "cards.stats.label": "Docker · kontenery",
+      "description": "Status demona Docker i kontenery (CPU/RAM) przez ctx.pipe (Docker Desktop) lub punkt końcowy TCP; własny klient HTTP-over-pipe",
+      "preview.docker.chips.0.text.0": "4 z 5 działa",
+      "preview.docker.chips.0.text.1": "4 z 5",
+      "preview.docker.chips.1.text.0": "1 stop",
+      "preview.docker.chips.1.text.1": "1 stop",
+      "preview.stats.rows.0.sec2": "1,2\u00A0GB",
+      "preview.stats.rows.1.sec2": "86\u00A0MB",
+      "preview.stats.rows.2.sec2": "12\u00A0MB",
+      "settings.endpoint.label": "Adres TCP demona (puste = nazwany potok)",
+      "settings.endpoint.section": "Połączenie",
+      "settings.intervalSec.label": "Odpytywanie co N sekund",
+      "settings.label.label": "Podpis (domyślnie – Docker)",
+      "settings.metric.label": "Wskaźnik na minipaskach"
+    },
+    "strings": {
+      "chip.down": "Nie działa",
+      "chip.no": "Nie",
+      "chip.of": "{n} z {all}",
+      "chip.running": "{n} z {all} działa",
+      "chip.sick": {
+        "one": "{count} niezdrowy",
+        "few": "{count} niezdrowe",
+        "many": "{count} niezdrowych",
+        "other": "{count} niezdrowe"
+      },
+      "chip.stop": "{n} stop",
+      "chip.stopped": {
+        "one": "{count} zatrzymany",
+        "few": "{count} zatrzymane",
+        "many": "{count} zatrzymanych",
+        "other": "{count} zatrzymane"
+      },
+      "num.decimal": ",",
+      "rows.none": "brak działających",
+      "rows.none_short": "brak",
+      "status.ok": "Docker · kontenery: {n}/{all}",
+      "unit.gb": "{n}\u00A0GB",
+      "unit.mb": "{n}\u00A0MB"
+    }
+  },
+  "pt-BR": {
+    "manifest": {
+      "cards.docker.fields.number.label": "Contêineres em execução",
+      "cards.docker.label": "Docker · status",
+      "cards.stats.label": "Docker · contêineres",
+      "description": "Status do daemon do Docker e contêineres (CPU/RAM) via ctx.pipe (Docker Desktop) ou endpoint TCP; cliente HTTP-over-pipe próprio",
+      "preview.docker.chips.0.text.0": "4 de 5 ativos",
+      "preview.docker.chips.0.text.1": "4 de 5",
+      "preview.docker.chips.1.text.0": "1 parado",
+      "preview.docker.chips.1.text.1": "1 stop",
+      "preview.stats.rows.0.sec2": "1,2\u00A0GB",
+      "preview.stats.rows.1.sec2": "86\u00A0MB",
+      "preview.stats.rows.2.sec2": "12\u00A0MB",
+      "settings.endpoint.label": "Endereço TCP do daemon (vazio = named pipe)",
+      "settings.endpoint.section": "Conexão",
+      "settings.intervalSec.label": "Consulta a cada N segundos",
+      "settings.label.label": "Rótulo (padrão: Docker)",
+      "settings.metric.label": "Métrica nas minibarras"
+    },
+    "strings": {
+      "chip.down": "Inativo",
+      "chip.no": "Não",
+      "chip.of": "{n} de {all}",
+      "chip.running": "{n} de {all} ativos",
+      "chip.sick": {
+        "one": "{count} com falha",
+        "other": "{count} com falha"
+      },
+      "chip.stop": "{n} stop",
+      "chip.stopped": {
+        "one": "{count} parado",
+        "other": "{count} parados"
+      },
+      "num.decimal": ",",
+      "rows.none": "nenhum ativo",
+      "rows.none_short": "nenhum",
+      "status.ok": "Docker · {n}/{all} contêineres",
+      "unit.gb": "{n}\u00A0GB",
+      "unit.mb": "{n}\u00A0MB"
+    }
+  },
+  "ru": {
+    "strings": {
+      "chip.down": "Не запущен",
+      "chip.no": "Нет",
+      "chip.of": "{n} из {all}",
+      "chip.running": "{n} из {all} работают",
+      "chip.sick": {
+        "one": "{count} нездоров",
+        "few": "{count} нездоровы",
+        "many": "{count} нездоровы",
+        "other": "{count} нездоровы"
+      },
+      "chip.stop": "{n} стоп",
+      "chip.stopped": {
+        "one": "{count} остановлен",
+        "few": "{count} остановлены",
+        "many": "{count} остановлены",
+        "other": "{count} остановлены"
+      },
+      "num.decimal": ",",
+      "rows.none": "нет запущенных",
+      "rows.none_short": "нет конт.",
+      "status.ok": "Docker · {n}/{all} контейнеров",
+      "unit.gb": "{n}\u00A0ГБ",
+      "unit.mb": "{n}\u00A0МБ"
+    }
+  },
+  "tr": {
+    "manifest": {
+      "cards.docker.fields.number.label": "Çalışan konteynerler",
+      "cards.docker.label": "Docker · durum",
+      "cards.stats.label": "Docker · konteynerler",
+      "description": "ctx.pipe (Docker Desktop) veya TCP uç noktası üzerinden Docker daemon durumu ve konteynerler (CPU/RAM); kendi HTTP-over-pipe istemcisi",
+      "preview.docker.chips.0.text.0": "4/5 çalışıyor",
+      "preview.docker.chips.0.text.1": "4/5",
+      "preview.docker.chips.1.text.0": "1 durdu",
+      "preview.docker.chips.1.text.1": "1 durdu",
+      "preview.stats.rows.0.sec2": "1,2\u00A0GB",
+      "preview.stats.rows.1.sec2": "86\u00A0MB",
+      "preview.stats.rows.2.sec2": "12\u00A0MB",
+      "settings.endpoint.label": "Daemon TCP adresi (boş = adlandırılmış kanal)",
+      "settings.endpoint.section": "Bağlantı",
+      "settings.intervalSec.label": "Her N saniyede bir sorgula",
+      "settings.label.label": "Etiket (varsayılan — Docker)",
+      "settings.metric.label": "Mini çubuklardaki ölçüt"
+    },
+    "strings": {
+      "chip.down": "Çalışmıyor",
+      "chip.no": "Yok",
+      "chip.of": "{n}/{all}",
+      "chip.running": "{n}/{all} çalışıyor",
+      "chip.sick": {
+        "one": "{count} sağlıksız",
+        "other": "{count} sağlıksız"
+      },
+      "chip.stop": "{n} durdu",
+      "chip.stopped": {
+        "one": "{count} durdu",
+        "other": "{count} durdu"
+      },
+      "num.decimal": ",",
+      "rows.none": "çalışan yok",
+      "rows.none_short": "yok",
+      "status.ok": "Docker · {n}/{all} konteyner",
+      "unit.gb": "{n}\u00A0GB",
+      "unit.mb": "{n}\u00A0MB"
+    }
+  },
+  "uk": {
+    "manifest": {
+      "cards.docker.fields.number.label": "Запущені контейнери",
+      "cards.docker.label": "Docker · стан",
+      "cards.stats.label": "Docker · контейнери",
+      "description": "Стан демона Docker і контейнери (CPU/RAM) через ctx.pipe (Docker Desktop) або TCP-ендпоінт; власний клієнт HTTP-over-pipe",
+      "preview.docker.chips.0.text.0": "4 з 5 працюють",
+      "preview.docker.chips.0.text.1": "4 з 5",
+      "preview.docker.chips.1.text.0": "1 зупинений",
+      "preview.docker.chips.1.text.1": "1 стоп",
+      "preview.stats.rows.0.sec2": "1,2\u00A0ГБ",
+      "preview.stats.rows.1.sec2": "86\u00A0МБ",
+      "preview.stats.rows.2.sec2": "12\u00A0МБ",
+      "settings.endpoint.label": "TCP-адреса демона (порожньо = іменований канал)",
+      "settings.endpoint.section": "Підключення",
+      "settings.intervalSec.label": "Опитування раз на N секунд",
+      "settings.label.label": "Підпис (за замовчуванням — Docker)",
+      "settings.metric.label": "Показник у мінісмугах"
+    },
+    "strings": {
+      "chip.down": "Не запущено",
+      "chip.no": "Немає",
+      "chip.of": "{n} з {all}",
+      "chip.running": "{n} з {all} працюють",
+      "chip.sick": {
+        "one": "{count} несправний",
+        "few": "{count} несправні",
+        "many": "{count} несправних",
+        "other": "{count} несправних"
+      },
+      "chip.stop": "{n} стоп",
+      "chip.stopped": {
+        "one": "{count} зупинений",
+        "few": "{count} зупинені",
+        "many": "{count} зупинених",
+        "other": "{count} зупинених"
+      },
+      "num.decimal": ",",
+      "rows.none": "немає запущених",
+      "rows.none_short": "немає конт.",
+      "status.ok": "Docker · {n}/{all} контейнерів",
+      "unit.gb": "{n}\u00A0ГБ",
+      "unit.mb": "{n}\u00A0МБ"
+    }
+  }
+}
