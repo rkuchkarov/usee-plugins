@@ -1764,20 +1764,53 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
+      "de": {
+        "description": "Überwachung von Twitch-Streams: Kanalstatus (status), Zuschauerverlauf (spark) und Stream-Übersicht (message), ohne Schlüssel oder über die Helix-API"
+      },
       "en": {
         "description": "Twitch stream monitoring: channel status (status), viewer trend (spark) and a live summary (message), without keys or through the Helix API"
+      },
+      "es": {
+        "description": "Monitoreo de transmisiones en Twitch: estado del canal (status), tendencia de espectadores (spark) y resumen en vivo (message), sin claves o mediante Helix API"
+      },
+      "fr": {
+        "description": "Suivi des streams Twitch\u202F: état de la chaîne (status), évolution des spectateurs (spark) et résumé du direct (message), sans clé ou via Helix API"
+      },
+      "it": {
+        "description": "Monitoraggio degli stream Twitch: stato del canale (status), andamento degli spettatori (spark) e riepilogo della diretta (message), senza chiavi o tramite Helix API"
+      },
+      "pl": {
+        "description": "Monitorowanie streamów Twitch: status kanału (status), dynamika widzów (spark) i podsumowanie transmisji (message) bez kluczy lub przez Helix API"
+      },
+      "pt-BR": {
+        "description": "Monitoramento de streams na Twitch: status do canal (status), tendência de espectadores (spark) e resumo da transmissão (message), sem chaves ou via Helix API"
+      },
+      "tr": {
+        "description": "Twitch yayın izleme: anahtarsız veya Helix API üzerinden kanal durumu (status), izleyici eğilimi (spark) ve yayın özeti (message)"
+      },
+      "uk": {
+        "description": "Моніторинг стримів Twitch: статус каналу (status), динаміка глядачів (spark) і зведення ефіру (message) без ключів або через Helix API"
       }
     },
     "latest": {
-      "version": "1.0.6",
+      "version": "1.0.7",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.6/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.6/plugin.js",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.7/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.7/plugin.js",
       "sha256": "61FE364DB44FC7DC913E7A0A3964240E9F86C7D4D9E63F2A063F433BCE3B0DE2",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.6/locales.json",
-      "localesSha256": "A6F960FECBF90F29129E862BC45298E87EA69FDC737A7312CAF239CD0B32A001"
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.7/locales.json",
+      "localesSha256": "C051D6E32FF19C9A579B3833D9DA456A0B0AE9D848F96FEF373A89F735110BFF"
     },
     "versions": [
+      {
+        "version": "1.0.6",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.6/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.6/plugin.js",
+        "sha256": "61FE364DB44FC7DC913E7A0A3964240E9F86C7D4D9E63F2A063F433BCE3B0DE2",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/twitch/1.0.6/locales.json",
+        "localesSha256": "A6F960FECBF90F29129E862BC45298E87EA69FDC737A7312CAF239CD0B32A001"
+      },
       {
         "version": "1.0.5",
         "minAgent": "1.26.0",
