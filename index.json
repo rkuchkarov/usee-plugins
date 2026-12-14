@@ -994,21 +994,62 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
+      "de": {
+        "name": "LLM mit llama.cpp",
+        "description": "llama.cpp-Server: Generierungstempo, Kontextbelegung, Fortschritt der Generierung und Zustand (nur Beobachter, sendet nichts)"
+      },
       "en": {
         "name": "LLM on llama.cpp",
         "description": "llama.cpp server: generation speed, context usage, generation progress and state (an observer, sends nothing)"
+      },
+      "es": {
+        "name": "LLM en llama.cpp",
+        "description": "Servidor llama.cpp: velocidad de generación, uso de contexto, progreso de generación y estado (solo observa, no envía nada)"
+      },
+      "fr": {
+        "name": "LLM sur llama.cpp",
+        "description": "Serveur llama.cpp\u202F: vitesse de génération, occupation du contexte, progression de la génération et état (observateur, n'envoie rien)"
+      },
+      "it": {
+        "name": "LLM su llama.cpp",
+        "description": "Server llama.cpp: velocità di generazione, occupazione del contesto, avanzamento della generazione e stato (osservatore, non invia nulla)"
+      },
+      "pl": {
+        "name": "LLM na llama.cpp",
+        "description": "Serwer llama.cpp: prędkość generowania, zajętość kontekstu, postęp generowania i stan (tylko obserwuje, nic nie wysyła)"
+      },
+      "pt-BR": {
+        "name": "LLM no llama.cpp",
+        "description": "Servidor llama.cpp: velocidade de geração, uso de contexto, andamento da geração e estado (observador, não envia nada)"
+      },
+      "tr": {
+        "name": "llama.cpp üzerinde LLM",
+        "description": "llama.cpp sunucusu: üretim hızı, bağlam doluluğu, üretimin ilerleyişi ve durum (gözlemci, hiçbir şey göndermez)"
+      },
+      "uk": {
+        "name": "LLM на llama.cpp",
+        "description": "Сервер llama.cpp: швидкість генерації, зайнятість контексту, хід генерації та стан (спостерігач, нічого не надсилає)"
       }
     },
     "latest": {
-      "version": "1.1.5",
+      "version": "1.1.6",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.5/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.5/plugin.js",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.6/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.6/plugin.js",
       "sha256": "BDB5646B959E1EFF9632A0556290A099C16EC28A9A032514869CC0DA32E02C05",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.5/locales.json",
-      "localesSha256": "7BAC066DBC3B8447599C33D81693A3641133045C3967CAC8B51AAB15EEB08F1C"
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.6/locales.json",
+      "localesSha256": "29C44B6DDF0201F3CB7DFD996DA3F798D4DA79DBBFA8BB7D756FF42F988B036F"
     },
     "versions": [
+      {
+        "version": "1.1.5",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.5/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.5/plugin.js",
+        "sha256": "BDB5646B959E1EFF9632A0556290A099C16EC28A9A032514869CC0DA32E02C05",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/llama/1.1.5/locales.json",
+        "localesSha256": "7BAC066DBC3B8447599C33D81693A3641133045C3967CAC8B51AAB15EEB08F1C"
+      },
       {
         "version": "1.1.4",
         "minAgent": "1.8.0",
