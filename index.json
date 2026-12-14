@@ -1262,21 +1262,62 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
+      "de": {
+        "name": "Kryptowährungen",
+        "description": "Kryptokurse über CoinGecko (ohne Schlüssel): Kurskarte (message), kompakter Ticker (status) und 24h-Chart (spark)"
+      },
       "en": {
         "name": "Cryptocurrencies",
         "description": "Cryptocurrency quotes from CoinGecko (no key): a quote card (message), a compact ticker (status) and a 24h chart (spark)"
+      },
+      "es": {
+        "name": "Criptomonedas",
+        "description": "Cotizaciones de criptomonedas desde CoinGecko (sin clave): tarjeta de cotización (message), ticker compacto (status) y gráfico de 24h (spark)"
+      },
+      "fr": {
+        "name": "Cryptomonnaies",
+        "description": "Cours des cryptomonnaies via CoinGecko (sans clé)\u202F: carte de cours (message), ticker compact (status) et graphique 24\u00A0h (spark)"
+      },
+      "it": {
+        "name": "Criptovalute",
+        "description": "Quotazioni delle criptovalute da CoinGecko (senza chiave): scheda della quotazione (message), ticker compatto (status) e grafico 24h (spark)"
+      },
+      "pl": {
+        "name": "Kryptowaluty",
+        "description": "Notowania kryptowalut z CoinGecko (bez klucza): karta notowania (message), kompaktowy ticker (status) i wykres 24h (spark)"
+      },
+      "pt-BR": {
+        "name": "Criptomoedas",
+        "description": "Cotações de criptomoedas via CoinGecko (sem chave): card de cotação (message), ticker compacto (status) e gráfico de 24h (spark)"
+      },
+      "tr": {
+        "name": "Kripto paralar",
+        "description": "CoinGecko üzerinden kripto para kurları (anahtarsız): kur kartı (message), kompakt kayan şerit (status) ve 24 sa grafiği (spark)"
+      },
+      "uk": {
+        "name": "Криптовалюти",
+        "description": "Котирування криптовалют через CoinGecko (без ключа): картка котирування (message), компактний тікер (status) і графік за 24 год (spark)"
       }
     },
     "latest": {
-      "version": "1.0.6",
+      "version": "1.0.7",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.6/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.6/plugin.js",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.7/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.7/plugin.js",
       "sha256": "D4D2B4C94AAAFB17959ECB7B89F3FCB6CD9BC74BFB3039CF46B2A85CBCFD9E27",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.6/locales.json",
-      "localesSha256": "18AE4BBC8C8E532D54529C5E037639175D213565C1A44B5470C3670F48BB2C59"
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.7/locales.json",
+      "localesSha256": "CA97F4B9D5F83F5C16615FDC062B43F968F2F381EB5E61210E6E07EAB00FE944"
     },
     "versions": [
+      {
+        "version": "1.0.6",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.6/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.6/plugin.js",
+        "sha256": "D4D2B4C94AAAFB17959ECB7B89F3FCB6CD9BC74BFB3039CF46B2A85CBCFD9E27",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/crypto/1.0.6/locales.json",
+        "localesSha256": "18AE4BBC8C8E532D54529C5E037639175D213565C1A44B5470C3670F48BB2C59"
+      },
       {
         "version": "1.0.5",
         "minAgent": "1.26.0",
