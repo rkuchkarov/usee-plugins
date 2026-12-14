@@ -218,20 +218,53 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
+      "de": {
+        "description": "Sprachkanal: Teilnehmerliste, „wer spricht“ ohne Verzögerung, Avatare, Rahmen, während Sie selbst sprechen"
+      },
       "en": {
         "description": "Voice channel: roster, “who is speaking” instantly, avatars, a frame while you speak locally"
+      },
+      "es": {
+        "description": "Canal de voz: lista de participantes, “quién habla” al instante, avatares y borde cuando hablas localmente"
+      },
+      "fr": {
+        "description": "Salon vocal\u202F: liste des membres, «\u202Fqui parle\u202F» instantanément, avatars, cadre quand vous parlez localement"
+      },
+      "it": {
+        "description": "Canale vocale: elenco partecipanti, «chi parla» all'istante, avatar, cornice quando parli tu in locale"
+      },
+      "pl": {
+        "description": "Kanał głosowy: lista uczestników, „kto mówi” natychmiast, awatary, ramka, gdy mówisz lokalnie"
+      },
+      "pt-BR": {
+        "description": "Canal de voz: lista de participantes, “quem está falando” na hora, avatares, moldura enquanto você fala localmente"
+      },
+      "tr": {
+        "description": "Ses kanalı: katılımcı listesi, “kim konuşuyor” anında, avatarlar, siz konuşurken çerçeve"
+      },
+      "uk": {
+        "description": "Голосовий канал: учасники, «хто говорить» миттєво, аватари, рамка, коли говорите ви"
       }
     },
     "latest": {
-      "version": "1.3.3",
+      "version": "1.3.4",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.3/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.3/plugin.js",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.4/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.4/plugin.js",
       "sha256": "58E3B149D6031C8DC6C99A269BDECCC2924E342997661476974A04090C207E17",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.3/locales.json",
-      "localesSha256": "B53B63A8884C0073E599EB41B745F547B6B02D17E2FEC30403C5CBB5A2E74839"
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.4/locales.json",
+      "localesSha256": "EF4A1D5052D4B6BC642BD11034B3B8574C2669574D808C82D16B4E71ABD3FEA9"
     },
     "versions": [
+      {
+        "version": "1.3.3",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.3/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.3/plugin.js",
+        "sha256": "58E3B149D6031C8DC6C99A269BDECCC2924E342997661476974A04090C207E17",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.3/locales.json",
+        "localesSha256": "B53B63A8884C0073E599EB41B745F547B6B02D17E2FEC30403C5CBB5A2E74839"
+      },
       {
         "version": "1.3.2",
         "minAgent": "1.7.0",

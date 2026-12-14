@@ -1,0 +1,268 @@
+{
+  "de": {
+    "manifest": {
+      "cards.voice.fields.members.any(speaking).label": "Jemand spricht",
+      "cards.voice.fields.members.count.label": "Teilnehmer",
+      "cards.voice.label": "Discord – Sprachkanal",
+      "description": "Sprachkanal: Teilnehmerliste, „wer spricht“ ohne Verzögerung, Avatare, Rahmen, während Sie selbst sprechen",
+      "preview.voice.label": "VOICE",
+      "preview.voice.members.0.mono": "LU",
+      "preview.voice.members.0.name": "Lukas",
+      "preview.voice.members.1.mono": "MI",
+      "preview.voice.members.1.name": "Mia",
+      "preview.voice.members.2.mono": "JO",
+      "preview.voice.members.2.name": "Jonas",
+      "settings.notifyJoin.label": "Melden, wenn jemand dem Call beitritt"
+    },
+    "strings": {
+      "status.auth_denied": "Autorisierung abgelehnt: {why}",
+      "status.closed": "Discord ist geschlossen",
+      "status.connected": "verbunden",
+      "status.exchange": "Code-Austausch: {why}",
+      "status.no_code": "kein Code",
+      "status.no_token": "kein access_token",
+      "status.not_running": "Discord läuft nicht",
+      "status.reconnecting": "verbindet neu …",
+      "toast.joined": "{who} betritt {channel}",
+      "toast.voice_channel": "den Sprachkanal"
+    }
+  },
+  "en": {
+    "manifest": {
+      "cards.voice.fields.members.any(speaking).label": "Someone is speaking",
+      "cards.voice.fields.members.count.label": "Members",
+      "cards.voice.label": "Discord — voice channel",
+      "description": "Voice channel: roster, “who is speaking” instantly, avatars, a frame while you speak locally",
+      "preview.voice.label": "VOICE",
+      "preview.voice.members.0.mono": "AL",
+      "preview.voice.members.0.name": "Alex",
+      "preview.voice.members.1.mono": "MA",
+      "preview.voice.members.1.name": "Maya",
+      "preview.voice.members.2.mono": "EL",
+      "preview.voice.members.2.name": "Eli",
+      "settings.notifyJoin.label": "Notify when someone joins the call"
+    },
+    "strings": {
+      "status.auth_denied": "authorization denied: {why}",
+      "status.closed": "Discord is closed",
+      "status.connected": "connected",
+      "status.exchange": "code exchange: {why}",
+      "status.no_code": "no code",
+      "status.no_token": "no access_token",
+      "status.not_running": "Discord is not running",
+      "status.reconnecting": "reconnecting…",
+      "toast.joined": "{who} in {channel}",
+      "toast.voice_channel": "the voice channel"
+    }
+  },
+  "es": {
+    "manifest": {
+      "cards.voice.fields.members.any(speaking).label": "Alguien está hablando",
+      "cards.voice.fields.members.count.label": "Participantes",
+      "cards.voice.label": "Discord — canal de voz",
+      "description": "Canal de voz: lista de participantes, “quién habla” al instante, avatares y borde cuando hablas localmente",
+      "preview.voice.label": "VOZ",
+      "preview.voice.members.0.mono": "AL",
+      "preview.voice.members.0.name": "Alex",
+      "preview.voice.members.1.mono": "SO",
+      "preview.voice.members.1.name": "Sofía",
+      "preview.voice.members.2.mono": "MA",
+      "preview.voice.members.2.name": "Mateo",
+      "settings.notifyJoin.label": "Notificar cuando alguien entra a la llamada"
+    },
+    "strings": {
+      "status.auth_denied": "autorización denegada: {why}",
+      "status.closed": "Discord está cerrado",
+      "status.connected": "conectado",
+      "status.exchange": "intercambio de código: {why}",
+      "status.no_code": "sin código",
+      "status.no_token": "sin access_token",
+      "status.not_running": "Discord no está en ejecución",
+      "status.reconnecting": "reconectando…",
+      "toast.joined": "{who} en {channel}",
+      "toast.voice_channel": "el canal de voz"
+    }
+  },
+  "fr": {
+    "manifest": {
+      "cards.voice.fields.members.any(speaking).label": "Quelqu'un parle",
+      "cards.voice.fields.members.count.label": "Membres",
+      "cards.voice.label": "Discord — salon vocal",
+      "description": "Salon vocal\u202F: liste des membres, «\u202Fqui parle\u202F» instantanément, avatars, cadre quand vous parlez localement",
+      "preview.voice.label": "VOCAL",
+      "preview.voice.members.0.mono": "AL",
+      "preview.voice.members.0.name": "Alex",
+      "preview.voice.members.1.mono": "MA",
+      "preview.voice.members.1.name": "Marie",
+      "preview.voice.members.2.mono": "EL",
+      "preview.voice.members.2.name": "Élise",
+      "settings.notifyJoin.label": "Signaler quand quelqu'un rejoint l'appel"
+    },
+    "strings": {
+      "status.auth_denied": "autorisation refusée\u202F: {why}",
+      "status.closed": "Discord est fermé",
+      "status.connected": "connecté",
+      "status.exchange": "échange du code\u202F: {why}",
+      "status.no_code": "pas de code",
+      "status.no_token": "pas de access_token",
+      "status.not_running": "Discord n'est pas lancé",
+      "status.reconnecting": "reconnexion…",
+      "toast.joined": "{who} dans {channel}",
+      "toast.voice_channel": "le salon vocal"
+    }
+  },
+  "it": {
+    "manifest": {
+      "cards.voice.fields.members.any(speaking).label": "Qualcuno sta parlando",
+      "cards.voice.fields.members.count.label": "Partecipanti",
+      "cards.voice.label": "Discord — canale vocale",
+      "description": "Canale vocale: elenco partecipanti, «chi parla» all'istante, avatar, cornice quando parli tu in locale",
+      "preview.voice.label": "VOCE",
+      "preview.voice.members.0.mono": "LU",
+      "preview.voice.members.0.name": "Luca",
+      "preview.voice.members.1.mono": "GI",
+      "preview.voice.members.1.name": "Giulia",
+      "preview.voice.members.2.mono": "MA",
+      "preview.voice.members.2.name": "Marco",
+      "settings.notifyJoin.label": "Avvisa quando qualcuno entra nella chiamata"
+    },
+    "strings": {
+      "status.auth_denied": "autorizzazione negata: {why}",
+      "status.closed": "Discord è chiuso",
+      "status.connected": "connesso",
+      "status.exchange": "scambio del codice: {why}",
+      "status.no_code": "nessun codice",
+      "status.no_token": "manca access_token",
+      "status.not_running": "Discord non è avviato",
+      "status.reconnecting": "riconnessione…",
+      "toast.joined": "{who} in {channel}",
+      "toast.voice_channel": "canale vocale"
+    }
+  },
+  "pl": {
+    "manifest": {
+      "cards.voice.fields.members.any(speaking).label": "Ktoś mówi",
+      "cards.voice.fields.members.count.label": "Uczestnicy",
+      "cards.voice.label": "Discord – kanał głosowy",
+      "description": "Kanał głosowy: lista uczestników, „kto mówi” natychmiast, awatary, ramka, gdy mówisz lokalnie",
+      "preview.voice.label": "GŁOS",
+      "preview.voice.members.0.mono": "OL",
+      "preview.voice.members.0.name": "Ola",
+      "preview.voice.members.1.mono": "KU",
+      "preview.voice.members.1.name": "Kuba",
+      "preview.voice.members.2.mono": "EW",
+      "preview.voice.members.2.name": "Ewa",
+      "settings.notifyJoin.label": "Powiadamiaj o dołączeniu do rozmowy"
+    },
+    "strings": {
+      "status.auth_denied": "autoryzacja odrzucona: {why}",
+      "status.closed": "Discord jest zamknięty",
+      "status.connected": "połączono",
+      "status.exchange": "wymiana kodu: {why}",
+      "status.no_code": "brak kodu",
+      "status.no_token": "brak access_token",
+      "status.not_running": "Discord nie jest uruchomiony",
+      "status.reconnecting": "ponowne łączenie…",
+      "toast.joined": "{who} – {channel}",
+      "toast.voice_channel": "kanał głosowy"
+    }
+  },
+  "pt-BR": {
+    "manifest": {
+      "cards.voice.fields.members.any(speaking).label": "Alguém está falando",
+      "cards.voice.fields.members.count.label": "Participantes",
+      "cards.voice.label": "Discord — canal de voz",
+      "description": "Canal de voz: lista de participantes, “quem está falando” na hora, avatares, moldura enquanto você fala localmente",
+      "preview.voice.label": "VOZ",
+      "preview.voice.members.0.mono": "AN",
+      "preview.voice.members.0.name": "Ana",
+      "preview.voice.members.1.mono": "LU",
+      "preview.voice.members.1.name": "Lucas",
+      "preview.voice.members.2.mono": "BI",
+      "preview.voice.members.2.name": "Bia",
+      "settings.notifyJoin.label": "Notificar quando alguém entrar na chamada"
+    },
+    "strings": {
+      "status.auth_denied": "autorização negada: {why}",
+      "status.closed": "O Discord está fechado",
+      "status.connected": "conectado",
+      "status.exchange": "troca do código: {why}",
+      "status.no_code": "sem código",
+      "status.no_token": "sem access_token",
+      "status.not_running": "O Discord não está em execução",
+      "status.reconnecting": "reconectando…",
+      "toast.joined": "{who} em {channel}",
+      "toast.voice_channel": "um canal de voz"
+    }
+  },
+  "ru": {
+    "strings": {
+      "status.auth_denied": "авторизация отклонена: {why}",
+      "status.closed": "Discord закрыт",
+      "status.connected": "подключено",
+      "status.exchange": "обмен кода: {why}",
+      "status.no_code": "нет кода",
+      "status.no_token": "нет access_token",
+      "status.not_running": "Discord не запущен",
+      "status.reconnecting": "переподключение…",
+      "toast.joined": "{who} в {channel}",
+      "toast.voice_channel": "голосовом канале"
+    }
+  },
+  "tr": {
+    "manifest": {
+      "cards.voice.fields.members.any(speaking).label": "Biri konuşuyor",
+      "cards.voice.fields.members.count.label": "Katılımcılar",
+      "cards.voice.label": "Discord — ses kanalı",
+      "description": "Ses kanalı: katılımcı listesi, “kim konuşuyor” anında, avatarlar, siz konuşurken çerçeve",
+      "preview.voice.label": "SES",
+      "preview.voice.members.0.mono": "AL",
+      "preview.voice.members.0.name": "Ali",
+      "preview.voice.members.1.mono": "ME",
+      "preview.voice.members.1.name": "Merve",
+      "preview.voice.members.2.mono": "EL",
+      "preview.voice.members.2.name": "Elif",
+      "settings.notifyJoin.label": "Görüşmeye katılınca bildir"
+    },
+    "strings": {
+      "status.auth_denied": "yetkilendirme reddedildi: {why}",
+      "status.closed": "Discord kapalı",
+      "status.connected": "bağlı",
+      "status.exchange": "kod değişimi: {why}",
+      "status.no_code": "kod yok",
+      "status.no_token": "access_token yok",
+      "status.not_running": "Discord çalışmıyor",
+      "status.reconnecting": "yeniden bağlanıyor…",
+      "toast.joined": "{who} katıldı · {channel}",
+      "toast.voice_channel": "ses kanalı"
+    }
+  },
+  "uk": {
+    "manifest": {
+      "cards.voice.fields.members.any(speaking).label": "Хтось говорить",
+      "cards.voice.fields.members.count.label": "Учасники",
+      "cards.voice.label": "Discord — голосовий канал",
+      "description": "Голосовий канал: учасники, «хто говорить» миттєво, аватари, рамка, коли говорите ви",
+      "preview.voice.label": "ГОЛОС",
+      "preview.voice.members.0.mono": "ОЛ",
+      "preview.voice.members.0.name": "Олесь",
+      "preview.voice.members.1.mono": "МА",
+      "preview.voice.members.1.name": "Марта",
+      "preview.voice.members.2.mono": "ІЛ",
+      "preview.voice.members.2.name": "Ілля",
+      "settings.notifyJoin.label": "Сповіщати, коли хтось заходить у розмову"
+    },
+    "strings": {
+      "status.auth_denied": "авторизацію відхилено: {why}",
+      "status.closed": "Discord закрито",
+      "status.connected": "підключено",
+      "status.exchange": "обмін коду: {why}",
+      "status.no_code": "немає коду",
+      "status.no_token": "немає access_token",
+      "status.not_running": "Discord не запущено",
+      "status.reconnecting": "перепідключення…",
+      "toast.joined": "{who} в {channel}",
+      "toast.voice_channel": "голосовому каналі"
+    }
+  }
+}
