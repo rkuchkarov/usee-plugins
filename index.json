@@ -6,20 +6,53 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
+      "de": {
+        "description": "Karten für HA-Entitäten (gauge/meters/status), Sichtbarkeitsbedingungen und usee_notify-Hinweise"
+      },
       "en": {
         "description": "HA entity cards (gauge/meters/status), visibility conditions and usee_notify toasts"
+      },
+      "es": {
+        "description": "Tarjetas de entidades de HA (gauge/meters/status), condiciones de visibilidad y avisos usee_notify"
+      },
+      "fr": {
+        "description": "Cartes d'entités HA (gauge/meters/status), conditions de visibilité et notifications usee_notify"
+      },
+      "it": {
+        "description": "Schede delle entità HA (gauge/meters/status), condizioni di visibilità e notifiche usee_notify"
+      },
+      "pl": {
+        "description": "Karty encji HA (gauge/meters/status), warunki widoczności i powiadomienia usee_notify"
+      },
+      "pt-BR": {
+        "description": "Cards de entidades do HA (gauge/meters/status), condições de visibilidade e notificações usee_notify"
+      },
+      "tr": {
+        "description": "HA varlık kartları (gauge/meters/status), görünürlük koşulları ve usee_notify bildirimleri"
+      },
+      "uk": {
+        "description": "Картки сутностей HA (gauge/meters/status), умови видимості й сповіщення usee_notify"
       }
     },
     "latest": {
-      "version": "1.12.5",
+      "version": "1.12.6",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.5/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.5/plugin.js",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.6/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.6/plugin.js",
       "sha256": "85894A7DEC8BF84052EB77DDC166EF488E1861154BFCD03A1B917FF710E1C47A",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.5/locales.json",
-      "localesSha256": "26E518F0153A57A0FCCB5DE32B18F0C0EF4EEBB792BD7CB60E736C3DA2FCF50D"
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.6/locales.json",
+      "localesSha256": "2AB27E40200B3F95C9B8ED2F7CA1D0E7563534002A55EB67898C694FB7B81C5B"
     },
     "versions": [
+      {
+        "version": "1.12.5",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.5/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.5/plugin.js",
+        "sha256": "85894A7DEC8BF84052EB77DDC166EF488E1861154BFCD03A1B917FF710E1C47A",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.5/locales.json",
+        "localesSha256": "26E518F0153A57A0FCCB5DE32B18F0C0EF4EEBB792BD7CB60E736C3DA2FCF50D"
+      },
       {
         "version": "1.12.4",
         "minAgent": "1.24.0",
