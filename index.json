@@ -1394,21 +1394,62 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
+      "de": {
+        "name": "PoE2-Farm",
+        "description": "Farmen in Path of Exile 2: Session, Zonen und Runs aus dem Spiel-Log + Divine-Ertrag aus öffentlichen Tabs über trade2 (nur Lesen, greift nicht ins Spiel ein)"
+      },
       "en": {
         "name": "PoE2 farm",
         "description": "Path of Exile 2 farming: session, zones and runs from the game log + divine income from public tabs through trade2 (read-only, does not touch the game)"
+      },
+      "es": {
+        "name": "Farmeo PoE2",
+        "description": "Farmeo en Path of Exile 2: sesión, zonas y recorridos desde el registro del juego + ingresos en divine de pestañas públicas vía trade2 (solo lectura, no toca el juego)"
+      },
+      "fr": {
+        "name": "Farm PoE2",
+        "description": "Farm Path of Exile 2\u202F: session, zones et cartes depuis le journal du jeu + revenus en divine via les onglets publics sur trade2 (lecture seule, ne touche pas au jeu)"
+      },
+      "it": {
+        "name": "Farm PoE2",
+        "description": "Farm in Path of Exile 2: sessione, zone e run dal log del gioco + guadagno in divine dalle tab pubbliche tramite trade2 (sola lettura, non tocca il gioco)"
+      },
+      "pl": {
+        "name": "Farmienie PoE2",
+        "description": "Farmienie w Path of Exile 2: sesja, strefy i przebiegi z logu gry + dochód w divine z publicznych zakładek przez trade2 (tylko odczyt, nie ingeruje w grę)"
+      },
+      "pt-BR": {
+        "name": "Farm PoE2",
+        "description": "Farm de Path of Exile 2: sessão, zonas e runs pelo log do jogo + ganhos em divine das abas públicas via trade2 (somente leitura, não altera o jogo)"
+      },
+      "tr": {
+        "name": "PoE2 farmı",
+        "description": "Path of Exile 2 farmı: oyun günlüğünden oturum, bölgeler ve koşular + trade2 üzerinden herkese açık sekmelerden divine geliri (salt okunur, oyuna dokunmaz)"
+      },
+      "uk": {
+        "name": "Фарм PoE2",
+        "description": "Фарм Path of Exile 2: сесія, зони й забіги за ігровим логом + дохід у divine за публічними вкладками через trade2 (лише читання, гру не чіпає)"
       }
     },
     "latest": {
-      "version": "0.6.8",
+      "version": "0.6.9",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.8/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.8/plugin.js",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.9/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.9/plugin.js",
       "sha256": "2E751866173F5501762EB8CA2058D235259D0AB63CD27207858B5E8D386F758B",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.8/locales.json",
-      "localesSha256": "4A8AF076568AB3417467696B03ABBDDC84045B8567A9962F5917389B4F0F4704"
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.9/locales.json",
+      "localesSha256": "6A86F8F1E6844E41F13716E6F08904462203D7AA1670BF40B6739B6AB7FCB554"
     },
     "versions": [
+      {
+        "version": "0.6.8",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.8/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.8/plugin.js",
+        "sha256": "2E751866173F5501762EB8CA2058D235259D0AB63CD27207858B5E8D386F758B",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/poe2-farm/0.6.8/locales.json",
+        "localesSha256": "4A8AF076568AB3417467696B03ABBDDC84045B8567A9962F5917389B4F0F4704"
+      },
       {
         "version": "0.6.7",
         "minAgent": "1.23.0",
