@@ -1829,21 +1829,62 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
+      "de": {
+        "name": "Pomodoro",
+        "description": "Pomodoro: Fokus, Pause und lange Pause auf der Karte „Timer“ (Sekunden zählt das Gerät), Hinweisbildschirm mit Tasten am Phasenende, Pausenbildschirm als Szene"
+      },
       "en": {
         "name": "Pomodoro",
         "description": "Pomodoro: focus, break and long break on the “Timer” card (the device counts the seconds), a notice screen with buttons at the end of a phase, a break screen as a scene"
+      },
+      "es": {
+        "name": "Pomodoro",
+        "description": "Pomodoro: enfoque, descanso y descanso largo en la tarjeta “Temporizador” (el dispositivo cuenta los segundos), pantalla de aviso con botones al final de la fase y pantalla de descanso como escena"
+      },
+      "fr": {
+        "name": "Pomodoro",
+        "description": "Pomodoro\u202F: focus, pause et pause longue sur la carte «\u202FMinuteur\u202F» (l'appareil compte les secondes), écran de notification avec boutons en fin de phase, écran de pause en scène"
+      },
+      "it": {
+        "name": "Pomodoro",
+        "description": "Pomodoro: focus, pausa e pausa lunga sulla scheda «Timer» (i secondi li conta il dispositivo), schermata di notifica con pulsanti a fine fase, schermata di pausa come scena"
+      },
+      "pl": {
+        "name": "Pomodoro",
+        "description": "Pomodoro: fokus, przerwa i długa przerwa na karcie „Minutnik” (sekundy liczy urządzenie), ekran powiadomienia z przyciskami na końcu fazy, ekran przerwy jako scena"
+      },
+      "pt-BR": {
+        "name": "Pomodoro",
+        "description": "Pomodoro: foco, pausa e pausa longa no card “Timer” (o dispositivo conta os segundos), tela de aviso com botões ao fim da fase e tela de pausa como cena"
+      },
+      "tr": {
+        "name": "Pomodoro",
+        "description": "Pomodoro: “Zamanlayıcı” kartında odaklanma, mola ve uzun mola (saniyeleri cihaz sayar), aşama sonunda düğmeli bildirim ekranı, sahne olarak mola ekranı"
+      },
+      "uk": {
+        "name": "Помодоро",
+        "description": "Помодоро: фокус, перерва й довга перерва на картці «Таймер» (секунди рахує пристрій), екран-сповіщення з кнопками наприкінці фази, екран перерви сценою"
       }
     },
     "latest": {
-      "version": "1.2.5",
+      "version": "1.2.6",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.5/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.5/plugin.js",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.6/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.6/plugin.js",
       "sha256": "FEBC192092C424B874C1B5F72A1D55F6FAC664A81C521A52356B1FB76B11DEC1",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.5/locales.json",
-      "localesSha256": "56371D95AB85B75B9B8317DAE56691006BDDCB0D15885496D9AB0F9E2C2DA74E"
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.6/locales.json",
+      "localesSha256": "D8D0F078903E11CC2F8D96DE5B60BC59EBFF4334DD2BD4C59DF265231D800C9E"
     },
     "versions": [
+      {
+        "version": "1.2.5",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.5/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.5/plugin.js",
+        "sha256": "FEBC192092C424B874C1B5F72A1D55F6FAC664A81C521A52356B1FB76B11DEC1",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/pomodoro/1.2.5/locales.json",
+        "localesSha256": "56371D95AB85B75B9B8317DAE56691006BDDCB0D15885496D9AB0F9E2C2DA74E"
+      },
       {
         "version": "1.2.4",
         "minAgent": "1.17.0",
