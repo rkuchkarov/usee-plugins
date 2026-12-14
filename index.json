@@ -1616,21 +1616,62 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
+      "de": {
+        "name": "Netzwerk-Ping",
+        "description": "Überwachung von Netzwerklatenz, Paketverlust und Jitter: Latenzverlauf (spark), Verluststatus (status) und Übersicht (message)"
+      },
       "en": {
         "name": "Network ping",
         "description": "Network latency, packet loss and jitter: a latency chart (spark), loss status (status) and a summary (message)"
+      },
+      "es": {
+        "name": "Ping de red",
+        "description": "Monitoreo de latencia de red, pérdida de paquetes y jitter: gráfico de latencia (spark), estado de pérdidas (status) y resumen (message)"
+      },
+      "fr": {
+        "name": "Ping réseau",
+        "description": "Surveillance de la latence réseau, des pertes de paquets et de la gigue\u202F: graphique de latence (spark), état des pertes (status) et résumé (message)"
+      },
+      "it": {
+        "name": "Ping di rete",
+        "description": "Monitoraggio di latenza di rete, perdita di pacchetti e jitter: grafico della latenza (spark), stato delle perdite (status) e riepilogo (message)"
+      },
+      "pl": {
+        "name": "Ping sieci",
+        "description": "Monitorowanie opóźnienia sieci, utraty pakietów i jittera: wykres opóźnienia (spark), status utraty (status) i podsumowanie (message)"
+      },
+      "pt-BR": {
+        "name": "Ping de rede",
+        "description": "Monitoramento de latência de rede, perda de pacotes e jitter: gráfico de latência (spark), status de perda (status) e resumo (message)"
+      },
+      "tr": {
+        "name": "Ağ pingi",
+        "description": "Ağ gecikmesi, paket kaybı ve jitter izleme: gecikme grafiği (spark), kayıp durumu (status) ve özet (message)"
+      },
+      "uk": {
+        "name": "Пінг мережі",
+        "description": "Моніторинг затримки мережі, втрат пакетів і джитеру: графік затримки (spark), статус втрат (status) і зведення (message)"
       }
     },
     "latest": {
-      "version": "1.0.6",
+      "version": "1.0.7",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.6/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.6/plugin.js",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.7/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.7/plugin.js",
       "sha256": "4174C2F0851FC3818F296E31212E85420CA3985C440B74BB47F6F79E852E81E5",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.6/locales.json",
-      "localesSha256": "D212C7E0249B5EF7DCD7185CB8F668EE87EE9F4A702FC82856236E2F174B2E95"
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.7/locales.json",
+      "localesSha256": "B853018357B8F18F6BCE8590E15BFDD385EE0C32FE150957AA93A2A51358F75B"
     },
     "versions": [
+      {
+        "version": "1.0.6",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.6/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.6/plugin.js",
+        "sha256": "4174C2F0851FC3818F296E31212E85420CA3985C440B74BB47F6F79E852E81E5",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ping/1.0.6/locales.json",
+        "localesSha256": "D212C7E0249B5EF7DCD7185CB8F668EE87EE9F4A702FC82856236E2F174B2E95"
+      },
       {
         "version": "1.0.5",
         "minAgent": "1.26.0",
