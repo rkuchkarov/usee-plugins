@@ -1198,20 +1198,53 @@
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
+      "de": {
+        "description": "OBS Studio: Aufnahme und Stream (sofort, per Ereignis), Programmszene, OBS-Messwerte – FPS, CPU, übersprungene Frames, Netzstau und Bitrate, Mikrofon. Per Geste auf einer Gerätekarte (Agent 1.9.0) – Aufnahme, Aufnahmepause, Mikrofon; Stream nur, wenn Sie ihn selbst einer Geste zuweisen"
+      },
       "en": {
         "description": "OBS Studio: recording and streaming (instantly, by events), the program scene, OBS meters — fps, CPU, skipped frames, congestion and bitrate, the microphone. With a gesture on a device card (agent 1.9.0) — recording, recording pause, microphone; streaming only if you bind it to a gesture yourself"
+      },
+      "es": {
+        "description": "OBS Studio: grabación y transmisión (al instante por eventos), escena en programa, métricas de OBS — fps, CPU, cuadros omitidos, congestión y tasa de bits, micrófono. Con un gesto en una tarjeta del dispositivo (agente 1.9.0) — grabación, pausa de grabación y micrófono; transmisión solo si tú mismo la vinculas a un gesto"
+      },
+      "fr": {
+        "description": "OBS Studio\u202F: enregistrement et diffusion (instantanément, par événements), scène du programme, indicateurs OBS — images/s, CPU, images sautées, congestion et débit, micro. D'un geste sur une carte de l'appareil (agent 1.9.0) — enregistrement, pause de l'enregistrement, micro\u202F; la diffusion seulement si vous l'associez vous-même à un geste"
+      },
+      "it": {
+        "description": "OBS Studio: registrazione e diretta (all'istante, tramite eventi), scena in programma, metriche OBS — fps, CPU, fotogrammi saltati, congestione e bitrate, microfono. Con un gesto su una scheda del dispositivo (agente 1.9.0) — registrazione, pausa della registrazione, microfono; la diretta solo se la colleghi tu a un gesto"
+      },
+      "pl": {
+        "description": "OBS Studio: nagrywanie i transmisja (natychmiast, na zdarzenia), scena programu, wskaźniki OBS – FPS, CPU, pominięte klatki, przeciążenie i bitrate, mikrofon. Gestem na karcie urządzenia (agent 1.9.0) – nagrywanie, pauza nagrywania, mikrofon; transmisja – tylko jeśli sam przypiszesz ją do gestu"
+      },
+      "pt-BR": {
+        "description": "OBS Studio: gravação e transmissão (instantâneas, por eventos), cena no programa, medidores do OBS — fps, CPU, quadros perdidos, congestionamento e taxa de bits, microfone. Por gesto no card do dispositivo (agente 1.9.0) — gravação, pausa da gravação, microfone; transmissão somente se você mesmo vinculá-la a um gesto"
+      },
+      "tr": {
+        "description": "OBS Studio: kayıt ve yayın (olaylarla, anında), programdaki sahne, OBS ölçümleri — kare/sn, CPU, atlanan kareler, tıkanıklık ve bit hızı, mikrofon. Cihaz kartında hareketle (ajan 1.9.0) — kayıt, kaydı duraklatma, mikrofon; yayın ancak onu kendiniz bir harekete bağlarsanız"
+      },
+      "uk": {
+        "description": "OBS Studio: запис і ефір (миттєво, за подіями), сцена в програмі, метрики OBS — кадри/с, CPU, пропущені кадри, затори й бітрейт, мікрофон. Жестом на картці пристрою (агент 1.9.0) — запис, пауза запису, мікрофон; ефір — лише якщо ви самі прив’яжете його до жесту"
       }
     },
     "latest": {
-      "version": "1.7.1",
+      "version": "1.7.2",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.1/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.1/plugin.js",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.2/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.2/plugin.js",
       "sha256": "5A4C9607B2D16AD9EC06F596CF7CB73944A6E2D339FC55AD2D10B616296AE8C6",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.1/locales.json",
-      "localesSha256": "DE1767CCDF407C5253E2987D4A2B7F2BD9FFCAEAC4F733A79C3DBAB58239E3D5"
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.2/locales.json",
+      "localesSha256": "44B69E471862B6E4BA6747A2DD4F0D44789D28941F0B5A5F87F5F192C3BBE580"
     },
     "versions": [
+      {
+        "version": "1.7.1",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.1/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.1/plugin.js",
+        "sha256": "5A4C9607B2D16AD9EC06F596CF7CB73944A6E2D339FC55AD2D10B616296AE8C6",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/obs/1.7.1/locales.json",
+        "localesSha256": "DE1767CCDF407C5253E2987D4A2B7F2BD9FFCAEAC4F733A79C3DBAB58239E3D5"
+      },
       {
         "version": "1.7.0",
         "minAgent": "1.13.0",
