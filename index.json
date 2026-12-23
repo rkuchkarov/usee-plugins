@@ -508,15 +508,24 @@
       }
     },
     "latest": {
-      "version": "1.4.4",
-      "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.4/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.4/plugin.js",
-      "sha256": "F50CC6C686BC8B3E6A0A1E389AFD62FD6C150E6288E59AC4EDCEFF38E0A864B7",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.4/locales.json",
+      "version": "1.4.5",
+      "minAgent": "1.34.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.5/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.5/plugin.js",
+      "sha256": "D7E7DDB66BE1EB4305FAAB11BC59C6A1BDF70D354C1757299AB93EC89A2A719B",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.5/locales.json",
       "localesSha256": "128377FF643E15FD784CC1A28B99195DCDFA0217D01ECB216BC8BFCBA1EB4DD2"
     },
     "versions": [
+      {
+        "version": "1.4.4",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.4/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.4/plugin.js",
+        "sha256": "F50CC6C686BC8B3E6A0A1E389AFD62FD6C150E6288E59AC4EDCEFF38E0A864B7",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/weather/1.4.4/locales.json",
+        "localesSha256": "128377FF643E15FD784CC1A28B99195DCDFA0217D01ECB216BC8BFCBA1EB4DD2"
+      },
       {
         "version": "1.4.3",
         "minAgent": "1.30.0",
