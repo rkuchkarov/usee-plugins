@@ -2071,15 +2071,24 @@
       }
     },
     "latest": {
-      "version": "1.1.4",
-      "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.4/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.4/plugin.js",
-      "sha256": "8FE8438F8D156FFA7CC176B98C73F1756D37E4814F53D972E8AA01EEED556844",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.4/locales.json",
-      "localesSha256": "A2488891A0162176B6C0D75AB6B0FCAD2F3C6044CC8CD420AA3342918E561641"
+      "version": "1.1.5",
+      "minAgent": "1.35.0",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.5/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.5/plugin.js",
+      "sha256": "0D147C1A62F5408218F6CEFC7019B9A842341A791AC835B1AFE0CC389ABAD037",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.5/locales.json",
+      "localesSha256": "6D16927852838FA5C13CB275FE9CDD1D419F5899132B2BC8270FD51C57074CFA"
     },
     "versions": [
+      {
+        "version": "1.1.4",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.4/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.4/plugin.js",
+        "sha256": "8FE8438F8D156FFA7CC176B98C73F1756D37E4814F53D972E8AA01EEED556844",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/ai-limits/1.1.4/locales.json",
+        "localesSha256": "A2488891A0162176B6C0D75AB6B0FCAD2F3C6044CC8CD420AA3342918E561641"
+      },
       {
         "version": "1.1.3",
         "minAgent": "1.30.0",
