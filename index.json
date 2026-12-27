@@ -2,48 +2,57 @@
   {
     "id": "home-assistant",
     "name": "Home Assistant",
-    "description": "Карточки сущностей HA (gauge/meters/status), условия видимости и тосты usee_notify",
+    "description": "Датчики и устройства умного дома: карточки, кнопки и уведомления",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
-        "description": "Karten für HA-Entitäten (gauge/meters/status), Sichtbarkeitsbedingungen und usee_notify-Hinweise"
+        "description": "Sensoren und Geräte im Smart Home: Karten, Tasten und Mitteilungen"
       },
       "en": {
-        "description": "HA entity cards (gauge/meters/status), visibility conditions and usee_notify toasts"
+        "description": "Smart home sensors and devices: cards, buttons and notifications"
       },
       "es": {
-        "description": "Tarjetas de entidades de HA (gauge/meters/status), condiciones de visibilidad y avisos usee_notify"
+        "description": "Sensores y dispositivos del hogar: tarjetas, botones y avisos"
       },
       "fr": {
-        "description": "Cartes d'entités HA (gauge/meters/status), conditions de visibilité et notifications usee_notify"
+        "description": "Capteurs et appareils de la maison : cartes, boutons et notifications"
       },
       "it": {
-        "description": "Schede delle entità HA (gauge/meters/status), condizioni di visibilità e notifiche usee_notify"
+        "description": "Sensori e dispositivi di casa: schede, pulsanti e notifiche"
       },
       "pl": {
-        "description": "Karty encji HA (gauge/meters/status), warunki widoczności i powiadomienia usee_notify"
+        "description": "Czujniki i urządzenia domowe: karty, przyciski i powiadomienia"
       },
       "pt-BR": {
-        "description": "Cards de entidades do HA (gauge/meters/status), condições de visibilidade e notificações usee_notify"
+        "description": "Sensores e dispositivos da casa: cards, botões e notificações"
       },
       "tr": {
-        "description": "HA varlık kartları (gauge/meters/status), görünürlük koşulları ve usee_notify bildirimleri"
+        "description": "Akıllı ev sensörleri ve cihazları: kartlar, düğmeler ve bildirimler"
       },
       "uk": {
-        "description": "Картки сутностей HA (gauge/meters/status), умови видимості й сповіщення usee_notify"
+        "description": "Датчики й пристрої розумного дому: картки, кнопки та сповіщення"
       }
     },
     "latest": {
-      "version": "1.12.6",
+      "version": "1.12.7",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.6/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.6/plugin.js",
-      "sha256": "85894A7DEC8BF84052EB77DDC166EF488E1861154BFCD03A1B917FF710E1C47A",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.6/locales.json",
-      "localesSha256": "2AB27E40200B3F95C9B8ED2F7CA1D0E7563534002A55EB67898C694FB7B81C5B"
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.7/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.7/plugin.js",
+      "sha256": "AF9F221DEEF53DF5CA5CCF3AC39C47E249A503D7B9E17E62BA7062C38E3A9C50",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.7/locales.json",
+      "localesSha256": "2D07259B11C31533B58D10DE0AE5782BB8DAA15D7283128C1D11D69BB7F98C9B"
     },
     "versions": [
+      {
+        "version": "1.12.6",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.6/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.6/plugin.js",
+        "sha256": "85894A7DEC8BF84052EB77DDC166EF488E1861154BFCD03A1B917FF710E1C47A",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/home-assistant/1.12.6/locales.json",
+        "localesSha256": "2AB27E40200B3F95C9B8ED2F7CA1D0E7563534002A55EB67898C694FB7B81C5B"
+      },
       {
         "version": "1.12.5",
         "minAgent": "1.30.0",
@@ -247,36 +256,36 @@
   {
     "id": "discord",
     "name": "Discord",
-    "description": "Голосовой канал: ростер, «кто говорит» мгновенно, аватарки, рамка при локальном говорении",
+    "description": "Кто в голосовом канале и кто сейчас говорит",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
-        "description": "Sprachkanal: Teilnehmerliste, „wer spricht“ ohne Verzögerung, Avatare, Rahmen, während Sie selbst sprechen"
+        "description": "Wer im Sprachkanal ist und wer gerade spricht"
       },
       "en": {
-        "description": "Voice channel: roster, “who is speaking” instantly, avatars, a frame while you speak locally"
+        "description": "Who is in the voice channel and who is talking"
       },
       "es": {
-        "description": "Canal de voz: lista de participantes, “quién habla” al instante, avatares y borde cuando hablas localmente"
+        "description": "Quién está en el canal de voz y quién habla ahora"
       },
       "fr": {
-        "description": "Salon vocal\u202F: liste des membres, «\u202Fqui parle\u202F» instantanément, avatars, cadre quand vous parlez localement"
+        "description": "Qui est dans le salon vocal et qui parle en ce moment"
       },
       "it": {
-        "description": "Canale vocale: elenco partecipanti, «chi parla» all'istante, avatar, cornice quando parli tu in locale"
+        "description": "Chi è nel canale vocale e chi sta parlando"
       },
       "pl": {
-        "description": "Kanał głosowy: lista uczestników, „kto mówi” natychmiast, awatary, ramka, gdy mówisz lokalnie"
+        "description": "Kto jest na kanale głosowym i kto teraz mówi"
       },
       "pt-BR": {
-        "description": "Canal de voz: lista de participantes, “quem está falando” na hora, avatares, moldura enquanto você fala localmente"
+        "description": "Quem está no canal de voz e quem está falando"
       },
       "tr": {
-        "description": "Ses kanalı: katılımcı listesi, “kim konuşuyor” anında, avatarlar, siz konuşurken çerçeve"
+        "description": "Ses kanalında kim var ve şu an kim konuşuyor"
       },
       "uk": {
-        "description": "Голосовий канал: учасники, «хто говорить» миттєво, аватари, рамка, коли говорите ви"
+        "description": "Хто в голосовому каналі та хто зараз говорить"
       }
     },
     "latest": {
@@ -352,45 +361,45 @@
   {
     "id": "mqtt-bridge",
     "name": "MQTT-мост (Home Assistant)",
-    "description": "Экспорт данных Usee в Home Assistant: MQTT Discovery, дерево источников, LWT, уведомления событием",
+    "description": "Отдаёт данные Usee в Home Assistant по MQTT",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
         "name": "MQTT-Bridge (Home Assistant)",
-        "description": "Exportiert Usee-Daten nach Home Assistant: MQTT Discovery, Quellenbaum, LWT, Benachrichtigungen als Ereignis"
+        "description": "Sendet Usee-Daten per MQTT an Home Assistant"
       },
       "en": {
         "name": "MQTT bridge (Home Assistant)",
-        "description": "Exports Usee data to Home Assistant: MQTT Discovery, a source tree, LWT, event notifications"
+        "description": "Sends Usee data to Home Assistant over MQTT"
       },
       "es": {
         "name": "Puente MQTT (Home Assistant)",
-        "description": "Exporta datos de Usee a Home Assistant: MQTT Discovery, árbol de fuentes, LWT y notificaciones por evento"
+        "description": "Envía los datos de Usee a Home Assistant por MQTT"
       },
       "fr": {
         "name": "Pont MQTT (Home Assistant)",
-        "description": "Export des données Usee vers Home Assistant\u202F: MQTT Discovery, arborescence des sources, LWT, notifications par événement"
+        "description": "Envoie les données d'Usee à Home Assistant via MQTT"
       },
       "it": {
         "name": "Ponte MQTT (Home Assistant)",
-        "description": "Esporta i dati di Usee in Home Assistant: MQTT Discovery, albero delle fonti, LWT, notifiche come eventi"
+        "description": "Invia i dati di Usee a Home Assistant tramite MQTT"
       },
       "pl": {
         "name": "Most MQTT (Home Assistant)",
-        "description": "Eksport danych Usee do Home Assistant: MQTT Discovery, drzewo źródeł, LWT, powiadomienia zdarzeniami"
+        "description": "Wysyła dane Usee do Home Assistant przez MQTT"
       },
       "pt-BR": {
         "name": "Ponte MQTT (Home Assistant)",
-        "description": "Exporta dados do Usee para o Home Assistant: MQTT Discovery, árvore de fontes, LWT e notificações por evento"
+        "description": "Envia os dados do Usee ao Home Assistant por MQTT"
       },
       "tr": {
         "name": "MQTT köprüsü (Home Assistant)",
-        "description": "Usee verilerini Home Assistant'a aktarma: MQTT Discovery, kaynak ağacı, LWT, olay bildirimleri"
+        "description": "Usee verilerini MQTT ile Home Assistant'a gönderir"
       },
       "uk": {
         "name": "MQTT-міст (Home Assistant)",
-        "description": "Експорт даних Usee в Home Assistant: MQTT Discovery, дерево джерел, LWT, сповіщення подією"
+        "description": "Передає дані Usee в Home Assistant через MQTT"
       }
     },
     "latest": {
@@ -466,45 +475,45 @@
   {
     "id": "weather",
     "name": "Погода",
-    "description": "Текущая погода по городу через Open-Meteo (без ключа): карточка «Условия» — небо, температура, прогноз на часы и три дня; температура, влажность, ветер и давление — сущностями для условий сцен",
+    "description": "Погода в вашем городе: сейчас, по часам и на три дня",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
         "name": "Wetter",
-        "description": "Aktuelles Wetter für eine Stadt über Open-Meteo (ohne Schlüssel): Karte „Bedingungen“ – Himmel, Temperatur, Stunden- und Dreitagesvorhersage; Temperatur, Luftfeuchtigkeit, Wind und Luftdruck als Entitäten für Szenenbedingungen"
+        "description": "Wetter in deiner Stadt: jetzt, stündlich und für drei Tage"
       },
       "en": {
         "name": "Weather",
-        "description": "Current weather for a city from Open-Meteo (no key): the “Conditions” card — sky, temperature, hourly and three-day forecast; temperature, humidity, wind and pressure as entities for scene conditions"
+        "description": "Weather in your city: now, by the hour and for three days"
       },
       "es": {
         "name": "Clima",
-        "description": "Clima actual de una ciudad con Open-Meteo (sin clave): tarjeta “Condiciones” con cielo, temperatura y pronóstico por horas y tres días; temperatura, humedad, viento y presión como entidades para condiciones de escenas"
+        "description": "El tiempo en tu ciudad: ahora, por horas y a tres días"
       },
       "fr": {
         "name": "Météo",
-        "description": "Météo actuelle d'une ville via Open-Meteo (sans clé)\u202F: carte «\u202FConditions\u202F» — ciel, température, prévisions horaires et sur trois jours\u202F; température, humidité, vent et pression en entités pour les conditions de scènes"
+        "description": "La météo de votre ville : maintenant, heure par heure et sur trois jours"
       },
       "it": {
         "name": "Meteo",
-        "description": "Meteo attuale per città da Open-Meteo (senza chiave): scheda «Condizioni» — cielo, temperatura, previsioni orarie e a tre giorni; temperatura, umidità, vento e pressione come entità per le condizioni delle scene"
+        "description": "Il meteo nella tua città: ora, ora per ora e per tre giorni"
       },
       "pl": {
         "name": "Pogoda",
-        "description": "Bieżąca pogoda dla miasta z Open-Meteo (bez klucza): karta „Warunki” – niebo, temperatura, prognoza godzinowa i na trzy dni; temperatura, wilgotność, wiatr i ciśnienie – jako encje do warunków scen"
+        "description": "Pogoda w Twoim mieście: teraz, co godzinę i na trzy dni"
       },
       "pt-BR": {
         "name": "Clima",
-        "description": "Clima atual de uma cidade via Open-Meteo (sem chave): card “Condições” — céu, temperatura, previsão por hora e para três dias; temperatura, umidade, vento e pressão como entidades para condições de cenas"
+        "description": "O tempo na sua cidade: agora, por hora e para três dias"
       },
       "tr": {
         "name": "Hava durumu",
-        "description": "Open-Meteo üzerinden şehir için anlık hava durumu (anahtarsız): “Koşullar” kartı — gökyüzü, sıcaklık, saatlik ve üç günlük tahmin; sıcaklık, nem, rüzgar ve basınç, sahne koşulları için varlık olarak sunulur"
+        "description": "Şehrinizde hava: şimdi, saat saat ve üç gün"
       },
       "uk": {
         "name": "Погода",
-        "description": "Поточна погода в місті через Open-Meteo (без ключа): картка «Умови» — небо, температура, погодинний і триденний прогноз; температура, вологість, вітер і тиск — як сутності для умов сцен"
+        "description": "Погода у вашому місті: зараз, погодинно й на три дні"
       }
     },
     "latest": {
@@ -631,36 +640,36 @@
   {
     "id": "docker",
     "name": "Docker",
-    "description": "Статус демона Docker и контейнеры (CPU/RAM) через ctx.pipe (Docker Desktop) или TCP-эндпоинт; свой HTTP-over-pipe клиент",
+    "description": "Какие контейнеры работают и сколько занимают процессора и памяти",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
-        "description": "Status des Docker-Daemons und Container (CPU/RAM) über ctx.pipe (Docker Desktop) oder einen TCP-Endpunkt; eigener HTTP-over-Pipe-Client"
+        "description": "Welche Container laufen und wie viel CPU und Speicher sie belegen"
       },
       "en": {
-        "description": "Docker daemon status and containers (CPU/RAM) through ctx.pipe (Docker Desktop) or a TCP endpoint; its own HTTP-over-pipe client"
+        "description": "Which containers are running and how much CPU and memory they use"
       },
       "es": {
-        "description": "Estado del servicio de Docker y contenedores (CPU/RAM) mediante ctx.pipe (Docker Desktop) o endpoint TCP; incluye su propio cliente HTTP sobre pipe"
+        "description": "Qué contenedores están en marcha y cuánta CPU y memoria usan"
       },
       "fr": {
-        "description": "État du démon Docker et conteneurs (CPU/RAM) via ctx.pipe (Docker Desktop) ou un point de terminaison TCP\u202F; client HTTP-over-pipe intégré"
+        "description": "Quels conteneurs tournent et combien de processeur et de mémoire ils utilisent"
       },
       "it": {
-        "description": "Stato del demone Docker e dei container (CPU/RAM) tramite ctx.pipe (Docker Desktop) o un endpoint TCP; client HTTP-over-pipe proprio"
+        "description": "Quali container sono attivi e quanta CPU e memoria usano"
       },
       "pl": {
-        "description": "Status demona Docker i kontenery (CPU/RAM) przez ctx.pipe (Docker Desktop) lub punkt końcowy TCP; własny klient HTTP-over-pipe"
+        "description": "Które kontenery działają oraz ile zajmują procesora i pamięci"
       },
       "pt-BR": {
-        "description": "Status do daemon do Docker e contêineres (CPU/RAM) via ctx.pipe (Docker Desktop) ou endpoint TCP; cliente HTTP-over-pipe próprio"
+        "description": "Quais contêineres estão rodando e quanto usam de CPU e memória"
       },
       "tr": {
-        "description": "ctx.pipe (Docker Desktop) veya TCP uç noktası üzerinden Docker daemon durumu ve konteynerler (CPU/RAM); kendi HTTP-over-pipe istemcisi"
+        "description": "Hangi kapsayıcılar çalışıyor, ne kadar işlemci ve bellek kullanıyor"
       },
       "uk": {
-        "description": "Стан демона Docker і контейнери (CPU/RAM) через ctx.pipe (Docker Desktop) або TCP-ендпоінт; власний клієнт HTTP-over-pipe"
+        "description": "Які контейнери працюють і скільки займають процесора та пам'яті"
       }
     },
     "latest": {
@@ -757,36 +766,36 @@
   {
     "id": "git",
     "name": "Git",
-    "description": "Ветка, ahead/behind, незакоммиченные изменения и последний коммит (ctx.exec): status ветки + meters файлов, число изменённых файлов на шину",
+    "description": "Ветка, незакоммиченные правки и последний коммит",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
-        "description": "Branch, ahead/behind, nicht committete Änderungen und letzter Commit (ctx.exec): status des Branches + meters der Dateien, Zahl geänderter Dateien auf dem Wertebus"
+        "description": "Branch, nicht committete Änderungen und der letzte Commit"
       },
       "en": {
-        "description": "Branch, ahead/behind, uncommitted changes and the last commit (ctx.exec): branch status + file meters, the number of changed files on the bus"
+        "description": "Branch, uncommitted changes and the last commit"
       },
       "es": {
-        "description": "Rama, ahead/behind, cambios sin confirmar y último commit (ctx.exec): status de la rama + meters de archivos, número de archivos modificados en el bus de valores"
+        "description": "Rama, cambios sin confirmar y último commit"
       },
       "fr": {
-        "description": "Branche, ahead/behind, modifications non validées et dernier commit (ctx.exec)\u202F: status de branche + meters des fichiers, nombre de fichiers modifiés sur le bus de valeurs"
+        "description": "Branche, modifications non validées et dernier commit"
       },
       "it": {
-        "description": "Ramo, ahead/behind, modifiche non committate e ultimo commit (ctx.exec): status del ramo + meters dei file, numero di file modificati sul bus"
+        "description": "Branch, modifiche non committate e ultimo commit"
       },
       "pl": {
-        "description": "Gałąź, ahead/behind, niezatwierdzone zmiany i ostatni commit (ctx.exec): status gałęzi + meters plików, liczba zmienionych plików na magistralę wartości"
+        "description": "Gałąź, niezatwierdzone zmiany i ostatni commit"
       },
       "pt-BR": {
-        "description": "Branch, ahead/behind, alterações sem commit e o último commit (ctx.exec): status do branch + meters de arquivos, o número de arquivos alterados no barramento de valores"
+        "description": "Branch, alterações sem commit e o último commit"
       },
       "tr": {
-        "description": "Dal, ahead/behind, commit edilmemiş değişiklikler ve son commit (ctx.exec): dal için status + dosyalar için meters, değişen dosya sayısı değer yoluna"
+        "description": "Dal, commit edilmemiş değişiklikler ve son commit"
       },
       "uk": {
-        "description": "Гілка, ahead/behind, незакомічені зміни й останній коміт (ctx.exec): status гілки + meters файлів, кількість змінених файлів на шину"
+        "description": "Гілка, незакомічені зміни та останній коміт"
       }
     },
     "latest": {
@@ -911,45 +920,45 @@
   {
     "id": "claude-limits",
     "name": "Лимиты Claude Code",
-    "description": "Лимиты Claude Code на дисплее одной карточкой meters (бары сессии/недели + футер «СБРОС …» — время до сброса). Данные — из statusline через usee-limits.json (мост, см. README); чтение через ctx.exec под выбранной папкой .claude",
+    "description": "Сколько израсходовано из лимитов Claude Code: сессия и неделя",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
         "name": "Claude-Code-Limits",
-        "description": "Limits von Claude Code auf dem Display als eine meters-Karte (Balken für Session/Woche + Fußzeile „RESET …“ – Zeit bis zum Reset). Die Daten kommen aus der Statusline über usee-limits.json (Bridge, siehe README); gelesen per ctx.exec im gewählten .claude-Ordner"
+        "description": "Wie viel von den Claude-Code-Limits verbraucht ist: Sitzung und Woche"
       },
       "en": {
         "name": "Claude Code limits",
-        "description": "Claude Code limits on the display as one meters card (session/week bars + a “RESET …” footer — time until the reset). Data comes from the statusline through usee-limits.json (a bridge, see README); read via ctx.exec under the chosen .claude folder"
+        "description": "How much of your Claude Code limits is used: session and week"
       },
       "es": {
         "name": "Límites de Claude Code",
-        "description": "Límites de Claude Code en el dispositivo como una sola tarjeta meters (barras de sesión/semana y pie “REINICIO …” con el tiempo hasta el reinicio). Los datos llegan de statusline mediante usee-limits.json (puente, consulta README); se leen con ctx.exec en la carpeta .claude elegida"
+        "description": "Cuánto has gastado de los límites de Claude Code: sesión y semana"
       },
       "fr": {
         "name": "Limites Claude Code",
-        "description": "Limites de Claude Code à l'écran sur une seule carte meters (barres session/semaine + pied «\u202FRÉINIT. …\u202F» — temps restant avant la réinitialisation). Données issues de la statusline via usee-limits.json (pont, voir README)\u202F; lecture par ctx.exec dans le dossier .claude choisi"
+        "description": "Ce qui est consommé de vos limites Claude Code : session et semaine"
       },
       "it": {
         "name": "Limiti Claude Code",
-        "description": "Limiti di Claude Code sul display in una scheda meters (barre sessione/settimana + piè di pagina «RESET …» — tempo al reset). I dati arrivano dalla statusline tramite usee-limits.json (ponte, vedi README); lettura con ctx.exec nella cartella .claude scelta"
+        "description": "Quanto hai usato dei limiti di Claude Code: sessione e settimana"
       },
       "pl": {
         "name": "Limity Claude Code",
-        "description": "Limity Claude Code na wyświetlaczu jedną kartą meters (paski sesji/tygodnia + stopka „RESET …” – czas do resetu). Dane – ze statusline przez usee-limits.json (most, zob. README); odczyt przez ctx.exec w wybranym folderze .claude"
+        "description": "Ile zużyto z limitów Claude Code: sesja i tydzień"
       },
       "pt-BR": {
         "name": "Limites do Claude Code",
-        "description": "Limites do Claude Code no display em um card meters (barras de sessão/semana + rodapé “RESET …” — tempo até o reset). Os dados vêm da statusline via usee-limits.json (ponte, veja o README); leitura via ctx.exec na pasta .claude escolhida"
+        "description": "Quanto dos limites do Claude Code já foi usado: sessão e semana"
       },
       "tr": {
         "name": "Claude Code limitleri",
-        "description": "Ekranda tek bir meters kartıyla Claude Code limitleri (oturum/hafta çubukları + “SIFIRLAMA …” alt satırı — sıfırlanmaya kalan süre). Veriler statusline'dan usee-limits.json üzerinden gelir (köprü, bkz. README); seçilen .claude klasörü altında ctx.exec ile okunur"
+        "description": "Claude Code limitlerinin ne kadarı kullanıldı: oturum ve hafta"
       },
       "uk": {
         "name": "Ліміти Claude Code",
-        "description": "Ліміти Claude Code на дисплеї однією карткою meters (смуги сесії/тижня + нижній рядок «СКИДАННЯ …» — час до скидання). Дані — зі statusline через usee-limits.json (міст, див. README); читання через ctx.exec у вибраній теці .claude"
+        "description": "Скільки витрачено з лімітів Claude Code: сесія та тиждень"
       }
     },
     "latest": {
@@ -1081,45 +1090,45 @@
   {
     "id": "llama",
     "name": "LLM на llama.cpp",
-    "description": "llama.cpp-сервер: скорость генерации, занятость контекста, ход генерации и состояние (наблюдатель, ничего не отправляет)",
+    "description": "Скорость, контекст и ход генерации сервера llama.cpp",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
         "name": "LLM mit llama.cpp",
-        "description": "llama.cpp-Server: Generierungstempo, Kontextbelegung, Fortschritt der Generierung und Zustand (nur Beobachter, sendet nichts)"
+        "description": "Tempo, Kontext und Generierungsfortschritt eines llama.cpp-Servers"
       },
       "en": {
         "name": "LLM on llama.cpp",
-        "description": "llama.cpp server: generation speed, context usage, generation progress and state (an observer, sends nothing)"
+        "description": "Speed, context and generation progress of a llama.cpp server"
       },
       "es": {
         "name": "LLM en llama.cpp",
-        "description": "Servidor llama.cpp: velocidad de generación, uso de contexto, progreso de generación y estado (solo observa, no envía nada)"
+        "description": "Velocidad, contexto y progreso de generación de un servidor llama.cpp"
       },
       "fr": {
         "name": "LLM sur llama.cpp",
-        "description": "Serveur llama.cpp\u202F: vitesse de génération, occupation du contexte, progression de la génération et état (observateur, n'envoie rien)"
+        "description": "Vitesse, contexte et avancement de la génération d'un serveur llama.cpp"
       },
       "it": {
         "name": "LLM su llama.cpp",
-        "description": "Server llama.cpp: velocità di generazione, occupazione del contesto, avanzamento della generazione e stato (osservatore, non invia nulla)"
+        "description": "Velocità, contesto e avanzamento della generazione di un server llama.cpp"
       },
       "pl": {
         "name": "LLM na llama.cpp",
-        "description": "Serwer llama.cpp: prędkość generowania, zajętość kontekstu, postęp generowania i stan (tylko obserwuje, nic nie wysyła)"
+        "description": "Szybkość, kontekst i postęp generowania serwera llama.cpp"
       },
       "pt-BR": {
         "name": "LLM no llama.cpp",
-        "description": "Servidor llama.cpp: velocidade de geração, uso de contexto, andamento da geração e estado (observador, não envia nada)"
+        "description": "Velocidade, contexto e andamento da geração de um servidor llama.cpp"
       },
       "tr": {
         "name": "llama.cpp üzerinde LLM",
-        "description": "llama.cpp sunucusu: üretim hızı, bağlam doluluğu, üretimin ilerleyişi ve durum (gözlemci, hiçbir şey göndermez)"
+        "description": "llama.cpp sunucusunun hızı, bağlamı ve üretim ilerlemesi"
       },
       "uk": {
         "name": "LLM на llama.cpp",
-        "description": "Сервер llama.cpp: швидкість генерації, зайнятість контексту, хід генерації та стан (спостерігач, нічого не надсилає)"
+        "description": "Швидкість, контекст і хід генерації сервера llama.cpp"
       }
     },
     "latest": {
@@ -1244,36 +1253,36 @@
   {
     "id": "obs",
     "name": "OBS Studio",
-    "description": "OBS Studio: запись и эфир (мгновенно по событиям), сцена в программе, метры OBS — кадры/с, CPU, скипнутые кадры, конжестия и битрейт, микрофон. Жестом на карточке прибора (агент 1.9.0) — запись, пауза записи, микрофон; эфир — только если вы сами привяжете его к жесту",
+    "description": "Эфир, запись, сцена и микрофон OBS; управление — касанием",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
-        "description": "OBS Studio: Aufnahme und Stream (sofort, per Ereignis), Programmszene, OBS-Messwerte – FPS, CPU, übersprungene Frames, Netzstau und Bitrate, Mikrofon. Per Geste auf einer Gerätekarte (Agent 1.9.0) – Aufnahme, Aufnahmepause, Mikrofon; Stream nur, wenn Sie ihn selbst einer Geste zuweisen"
+        "description": "OBS: Stream, Aufnahme, Szene und Mikrofon, per Berührung steuerbar"
       },
       "en": {
-        "description": "OBS Studio: recording and streaming (instantly, by events), the program scene, OBS meters — fps, CPU, skipped frames, congestion and bitrate, the microphone. With a gesture on a device card (agent 1.9.0) — recording, recording pause, microphone; streaming only if you bind it to a gesture yourself"
+        "description": "OBS stream, recording, scene and microphone, with touch control"
       },
       "es": {
-        "description": "OBS Studio: grabación y transmisión (al instante por eventos), escena en programa, métricas de OBS — fps, CPU, cuadros omitidos, congestión y tasa de bits, micrófono. Con un gesto en una tarjeta del dispositivo (agente 1.9.0) — grabación, pausa de grabación y micrófono; transmisión solo si tú mismo la vinculas a un gesto"
+        "description": "Directo, grabación, escena y micrófono de OBS, con control táctil"
       },
       "fr": {
-        "description": "OBS Studio\u202F: enregistrement et diffusion (instantanément, par événements), scène du programme, indicateurs OBS — images/s, CPU, images sautées, congestion et débit, micro. D'un geste sur une carte de l'appareil (agent 1.9.0) — enregistrement, pause de l'enregistrement, micro\u202F; la diffusion seulement si vous l'associez vous-même à un geste"
+        "description": "Direct, enregistrement, scène et micro d'OBS, avec commande tactile"
       },
       "it": {
-        "description": "OBS Studio: registrazione e diretta (all'istante, tramite eventi), scena in programma, metriche OBS — fps, CPU, fotogrammi saltati, congestione e bitrate, microfono. Con un gesto su una scheda del dispositivo (agente 1.9.0) — registrazione, pausa della registrazione, microfono; la diretta solo se la colleghi tu a un gesto"
+        "description": "Diretta, registrazione, scena e microfono di OBS, con controllo a tocco"
       },
       "pl": {
-        "description": "OBS Studio: nagrywanie i transmisja (natychmiast, na zdarzenia), scena programu, wskaźniki OBS – FPS, CPU, pominięte klatki, przeciążenie i bitrate, mikrofon. Gestem na karcie urządzenia (agent 1.9.0) – nagrywanie, pauza nagrywania, mikrofon; transmisja – tylko jeśli sam przypiszesz ją do gestu"
+        "description": "Transmisja, nagrywanie, scena i mikrofon OBS; sterowanie dotykiem"
       },
       "pt-BR": {
-        "description": "OBS Studio: gravação e transmissão (instantâneas, por eventos), cena no programa, medidores do OBS — fps, CPU, quadros perdidos, congestionamento e taxa de bits, microfone. Por gesto no card do dispositivo (agente 1.9.0) — gravação, pausa da gravação, microfone; transmissão somente se você mesmo vinculá-la a um gesto"
+        "description": "Transmissão, gravação, cena e microfone do OBS, com controle por toque"
       },
       "tr": {
-        "description": "OBS Studio: kayıt ve yayın (olaylarla, anında), programdaki sahne, OBS ölçümleri — kare/sn, CPU, atlanan kareler, tıkanıklık ve bit hızı, mikrofon. Cihaz kartında hareketle (ajan 1.9.0) — kayıt, kaydı duraklatma, mikrofon; yayın ancak onu kendiniz bir harekete bağlarsanız"
+        "description": "OBS yayını, kaydı, sahnesi ve mikrofonu; dokunarak kontrol"
       },
       "uk": {
-        "description": "OBS Studio: запис і ефір (миттєво, за подіями), сцена в програмі, метрики OBS — кадри/с, CPU, пропущені кадри, затори й бітрейт, мікрофон. Жестом на картці пристрою (агент 1.9.0) — запис, пауза запису, мікрофон; ефір — лише якщо ви самі прив’яжете його до жесту"
+        "description": "Ефір, запис, сцена та мікрофон OBS; керування дотиком"
       }
     },
     "latest": {
@@ -1440,45 +1449,45 @@
   {
     "id": "poe2-farm",
     "name": "Фарм PoE2",
-    "description": "Фарм Path of Exile 2: сессия, зоны и забеги по игровому логу + доход в divine по публичным вкладкам через trade2 (только чтение, игру не трогает)",
+    "description": "Сессия фарма в Path of Exile 2: зоны, карты и доход в divine",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
         "name": "PoE2-Farm",
-        "description": "Farmen in Path of Exile 2: Session, Zonen und Runs aus dem Spiel-Log + Divine-Ertrag aus öffentlichen Tabs über trade2 (nur Lesen, greift nicht ins Spiel ein)"
+        "description": "Deine Farm-Session in Path of Exile 2: Zonen, Karten und Ertrag in Divine"
       },
       "en": {
         "name": "PoE2 farm",
-        "description": "Path of Exile 2 farming: session, zones and runs from the game log + divine income from public tabs through trade2 (read-only, does not touch the game)"
+        "description": "Your Path of Exile 2 farming session: zones, maps and income in divine"
       },
       "es": {
         "name": "Farmeo PoE2",
-        "description": "Farmeo en Path of Exile 2: sesión, zonas y recorridos desde el registro del juego + ingresos en divine de pestañas públicas vía trade2 (solo lectura, no toca el juego)"
+        "description": "Tu sesión de farmeo en Path of Exile 2: zonas, mapas e ingresos en divine"
       },
       "fr": {
         "name": "Farm PoE2",
-        "description": "Farm Path of Exile 2\u202F: session, zones et cartes depuis le journal du jeu + revenus en divine via les onglets publics sur trade2 (lecture seule, ne touche pas au jeu)"
+        "description": "Votre session de farm dans Path of Exile 2 : zones, cartes et gains en divine"
       },
       "it": {
         "name": "Farm PoE2",
-        "description": "Farm in Path of Exile 2: sessione, zone e run dal log del gioco + guadagno in divine dalle tab pubbliche tramite trade2 (sola lettura, non tocca il gioco)"
+        "description": "La tua sessione di farming in Path of Exile 2: zone, mappe e guadagno in divine"
       },
       "pl": {
         "name": "Farmienie PoE2",
-        "description": "Farmienie w Path of Exile 2: sesja, strefy i przebiegi z logu gry + dochód w divine z publicznych zakładek przez trade2 (tylko odczyt, nie ingeruje w grę)"
+        "description": "Sesja farmienia w Path of Exile 2: strefy, mapy i zysk w divine"
       },
       "pt-BR": {
         "name": "Farm PoE2",
-        "description": "Farm de Path of Exile 2: sessão, zonas e runs pelo log do jogo + ganhos em divine das abas públicas via trade2 (somente leitura, não altera o jogo)"
+        "description": "Sua sessão de farm em Path of Exile 2: zonas, mapas e ganho em divine"
       },
       "tr": {
         "name": "PoE2 farmı",
-        "description": "Path of Exile 2 farmı: oyun günlüğünden oturum, bölgeler ve koşular + trade2 üzerinden herkese açık sekmelerden divine geliri (salt okunur, oyuna dokunmaz)"
+        "description": "Path of Exile 2 farm oturumu: bölgeler, haritalar ve divine kazancı"
       },
       "uk": {
         "name": "Фарм PoE2",
-        "description": "Фарм Path of Exile 2: сесія, зони й забіги за ігровим логом + дохід у divine за публічними вкладками через trade2 (лише читання, гру не чіпає)"
+        "description": "Сесія фарму в Path of Exile 2: зони, мапи та дохід у divine"
       }
     },
     "latest": {
@@ -1596,45 +1605,45 @@
   {
     "id": "crypto",
     "name": "Криптовалюты",
-    "description": "Котировки криптовалют через CoinGecko (без ключа): карточка котировки (message), компактный тикер (status) и график 24ч (spark)",
+    "description": "Курсы криптовалют: цена, изменение и график за сутки",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
         "name": "Kryptowährungen",
-        "description": "Kryptokurse über CoinGecko (ohne Schlüssel): Kurskarte (message), kompakter Ticker (status) und 24h-Chart (spark)"
+        "description": "Kryptokurse: Preis, Veränderung und 24-Stunden-Diagramm"
       },
       "en": {
         "name": "Cryptocurrencies",
-        "description": "Cryptocurrency quotes from CoinGecko (no key): a quote card (message), a compact ticker (status) and a 24h chart (spark)"
+        "description": "Crypto prices: rate, change and a 24-hour chart"
       },
       "es": {
         "name": "Criptomonedas",
-        "description": "Cotizaciones de criptomonedas desde CoinGecko (sin clave): tarjeta de cotización (message), ticker compacto (status) y gráfico de 24h (spark)"
+        "description": "Criptomonedas: precio, variación y gráfico de 24 horas"
       },
       "fr": {
         "name": "Cryptomonnaies",
-        "description": "Cours des cryptomonnaies via CoinGecko (sans clé)\u202F: carte de cours (message), ticker compact (status) et graphique 24\u00A0h (spark)"
+        "description": "Cryptomonnaies : prix, variation et graphique sur 24 heures"
       },
       "it": {
         "name": "Criptovalute",
-        "description": "Quotazioni delle criptovalute da CoinGecko (senza chiave): scheda della quotazione (message), ticker compatto (status) e grafico 24h (spark)"
+        "description": "Criptovalute: prezzo, variazione e grafico delle 24 ore"
       },
       "pl": {
         "name": "Kryptowaluty",
-        "description": "Notowania kryptowalut z CoinGecko (bez klucza): karta notowania (message), kompaktowy ticker (status) i wykres 24h (spark)"
+        "description": "Kursy kryptowalut: cena, zmiana i wykres z doby"
       },
       "pt-BR": {
         "name": "Criptomoedas",
-        "description": "Cotações de criptomoedas via CoinGecko (sem chave): card de cotação (message), ticker compacto (status) e gráfico de 24h (spark)"
+        "description": "Criptomoedas: preço, variação e gráfico de 24 horas"
       },
       "tr": {
         "name": "Kripto paralar",
-        "description": "CoinGecko üzerinden kripto para kurları (anahtarsız): kur kartı (message), kompakt kayan şerit (status) ve 24 sa grafiği (spark)"
+        "description": "Kripto kurları: fiyat, değişim ve 24 saatlik grafik"
       },
       "uk": {
         "name": "Криптовалюти",
-        "description": "Котирування криптовалют через CoinGecko (без ключа): картка котирування (message), компактний тікер (status) і графік за 24 год (spark)"
+        "description": "Курси криптовалют: ціна, зміна та графік за добу"
       }
     },
     "latest": {
@@ -1703,45 +1712,45 @@
   {
     "id": "ping",
     "name": "Пинг сети",
-    "description": "Мониторинг задержки сети, потерь пакетов и джиттера: график задержки (spark), статус потерь (status) и сводка (message)",
+    "description": "Задержка сети, потери пакетов и график",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
         "name": "Netzwerk-Ping",
-        "description": "Überwachung von Netzwerklatenz, Paketverlust und Jitter: Latenzverlauf (spark), Verluststatus (status) und Übersicht (message)"
+        "description": "Netzwerklatenz, Paketverlust und Diagramm"
       },
       "en": {
         "name": "Network ping",
-        "description": "Network latency, packet loss and jitter: a latency chart (spark), loss status (status) and a summary (message)"
+        "description": "Network latency, packet loss and a chart"
       },
       "es": {
         "name": "Ping de red",
-        "description": "Monitoreo de latencia de red, pérdida de paquetes y jitter: gráfico de latencia (spark), estado de pérdidas (status) y resumen (message)"
+        "description": "Latencia de red, pérdida de paquetes y gráfico"
       },
       "fr": {
         "name": "Ping réseau",
-        "description": "Surveillance de la latence réseau, des pertes de paquets et de la gigue\u202F: graphique de latence (spark), état des pertes (status) et résumé (message)"
+        "description": "Latence du réseau, pertes de paquets et graphique"
       },
       "it": {
         "name": "Ping di rete",
-        "description": "Monitoraggio di latenza di rete, perdita di pacchetti e jitter: grafico della latenza (spark), stato delle perdite (status) e riepilogo (message)"
+        "description": "Latenza di rete, perdita di pacchetti e grafico"
       },
       "pl": {
         "name": "Ping sieci",
-        "description": "Monitorowanie opóźnienia sieci, utraty pakietów i jittera: wykres opóźnienia (spark), status utraty (status) i podsumowanie (message)"
+        "description": "Opóźnienie sieci, utrata pakietów i wykres"
       },
       "pt-BR": {
         "name": "Ping de rede",
-        "description": "Monitoramento de latência de rede, perda de pacotes e jitter: gráfico de latência (spark), status de perda (status) e resumo (message)"
+        "description": "Latência da rede, perda de pacotes e gráfico"
       },
       "tr": {
         "name": "Ağ pingi",
-        "description": "Ağ gecikmesi, paket kaybı ve jitter izleme: gecikme grafiği (spark), kayıp durumu (status) ve özet (message)"
+        "description": "Ağ gecikmesi, paket kaybı ve grafik"
       },
       "uk": {
         "name": "Пінг мережі",
-        "description": "Моніторинг затримки мережі, втрат пакетів і джитеру: графік затримки (spark), статус втрат (status) і зведення (message)"
+        "description": "Затримка мережі, втрати пакетів і графік"
       }
     },
     "latest": {
@@ -1810,36 +1819,36 @@
   {
     "id": "twitch",
     "name": "Twitch",
-    "description": "Мониторинг стримов Twitch: статус канала (status), динамика зрителей (spark) и сводка эфира (message) без ключей или через Helix API",
+    "description": "Канал в эфире: название, зрители и их график",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
-        "description": "Überwachung von Twitch-Streams: Kanalstatus (status), Zuschauerverlauf (spark) und Stream-Übersicht (message), ohne Schlüssel oder über die Helix-API"
+        "description": "Kanal im Stream: Titel, Zuschauer und ihr Verlauf"
       },
       "en": {
-        "description": "Twitch stream monitoring: channel status (status), viewer trend (spark) and a live summary (message), without keys or through the Helix API"
+        "description": "A live channel: title, viewers and how they change"
       },
       "es": {
-        "description": "Monitoreo de transmisiones en Twitch: estado del canal (status), tendencia de espectadores (spark) y resumen en vivo (message), sin claves o mediante Helix API"
+        "description": "Un canal en directo: título, espectadores y su evolución"
       },
       "fr": {
-        "description": "Suivi des streams Twitch\u202F: état de la chaîne (status), évolution des spectateurs (spark) et résumé du direct (message), sans clé ou via Helix API"
+        "description": "Une chaîne en direct : titre, spectateurs et leur évolution"
       },
       "it": {
-        "description": "Monitoraggio degli stream Twitch: stato del canale (status), andamento degli spettatori (spark) e riepilogo della diretta (message), senza chiavi o tramite Helix API"
+        "description": "Un canale in diretta: titolo, spettatori e il loro andamento"
       },
       "pl": {
-        "description": "Monitorowanie streamów Twitch: status kanału (status), dynamika widzów (spark) i podsumowanie transmisji (message) bez kluczy lub przez Helix API"
+        "description": "Kanał na żywo: tytuł, widzowie i ich wykres"
       },
       "pt-BR": {
-        "description": "Monitoramento de streams na Twitch: status do canal (status), tendência de espectadores (spark) e resumo da transmissão (message), sem chaves ou via Helix API"
+        "description": "Um canal ao vivo: título, espectadores e o gráfico deles"
       },
       "tr": {
-        "description": "Twitch yayın izleme: anahtarsız veya Helix API üzerinden kanal durumu (status), izleyici eğilimi (spark) ve yayın özeti (message)"
+        "description": "Yayındaki kanal: başlık, izleyiciler ve grafiği"
       },
       "uk": {
-        "description": "Моніторинг стримів Twitch: статус каналу (status), динаміка глядачів (spark) і зведення ефіру (message) без ключів або через Helix API"
+        "description": "Канал в ефірі: назва, глядачі та їхній графік"
       }
     },
     "latest": {
@@ -1908,45 +1917,45 @@
   {
     "id": "pomodoro",
     "name": "Помодоро",
-    "description": "Помодоро: фокус, отдых и долгий отдых на карточке «Таймер» (секунды считает прибор), экран-уведомление с кнопками в конце фазы, экран отдыха сценой",
+    "description": "Фокус и отдых по таймеру, с напоминанием в конце каждой фазы",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
         "name": "Pomodoro",
-        "description": "Pomodoro: Fokus, Pause und lange Pause auf der Karte „Timer“ (Sekunden zählt das Gerät), Hinweisbildschirm mit Tasten am Phasenende, Pausenbildschirm als Szene"
+        "description": "Fokus und Pausen per Timer, mit Erinnerung am Ende jeder Phase"
       },
       "en": {
         "name": "Pomodoro",
-        "description": "Pomodoro: focus, break and long break on the “Timer” card (the device counts the seconds), a notice screen with buttons at the end of a phase, a break screen as a scene"
+        "description": "Focus and breaks on a timer, with a reminder at the end of each phase"
       },
       "es": {
         "name": "Pomodoro",
-        "description": "Pomodoro: enfoque, descanso y descanso largo en la tarjeta “Temporizador” (el dispositivo cuenta los segundos), pantalla de aviso con botones al final de la fase y pantalla de descanso como escena"
+        "description": "Concentración y descanso con temporizador y aviso al final de cada fase"
       },
       "fr": {
         "name": "Pomodoro",
-        "description": "Pomodoro\u202F: focus, pause et pause longue sur la carte «\u202FMinuteur\u202F» (l'appareil compte les secondes), écran de notification avec boutons en fin de phase, écran de pause en scène"
+        "description": "Concentration et pauses au minuteur, avec un rappel à la fin de chaque phase"
       },
       "it": {
         "name": "Pomodoro",
-        "description": "Pomodoro: focus, pausa e pausa lunga sulla scheda «Timer» (i secondi li conta il dispositivo), schermata di notifica con pulsanti a fine fase, schermata di pausa come scena"
+        "description": "Concentrazione e pause a tempo, con un promemoria alla fine di ogni fase"
       },
       "pl": {
         "name": "Pomodoro",
-        "description": "Pomodoro: fokus, przerwa i długa przerwa na karcie „Minutnik” (sekundy liczy urządzenie), ekran powiadomienia z przyciskami na końcu fazy, ekran przerwy jako scena"
+        "description": "Skupienie i przerwy z minutnikiem, z przypomnieniem na koniec każdej fazy"
       },
       "pt-BR": {
         "name": "Pomodoro",
-        "description": "Pomodoro: foco, pausa e pausa longa no card “Timer” (o dispositivo conta os segundos), tela de aviso com botões ao fim da fase e tela de pausa como cena"
+        "description": "Foco e descanso no timer, com lembrete ao fim de cada fase"
       },
       "tr": {
         "name": "Pomodoro",
-        "description": "Pomodoro: “Zamanlayıcı” kartında odaklanma, mola ve uzun mola (saniyeleri cihaz sayar), aşama sonunda düğmeli bildirim ekranı, sahne olarak mola ekranı"
+        "description": "Zamanlayıcıyla odak ve mola, her aşamanın sonunda hatırlatma"
       },
       "uk": {
         "name": "Помодоро",
-        "description": "Помодоро: фокус, перерва й довга перерва на картці «Таймер» (секунди рахує пристрій), екран-сповіщення з кнопками наприкінці фази, екран перерви сценою"
+        "description": "Фокус і відпочинок за таймером, з нагадуванням наприкінці кожної фази"
       }
     },
     "latest": {
@@ -2029,45 +2038,45 @@
   {
     "id": "ai-limits",
     "name": "Лимиты ИИ",
-    "description": "Лимиты и квоты ИИ (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): сводка meters с таймером сброса в заголовке, компактные progress-карточки окон, сущности на шину, обновление тапом",
+    "description": "Лимиты Claude, Codex, Gemini и других: сколько израсходовано и когда сброс",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
         "name": "KI-Limits",
-        "description": "Limits und Kontingente von KI-Diensten (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): meters-Übersicht mit Reset-Timer im Titel, kompakte progress-Karten der Fenster, Entitäten auf dem Wertebus, Aktualisieren per Tippen"
+        "description": "Limits von Claude, Codex, Gemini und anderen: Verbrauch und Zeitpunkt der Rücksetzung"
       },
       "en": {
         "name": "AI limits",
-        "description": "AI limits and quotas (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): a meters summary with the reset timer in the title, compact progress cards for windows, entities on the bus, refresh with a tap"
+        "description": "Limits of Claude, Codex, Gemini and others: how much is used and when they reset"
       },
       "es": {
         "name": "Límites de IA",
-        "description": "Límites y cuotas de IA (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): resumen meters con temporizador de reinicio en el título, tarjetas progress compactas de ventanas, entidades en el bus de valores y actualización con un toque"
+        "description": "Límites de Claude, Codex, Gemini y otros: cuánto se ha usado y cuándo se reinician"
       },
       "fr": {
         "name": "Limites IA",
-        "description": "Limites et quotas d'IA (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar)\u202F: résumé meters avec le minuteur de réinitialisation dans le titre, cartes progress compactes par fenêtre, entités sur le bus de valeurs, actualisation d'un toucher"
+        "description": "Limites de Claude, Codex, Gemini et autres : consommation et heure de remise à zéro"
       },
       "it": {
         "name": "Limiti IA",
-        "description": "Limiti e quote IA (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): riepilogo meters con il timer di reset nel titolo, schede progress compatte per le finestre, entità sul bus, aggiornamento con un tocco"
+        "description": "Limiti di Claude, Codex, Gemini e altri: quanto è usato e quando si azzerano"
       },
       "pl": {
         "name": "Limity AI",
-        "description": "Limity i przydziały AI (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): podsumowanie meters z licznikiem do resetu w tytule, kompaktowe karty progress dla okien, encje na magistralę wartości, odświeżanie dotknięciem"
+        "description": "Limity Claude, Codex, Gemini i innych: ile zużyto i kiedy się odnowią"
       },
       "pt-BR": {
         "name": "Limites de IA",
-        "description": "Limites e cotas de IA (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): resumo meters com o timer de reset no título, cards progress compactos das janelas, entidades no barramento de valores, atualização com um toque"
+        "description": "Limites do Claude, Codex, Gemini e outros: quanto foi usado e quando renovam"
       },
       "tr": {
         "name": "Yapay zekâ limitleri",
-        "description": "Yapay zekâ limitleri ve kotaları (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): başlıkta sıfırlanma sayacıyla meters özeti, pencereler için kompakt progress kartları, değer yoluna varlıklar, dokunarak yenileme"
+        "description": "Claude, Codex, Gemini ve diğerlerinin limitleri: ne kadarı kullanıldı, ne zaman sıfırlanır"
       },
       "uk": {
         "name": "Ліміти ШІ",
-        "description": "Ліміти й квоти ШІ (Claude, Codex, Gemini CLI, Antigravity, OpenRouter, OpenCode, MiniMax, CodexBar): зведення meters із таймером скидання в заголовку, компактні progress-картки вікон, сутності на шину, оновлення дотиком"
+        "description": "Ліміти Claude, Codex, Gemini та інших: скільки витрачено й коли скидання"
       }
     },
     "latest": {
@@ -2159,45 +2168,45 @@
   {
     "id": "calendar",
     "name": "Календарь",
-    "description": "Расписание встреч и созвонов по iCal (.ics) из Google Calendar, Outlook, iCloud и Яндекс Календаря (экземплярами): список встреч (list), ближайшая встреча (status), живой таймер (timer), вход на звонок касанием (Meet/Zoom/Teams/Телемост/Толк) и напоминания",
+    "description": "Ближайшие встречи из Google, Outlook, iCloud и Яндекса; вход в звонок касанием",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
       "de": {
         "name": "Kalender",
-        "description": "Meetings und Calls aus iCal (.ics) von Google Calendar, Outlook, iCloud und Yandex Calendar (als Instanzen): Meeting-Liste (list), nächstes Meeting (status), Live-Timer (timer), Beitritt zum Call per Tippen (Meet/Zoom/Teams/Telemost/Tolk) und Erinnerungen"
+        "description": "Nächste Termine aus Google, Outlook, iCloud und Yandex; per Tipp in den Anruf"
       },
       "en": {
         "name": "Calendar",
-        "description": "Meetings and calls from iCal (.ics) — Google Calendar, Outlook, iCloud and Yandex Calendar (as instances): meeting list (list), next meeting (status), live timer (timer), joining a call with a tap (Meet/Zoom/Teams/Telemost/Tolk) and reminders"
+        "description": "Upcoming meetings from Google, Outlook, iCloud and Yandex; join a call with a tap"
       },
       "es": {
         "name": "Calendario",
-        "description": "Agenda de reuniones y llamadas desde iCal (.ics) de Google Calendar, Outlook, iCloud y Yandex Calendar (por instancias): lista de reuniones (list), próxima reunión (status), temporizador en vivo (timer), acceso a la llamada con un toque (Meet/Zoom/Teams/Telemost/Tolk) y recordatorios"
+        "description": "Próximas reuniones de Google, Outlook, iCloud y Yandex; entra en la llamada con un toque"
       },
       "fr": {
         "name": "Calendrier",
-        "description": "Planning des réunions et appels via iCal (.ics) depuis Google Agenda, Outlook, iCloud et Yandex Calendar (par instances)\u202F: liste des réunions (list), prochaine réunion (status), minuteur en direct (timer), accès à l'appel d'un toucher (Meet/Zoom/Teams/Telemost/Tolk) et rappels"
+        "description": "Prochains rendez-vous de Google, Outlook, iCloud et Yandex ; rejoignez l'appel d'un geste"
       },
       "it": {
         "name": "Calendario",
-        "description": "Riunioni e chiamate da iCal (.ics) di Google Calendar, Outlook, iCloud e Yandex Calendar (come istanze): elenco riunioni (list), prossima riunione (status), timer in tempo reale (timer), accesso alla chiamata con un tocco (Meet/Zoom/Teams/Telemost/Tolk) e promemoria"
+        "description": "Prossime riunioni da Google, Outlook, iCloud e Yandex; entri in chiamata con un tocco"
       },
       "pl": {
         "name": "Kalendarz",
-        "description": "Harmonogram spotkań i rozmów z iCal (.ics) z Google Calendar, Outlook, iCloud i Kalendarza Yandex (jako egzemplarze): lista spotkań (list), najbliższe spotkanie (status), licznik na żywo (timer), dołączanie do rozmowy dotknięciem (Meet/Zoom/Teams/Telemost/Tolk) i przypomnienia"
+        "description": "Najbliższe spotkania z Google, Outlook, iCloud i Yandex; dołącz do rozmowy dotknięciem"
       },
       "pt-BR": {
         "name": "Calendário",
-        "description": "Reuniões e chamadas via iCal (.ics) do Google Calendar, Outlook, iCloud e Yandex Calendar (como instâncias): lista de reuniões (list), próxima reunião (status), timer ao vivo (timer), entrada na chamada com um toque (Meet/Zoom/Teams/Telemost/Tolk) e lembretes"
+        "description": "Próximas reuniões do Google, Outlook, iCloud e Yandex; entre na chamada com um toque"
       },
       "tr": {
         "name": "Takvim",
-        "description": "iCal (.ics) ile Google Calendar, Outlook, iCloud ve Yandex Takvim'den toplantı ve görüşme programı (örnekler halinde): toplantı listesi (list), en yakın toplantı (status), canlı sayaç (timer), dokunarak görüşmeye katılma (Meet/Zoom/Teams/Telemost/Tolk) ve hatırlatmalar"
+        "description": "Google, Outlook, iCloud ve Yandex'ten yaklaşan toplantılar; dokunarak görüşmeye katılın"
       },
       "uk": {
         "name": "Календар",
-        "description": "Розклад зустрічей і дзвінків з iCal (.ics) — Google Calendar, Outlook, iCloud і Яндекс Календар (екземплярами): список зустрічей (list), найближча зустріч (status), живий таймер (timer), вхід у дзвінок дотиком (Meet/Zoom/Teams/Телемост/Толк) і нагадування"
+        "description": "Найближчі зустрічі з Google, Outlook, iCloud та Яндекса; вхід у дзвінок дотиком"
       }
     },
     "latest": {
