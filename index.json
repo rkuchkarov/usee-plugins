@@ -289,15 +289,24 @@
       }
     },
     "latest": {
-      "version": "1.3.4",
+      "version": "1.3.5",
       "minAgent": "1.30.0",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.4/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.4/plugin.js",
-      "sha256": "58E3B149D6031C8DC6C99A269BDECCC2924E342997661476974A04090C207E17",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.4/locales.json",
-      "localesSha256": "EF4A1D5052D4B6BC642BD11034B3B8574C2669574D808C82D16B4E71ABD3FEA9"
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.5/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.5/plugin.js",
+      "sha256": "8C4C7BCE4A612FDF9520342C39A2F53AC996C898B1AD91D70FE39CB010640640",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.5/locales.json",
+      "localesSha256": "1EE219CE056465F24DC3591E1193EFB52947B7B9767A6F7E1B163484BB1CBC09"
     },
     "versions": [
+      {
+        "version": "1.3.4",
+        "minAgent": "1.30.0",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.4/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.4/plugin.js",
+        "sha256": "58E3B149D6031C8DC6C99A269BDECCC2924E342997661476974A04090C207E17",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/discord/1.3.4/locales.json",
+        "localesSha256": "EF4A1D5052D4B6BC642BD11034B3B8574C2669574D808C82D16B4E71ABD3FEA9"
+      },
       {
         "version": "1.3.3",
         "minAgent": "1.30.0",
