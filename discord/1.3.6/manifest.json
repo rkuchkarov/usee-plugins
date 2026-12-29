@@ -1,0 +1,33 @@
+{
+  "id": "discord",
+  "name": "Discord",
+  "version": "1.3.6",
+  "minAgent": "1.43.0-dev2",
+  "sdk": 38,
+  "entry": "plugin.js",
+  "permissions": {
+    "pipe": ["discord-ipc-*"],
+    "net": ["discord.com", "cdn.discordapp.com"],
+    "notifications": true,
+    "apps": [
+      "Discord.exe",
+      "DiscordCanary.exe",
+      "DiscordPTB.exe",
+      "discord",
+      "Discord"
+    ]
+  },
+  "settings": [
+    { "key": "notifyJoin", "type": "bool", "label": "Уведомлять о входе в созвон", "default": true }
+  ],
+  "actions": {
+    "mic": { "label": "Discord: микрофон — выключить или включить", "title": "Микрофон", "icon": "microphone", "kind": "toggle" },
+    "sound": { "label": "Discord: звук — выключить или включить", "title": "Звук", "icon": "headphones", "kind": "toggle" },
+    "leave": { "label": "Discord: выйти из канала", "title": "Выйти", "icon": "door-open" },
+    "volume": { "label": "Discord: громкость человека", "hidden": true }
+  },
+  "preview": [
+    { "card": "voice", "type": "voice",
+      "data": {"server": "Друзья", "label": "Общий", "members": [{"name": "Алексей", "speaking": true}, {"name": "Маша"}, {"name": "Илья", "mute": true}], "self": {"mute": false}} }
+  ]
+}
