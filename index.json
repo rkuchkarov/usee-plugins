@@ -2318,7 +2318,7 @@
   {
     "id": "printer-3d",
     "name": "3D-принтер (Bambu Lab)",
-    "description": "Bambu Lab: ход печати по слоям, температуры и свет",
+    "description": "Bambu Lab: ход печати по слоям, камера, температуры и свет",
     "author": "Usee",
     "repository": "https://github.com/rkuchkarov/usee-plugins",
     "i18n": {
@@ -2360,15 +2360,24 @@
       }
     },
     "latest": {
-      "version": "1.0.2",
-      "minAgent": "1.43.0-dev10",
-      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/printer-3d/1.0.2/manifest.json",
-      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/printer-3d/1.0.2/plugin.js",
-      "sha256": "D2984868036EBC902C181EE494C4AC3662E0DE977221A44A8FC7A609E800F143",
-      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/printer-3d/1.0.2/locales.json",
-      "localesSha256": "A9C358E53506D3BA72BB10E174B1EF155E71910814CD6BCC3C8FF96C88C73216"
+      "version": "1.0.3",
+      "minAgent": "1.43.0-dev12",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/printer-3d/1.0.3/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/printer-3d/1.0.3/plugin.js",
+      "sha256": "2FF5C0F09E25DC0ADBDDD06DB52D964EBEB04F81DB192BD9C70BF334FBDF6F31",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/printer-3d/1.0.3/locales.json",
+      "localesSha256": "7EDC195715EE41F2E685E44839469E2B5B76870654CD469C7AA80F992D94599A"
     },
     "versions": [
+      {
+        "version": "1.0.2",
+        "minAgent": "1.43.0-dev10",
+        "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/printer-3d/1.0.2/manifest.json",
+        "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/printer-3d/1.0.2/plugin.js",
+        "sha256": "D2984868036EBC902C181EE494C4AC3662E0DE977221A44A8FC7A609E800F143",
+        "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/printer-3d/1.0.2/locales.json",
+        "localesSha256": "A9C358E53506D3BA72BB10E174B1EF155E71910814CD6BCC3C8FF96C88C73216"
+      },
       {
         "version": "1.0.1",
         "minAgent": "1.43.0-dev10",
