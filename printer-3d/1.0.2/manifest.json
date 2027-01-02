@@ -1,0 +1,157 @@
+{
+  "id": "printer-3d",
+  "source": "printer",
+  "name": "3D-принтер (Bambu Lab)",
+  "version": "1.0.2",
+  "minAgent": "1.43.0-dev10",
+  "sdk": 40,
+  "entry": "plugin.js",
+  "permissions": {
+    "net": [
+      "setting:host"
+    ],
+    "notifications": true
+  },
+  "settings": [
+    {
+      "key": "host",
+      "type": "string",
+      "label": "IP-адрес принтера",
+      "required": true,
+      "section": "Подключение"
+    },
+    {
+      "key": "serial",
+      "type": "string",
+      "label": "Серийный номер",
+      "required": true,
+      "section": "Подключение"
+    },
+    {
+      "key": "code",
+      "type": "secret",
+      "label": "Код доступа",
+      "required": true,
+      "section": "Подключение"
+    },
+    {
+      "key": "help",
+      "type": "info",
+      "section": "Подключение",
+      "text": "Всё это есть на экране принтера: адрес и код доступа — в настройках сети (WLAN), серийный номер — в сведениях об устройстве. Отключать облако или включать режим разработчика не нужно."
+    },
+    {
+      "key": "name",
+      "type": "string",
+      "label": "Имя на карточке",
+      "section": "Карточки"
+    },
+    {
+      "key": "notifyDone",
+      "type": "bool",
+      "label": "Уведомлять, когда печать готова",
+      "default": true,
+      "section": "Уведомления"
+    },
+    {
+      "key": "notifyError",
+      "type": "bool",
+      "label": "Уведомлять, когда печать встала или сорвалась",
+      "default": true,
+      "section": "Уведомления"
+    }
+  ],
+  "actions": {
+    "light": {
+      "label": "3D-принтер: свет — включить или выключить",
+      "title": "Свет принтера",
+      "icon": "lightbulb",
+      "kind": "toggle"
+    }
+  },
+  "scenes": [
+    {
+      "id": "print",
+      "name": "Печать",
+      "cards": [
+        "print",
+        "temps",
+        "printer"
+      ],
+      "when": {
+        "card": "print",
+        "field": "is_on",
+        "op": "on"
+      }
+    }
+  ],
+  "preview": [
+    {
+      "card": "print",
+      "type": "progress",
+      "data": {
+        "title": "Корпус",
+        "pct": 62,
+        "eta": "1 ч 24",
+        "foot": "готово к 18:40",
+        "view": {
+          "type": "layers",
+          "layer": 165,
+          "of": 217
+        }
+      }
+    },
+    {
+      "card": "temps",
+      "type": "meters",
+      "data": {
+        "title": "Принтер",
+        "rows": [
+          {
+            "label": "Сопло",
+            "pct": 73,
+            "sec": "220°"
+          },
+          {
+            "label": "Стол",
+            "pct": 50,
+            "sec": "60°"
+          }
+        ]
+      }
+    },
+    {
+      "card": "printer",
+      "type": "status",
+      "data": {
+        "icon": "printer",
+        "line1": "Принтер",
+        "badge": "Печатает",
+        "on": true,
+        "chips": [
+          {
+            "tone": "ok",
+            "text": [
+              "Печатает 62 %",
+              "62 %"
+            ]
+          },
+          {
+            "tone": "dim",
+            "text": [
+              "сопло 220°",
+              "220°"
+            ]
+          },
+          {
+            "tone": "dim",
+            "text": [
+              "стол 60°",
+              "60°"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
