@@ -2314,5 +2314,60 @@
         "sha256": "D1EEBC936D43ACE9F3A36BFD219AE075ECF2EA3F06A0A8879197053B6C8F87D5"
       }
     ]
+  },
+  {
+    "id": "printer-3d",
+    "name": "3D-принтер (Bambu Lab)",
+    "description": "Bambu Lab: ход печати по слоям, температуры и свет",
+    "author": "Usee",
+    "repository": "https://github.com/rkuchkarov/usee-plugins",
+    "i18n": {
+      "de": {
+        "name": "3D-Drucker (Bambu Lab)",
+        "description": "Bambu Lab: Druckfortschritt nach Schichten, Temperaturen und Licht"
+      },
+      "en": {
+        "name": "3D printer (Bambu Lab)",
+        "description": "Bambu Lab print progress by layer, temperatures and light"
+      },
+      "es": {
+        "name": "Impresora 3D (Bambu Lab)",
+        "description": "Bambu Lab: progreso por capas, temperaturas y luz"
+      },
+      "fr": {
+        "name": "Imprimante 3D (Bambu Lab)",
+        "description": "Bambu Lab : progression par couche, températures et lumière"
+      },
+      "it": {
+        "name": "Stampante 3D (Bambu Lab)",
+        "description": "Bambu Lab: avanzamento per strati, temperature e luce"
+      },
+      "pl": {
+        "name": "Drukarka 3D (Bambu Lab)",
+        "description": "Bambu Lab: postęp wydruku według warstw, temperatury i światło"
+      },
+      "pt-BR": {
+        "name": "Impressora 3D (Bambu Lab)",
+        "description": "Bambu Lab: progresso por camadas, temperaturas e luz"
+      },
+      "tr": {
+        "name": "3D yazıcı (Bambu Lab)",
+        "description": "Bambu Lab: katman katman baskı, sıcaklıklar ve ışık"
+      },
+      "uk": {
+        "name": "3D-принтер (Bambu Lab)",
+        "description": "Bambu Lab: друк за шарами, температури та світло"
+      }
+    },
+    "latest": {
+      "version": "1.0.1",
+      "minAgent": "1.43.0-dev10",
+      "manifestUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/printer-3d/1.0.1/manifest.json",
+      "bundleUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/printer-3d/1.0.1/plugin.js",
+      "sha256": "D2984868036EBC902C181EE494C4AC3662E0DE977221A44A8FC7A609E800F143",
+      "localesUrl": "https://raw.githubusercontent.com/rkuchkarov/usee-plugins/refs/heads/main/printer-3d/1.0.1/locales.json",
+      "localesSha256": "9CD2773C49F8B4746AFDAFBCB52A5699BFCDDCB14053B68E44329827A0D75DE5"
+    },
+    "versions": []
   }
 ]
